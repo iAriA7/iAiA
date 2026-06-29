@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pyraclaw
+  labels:
+    app.kubernetes.io/part-of: pyraclaw
+    patent: PCT-EP2025-080977

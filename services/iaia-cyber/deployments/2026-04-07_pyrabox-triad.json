@@ -1,0 +1,65 @@
+{
+  "pyrabox_triad": {
+    "name": "PyraBox Sandbox Triad (3i1)",
+    "concept": "Three isolated sandboxes with SHAx3 triple-hash safety boundary",
+    "sandboxes": {
+      "sandbox_1_compute": {
+        "host": "jupyter0-h8f02ie72.brevlab.com",
+        "workspace": "/lab/workspaces/auto-O",
+        "role": "compute_sandbox",
+        "gpu": "H100 PCIe (80GB) + A100-SXM4 (40GB) = 119.6 GB",
+        "capabilities": [
+          "model_inference",
+          "embedding",
+          "rag",
+          "notebooks"
+        ],
+        "session": "f4cc1398c8f452cd"
+      },
+      "sandbox_2_dev": {
+        "host": "code-server0-ikjroxhh8.brevlab.com",
+        "workspace": "/?workspace=/home/ubuntu/openclaw-launchable.code-workspace",
+        "role": "dev_sandbox",
+        "audience": "613e86222e16695dca1c1b1e",
+        "capabilities": [
+          "code_editing",
+          "terminal",
+          "git",
+          "docker_compose"
+        ],
+        "session": "ddf23f0f97b2d60d"
+      },
+      "sandbox_3_evidence": {
+        "host": "openclaw-wash (port 8014)",
+        "role": "evidence_sandbox",
+        "capabilities": [
+          "wash_pipeline",
+          "rinse_validation",
+          "seal_minting",
+          "doi"
+        ],
+        "bridges": "compute \u2194 dev via evidence chain"
+      }
+    },
+    "shax3_safety": {
+      "method": "SHAx3 \u2014 three independent hash constructions",
+      "layer_1_sha256": "NIST SHA-2 family (Merkle-Damgard)",
+      "layer_2_sha3_256": "Keccak sponge (independent of SHA-2)",
+      "layer_3_blake2b": "BLAKE2 (ChaCha-based, fastest secure hash)",
+      "property": "Any single hash compromise leaves 2 intact \u2014 sandbox isolation guaranteed",
+      "3i1": "3 sandboxes, 1 triad seal, powered by 3 independent hash families"
+    }
+  },
+  "timestamp": "2026-04-07T08:37:52Z",
+  "epoch": 1775551072,
+  "doi": "10.5281/zenodo.18910246",
+  "patent": "PCT/EP2025/080977",
+  "orcid": "0009-0001-9561-5483",
+  "shax3_seal": {
+    "sha256": "d741b5cf66ef64d858fc289dcfa37d142d804a2471cfe14a5b2cbf535de2a723",
+    "sha3_256": "37f33ff960c1e8e7f966de2f470bcb2a7059de7a619337cdcfcc12fe7613237c",
+    "blake2b": "6ae2272b9e17513e455582ac14d4762040af1d83781edb91f144415710d75190",
+    "triad_seal": "728e9184d379d07948efa7dd61e237c930c204896e458c34184c2dcff5fde798",
+    "sealed_by": "pyrabox-3i1"
+  }
+}
