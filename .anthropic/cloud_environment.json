@@ -1,0 +1,59 @@
+{
+  "environment_name": "general-purpose-env",
+  "environment_id": "env_019LruKXeecCiWcmtcnWtR3V",
+  "description": "Cloud environment for Agent_PyraClaw — sovereign AI orchestrator runtime with full PyraPyramid stack support",
+
+  "networking": {
+    "type": "Unrestricted",
+    "rationale": "Required for: Brev API (brev.nvidia.com), Anthropic API (api.anthropic.com), NVIDIA NIM, GitHub/GitLab, Cloudflare bridge (pyraclaw-agent.dd7agents.workers.dev), Zenodo DOI minting, ORCID API"
+  },
+
+  "packages": {
+    "system": [
+      "git",
+      "curl",
+      "jq",
+      "python3-pip",
+      "python3-venv",
+      "docker.io",
+      "docker-compose-plugin"
+    ],
+    "python": [
+      "anthropic>=0.52.0",
+      "fastapi>=0.109.0",
+      "uvicorn[standard]>=0.27.0",
+      "httpx>=0.27.0",
+      "pydantic>=2.5.0",
+      "zstandard",
+      "cryptography",
+      "pyyaml",
+      "rich"
+    ],
+    "install_command": "pip install anthropic fastapi uvicorn httpx pydantic zstandard cryptography pyyaml rich"
+  },
+
+  "metadata": {
+    "agent": "agent_pyraclaw",
+    "version": "v4",
+    "patent": "pct-ep2025-080977",
+    "doi": "10.5281-zenodo-18910246",
+    "orcid_primary": "0009-0001-9561-5483",
+    "company": "dd7-international-gmbh",
+    "fabric": "h100-a100-a6000-a4000-t4",
+    "vram_gb": "216",
+    "agents": "54",
+    "services": "25",
+    "phi": "0.77",
+    "trust_level": "ultra",
+    "template": "minted_green",
+    "hierarchy": "iaria_7",
+    "brand": "complexity-deciphered-reality-redefined"
+  },
+
+  "alignment_notes": {
+    "matches_agent_yaml": "Metadata mirrors agent_pyraclaw.json metadata (16 entries, lowercase keys)",
+    "matches_brev_fleet": "Networking unrestricted to reach all Brev instances + Cloudflare bridge",
+    "matches_pradepth": "Python packages include zstandard for PyraCodec 1190.7x compression + cryptography for QDP/SHAx3 sealing",
+    "matches_doctrine": "MINTED_GREEN template, ultra trust level, sovereign hierarchy"
+  }
+}

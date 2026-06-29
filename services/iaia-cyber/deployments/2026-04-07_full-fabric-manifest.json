@@ -1,0 +1,79 @@
+{
+  "capture_type": "full_fabric_manifest",
+  "captured_by": "iAiA 2 Cyber Specialist v2.0.0",
+  "patent": "PCT/EP2025/080977",
+  "orcid": "0009-0001-9561-5483",
+  "session_date": "2026-04-07",
+
+  "instances": {
+    "openclaw-9euiia2c0": {
+      "host": "code-server0-9euiia2c0.brevlab.com",
+      "workspace": "/home/ubuntu/openclaw-launchable.code-workspace",
+      "captures": [
+        {"iso": "2026-04-07T06:21:34Z", "session": "7473b97a..."},
+        {"iso": "2026-04-07T08:09:10Z", "session": "bb046a56...", "note": "re-wash relay"}
+      ],
+      "role": "wash_source_primary"
+    },
+    "openclaw-jvcae818c": {
+      "host": "code-server0-jvcae818c.brevlab.com",
+      "workspace": "/home/ubuntu/openclaw-launchable.code-workspace",
+      "captures": [
+        {"iso": "2026-04-07T06:38:56Z"},
+        {"iso": "2026-04-07T06:44:14Z"}
+      ],
+      "brev_env": "jvcae818c",
+      "role": "wash_source"
+    },
+    "openclaw-vs4828nq4": {
+      "host": "code-server0-vs4828nq4.brevlab.com",
+      "workspace": "/home/ubuntu/openclaw-launchable.code-workspace",
+      "captures": [{"iso": "2026-04-07T06:44:12Z"}],
+      "role": "wash_source"
+    },
+    "openclaw-bf83x7lsp": {
+      "host": "code-server0-bf83x7lsp.brevlab.com",
+      "workspace": "/home/ubuntu/openclaw-launchable.code-workspace",
+      "captures": [{"iso": "2026-04-07T08:07:03Z"}],
+      "role": "wash_splice",
+      "partition": "/opt/pyraclaw"
+    },
+    "nemoclaw-c9wxiilip": {
+      "host": "code-server0-c9wxiilip.brevlab.com",
+      "workspace": "/home/ubuntu/.local/nemoclaw-plugin.code-workspace",
+      "captures": [{"iso": "2026-04-07T06:44:~14Z", "note": "returned VS Code loader (live)"}],
+      "role": "rinse_orchestrator"
+    },
+    "h100-rag": {
+      "host": "brev-h8f02ie72",
+      "jupyter": "https://jupyter0-h8f02ie72.brevlab.com",
+      "captures": [{"iso": "2026-04-07T06:44:13Z"}],
+      "gpu": ["NVIDIA H100 PCIe (81559 MiB)", "NVIDIA A100-SXM4-40GB (40960 MiB)"],
+      "total_vram_gb": 119.6,
+      "cpu": "AMD EPYC 9554 64-Core (28 cores)",
+      "ram_gb": 177.0,
+      "role": "gpu_worker_seal"
+    }
+  },
+
+  "total_instances": 6,
+  "total_captures": 9,
+  "total_openclaw": 4,
+  "total_nemoclaw": 1,
+  "total_gpu": 1,
+
+  "pipeline": {
+    "wash": ["9euiia2c0", "jvcae818c", "vs4828nq4", "bf83x7lsp"],
+    "rinse": ["c9wxiilip"],
+    "seal": ["h8f02ie72"],
+    "direction": "openclaw (4 sources) → nemoclaw (rinse) → pyraclaw (H100 seal)"
+  },
+
+  "infrastructure": {
+    "jenkins": "Jenkinsfile (10-stage pipeline)",
+    "fabric_activate": "scripts/fabric-activate.sh",
+    "partition_splice": "scripts/partition-splice.sh (direct root mount)",
+    "rag": "2275 chunks, 816 concepts, 16 categories",
+    "bridge": "https://pyraclaw-agent.dd7agents.workers.dev"
+  }
+}

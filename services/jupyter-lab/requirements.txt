@@ -1,0 +1,55 @@
+# JupyterLab GPU Environment — PyraClaw Sovereign AI Runtime
+# Patent: PCT/EP2025/080977 | ORCID: 0009-0001-9561-5483
+
+# Core JupyterLab
+jupyterlab>=4.0.0
+notebook>=7.0.0
+ipywidgets>=8.1.0
+ipykernel>=6.29.0
+
+# GPU & ML Libraries
+torch>=2.0.0
+tensorflow>=2.15.0
+jax[cuda12]>=0.4.20
+transformers>=4.38.0
+accelerate>=0.27.0
+
+# NVIDIA Specific
+nvidia-ml-py>=12.535.0
+cupy-cuda12x>=13.0.0
+
+# Data Science Stack
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.12.0
+scikit-learn>=1.4.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+plotly>=5.18.0
+
+# PyraClaw Integration
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+httpx>=0.27.0
+aiohttp>=3.9.0
+websockets>=12.0
+pydantic>=2.5.0
+python-dotenv>=1.0.0
+pyyaml>=6.0.1
+redis[hiredis]>=5.0.0
+
+# Google Cloud Integration
+google-cloud-aiplatform>=1.42.0
+google-cloud-storage>=2.14.0
+google-auth>=2.27.0
+
+# Vector Store & RAG
+qdrant-client>=1.7.0
+chromadb>=0.4.22
+sentence-transformers>=2.3.0
+
+# Utility
+aiofiles>=23.2.0
+psutil>=5.9.0
+tqdm>=4.66.0
+requests>=2.31.0

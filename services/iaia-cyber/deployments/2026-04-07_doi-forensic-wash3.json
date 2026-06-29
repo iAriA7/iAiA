@@ -1,0 +1,37 @@
+{
+  "doi_forensic": {
+    "instance": "9euiia2c0",
+    "wash_number": 3,
+    "capture_chain": [
+      {
+        "iso": "2026-04-07T06:21:34Z",
+        "epoch": 1775542894,
+        "session": "7473b97a..."
+      },
+      {
+        "iso": "2026-04-07T08:09:10Z",
+        "epoch": 1775549350,
+        "session": "bb046a56..."
+      },
+      {
+        "iso": "2026-04-07T08:22:33Z",
+        "epoch": 1775550153,
+        "session": "3bde9349f54e..."
+      }
+    ],
+    "session_rotation": "3 unique sessions across 3 captures \u2014 confirms ephemeral session lifecycle",
+    "audience_stability": "Same aud key across all 3 captures \u2014 stable instance identity"
+  },
+  "new_brev_env": {
+    "id": "ikjroxhh8",
+    "org": "org-37L5GKY1mkuxGDVvutsugq3Kix1",
+    "url": "https://brev.nvidia.com/org/org-37L5GKY1mkuxGDVvutsugq3Kix1/environments/ikjroxhh8",
+    "captured": "2026-04-07T08:23:05Z"
+  },
+  "doi": "10.5281/zenodo.18910246",
+  "patent": "PCT/EP2025/080977",
+  "qdp_seal": {
+    "sha256": "528f5f508b44650e456f4f203cfc15f56e17ba6e4e24392269b06dee41e9a5e7",
+    "sha3_256": "feca1e86f23bfeaa5efe79acd0801245ba01d0c5440ac796b68b9eddd4bd186f"
+  }
+}

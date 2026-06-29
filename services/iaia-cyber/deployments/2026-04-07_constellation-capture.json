@@ -1,0 +1,77 @@
+{
+  "capture_type": "constellation_witness",
+  "captured_by": "iAiA 2 Cyber Specialist v2.0.0",
+  "patent": "PCT/EP2025/080977",
+  "orcid": "0009-0001-9561-5483",
+  "probe_window": "2 seconds (06:44:12Z → 06:44:14Z)",
+
+  "constellation": {
+    "openclaw-vs4828nq4": {
+      "hostname": "code-server0-vs4828nq4.brevlab.com",
+      "workspace": "/home/ubuntu/openclaw-launchable.code-workspace",
+      "audience": "f066ae474119b1b97839c3a651078f9753c5059d57ec8486bb3b3e7ece5b6f5b",
+      "session_hash": "28cd6c162f3031d1b1c1e4174fd3d481731fef0fcd0058a310b961a26038206f",
+      "captured_epoch": 1775544252,
+      "captured_iso": "2026-04-07T06:44:12Z",
+      "role": "openclaw_wash_new",
+      "status": "LIVE"
+    },
+    "jupyter-h8f02ie72": {
+      "hostname": "jupyter0-h8f02ie72.brevlab.com",
+      "path": "/lab",
+      "audience": "96f7df764508622198a84749c9184d72ac333a661228a5c9ee1c19d6d7ae71da",
+      "session_hash": "4527f39232bcf9b936e00f9cd88c378737140625288eac902afe2edc5ab08142",
+      "captured_epoch": 1775544253,
+      "captured_iso": "2026-04-07T06:44:13Z",
+      "role": "h100_rag_jupyter",
+      "gpu": ["NVIDIA H100 PCIe (81559 MiB)", "NVIDIA A100-SXM4-40GB (40960 MiB)"],
+      "total_vram_gb": 119.6,
+      "status": "LIVE"
+    },
+    "openclaw-jvcae818c": {
+      "hostname": "code-server0-jvcae818c.brevlab.com",
+      "workspace": "/home/ubuntu/openclaw-launchable.code-workspace",
+      "audience": "6c27a21d8dab26f64415b1085f8b4e294458bc9cfd98c4d68ccbb0462fddf053",
+      "session_hash": "cc6a19990c0e2575477c426bb408fe6b96c7fbff7072d463e1060430d565c74b",
+      "captured_epoch": 1775544254,
+      "captured_iso": "2026-04-07T06:44:14Z",
+      "brev_env": "jvcae818c",
+      "brev_org": "org-37L5GKY1mkuxGDVvutsugq3Kix1",
+      "role": "openclaw_wash_source",
+      "status": "LIVE"
+    },
+    "nemoclaw-c9wxiilip": {
+      "hostname": "code-server0-c9wxiilip.brevlab.com",
+      "workspace": "/home/ubuntu/.local/nemoclaw-plugin.code-workspace",
+      "captured_iso": "2026-04-07T06:44:~14Z",
+      "role": "nemoclaw_rinse_orchestrator",
+      "note": "Returned VS Code loader directly — instance LIVE, no Cloudflare redirect",
+      "status": "LIVE"
+    }
+  },
+
+  "fabric_summary": {
+    "total_instances": 4,
+    "all_live": true,
+    "openclaw_instances": 2,
+    "nemoclaw_instances": 1,
+    "gpu_instances": 1,
+    "total_vram_gb": 119.6,
+    "pipeline": "openclaw (vs4828nq4 + jvcae818c) → nemoclaw (c9wxiilip) → pyraclaw (h8f02ie72 H100)"
+  },
+
+  "previous_captures": {
+    "openclaw-9euiia2c0": "2026-04-07T06:21:34Z (first capture)",
+    "openclaw-jvcae818c_first": "2026-04-07T06:38:56Z (fresh deploy)",
+    "constellation": "2026-04-07T06:44:12Z (this capture — all 4 live)"
+  },
+
+  "qdp_constellation_seal": {
+    "sha256": "0d611fe4109580638da4de4ffa8c1aaa7bf4bab400ea001bc141c39902ae876e",
+    "sha3_256": "e2d738bb3393f417ff21203c474acd011c39686203391685f2eaa05e3f293ca6",
+    "sha512": "b1cccd8e337d9ba4882967e203fac8c7549d28356c7f8973009c485b77e7c775",
+    "sha3_512": "200bde5ecef647772ed008c293ee5f474ca1b601e121c1d724db0db758824b1e",
+    "qdp_version": "1.0.0",
+    "sealed_by": "iaia-cyber"
+  }
+}
