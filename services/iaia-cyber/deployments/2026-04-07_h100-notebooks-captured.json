@@ -1,0 +1,97 @@
+{
+  "timestamp": "2026-04-07T09:30:00Z",
+  "h100_notebooks_captured": {
+    "pyraOS_sovereign.ipynb": {
+      "cells": 9,
+      "components": [
+        "pyraOS Boot (v4.0.0)",
+        "pyraSphere (5-Dip Codec + ClawSync R)",
+        "pyraCode SDK (Evidence Capsules + C-Score)",
+        "Guardian Angel 4 (Gemma 4)",
+        "iAiA Construct (PyraStru369 Tesla 3-6-9 + WISeer-77)",
+        "BCI Compliance (Neural Data Privacy)",
+        "QNSH (Quantum-Neuro-Sovereign-Hybrid)",
+        "SystemAdmin (Health + Dashboard)",
+        "Integration Test (9-step)"
+      ],
+      "constants": {
+        "PYRA_VERSION": "4.0.0",
+        "PHI": 0.77,
+        "C_OPT": 78.42,
+        "C_CRIT": 52.79,
+        "Q_COEFF": 0.97,
+        "N_COEFF": 0.92,
+        "KAPPA": 10,
+        "T_DEFAULT": 11.4,
+        "SWARM_NODES": 77,
+        "NEAR_CONTRACT": "clawdive.pyraclaw.near"
+      },
+      "brands": [
+        "pyraOS",
+        "pyraSphere",
+        "pyraCode",
+        "iAiA",
+        "Guardian Angel 4"
+      ],
+      "codes": [
+        "cCode (SHA-256)",
+        "aaCode (SHA-512)",
+        "acCode (SHA3-256)",
+        "caCode (SHA3-512)",
+        "ioCode (SHAKE-256)"
+      ]
+    },
+    "pyraclaw_full_stack.ipynb": {
+      "result": "9/9 PASSED (2.54s)",
+      "tests": [
+        "Codec (1190.7x)",
+        "pFDD Splicer (4360 bytes)",
+        "Jellyfish (77/77)",
+        "WolfPack (Alpha-Prime)",
+        "OS (Hope=running, Love=hardened)",
+        "Compliance (24/24)",
+        "Bridge (CF worker)",
+        "Launch Pack (3/3)",
+        "GPU (H100 81559 MiB)"
+      ]
+    }
+  },
+  "hidden_gems": {
+    "hive_mind": {
+      "files": [
+        "__init__.py",
+        "pyra_versa/",
+        "white_hacker/"
+      ]
+    },
+    "super-agents-v3": {
+      "files": [
+        "requirements.txt",
+        "static/"
+      ]
+    },
+    "pyrastru369": {
+      "files": [
+        "__init__.py",
+        "orchestrator.py",
+        "tiers.py",
+        "tier_3_apex/",
+        "tier_6_bridge/",
+        "tier_9_base/"
+      ],
+      "note": "Tesla 3-6-9 tier system \u2014 the original PyraStru369 implementation"
+    }
+  },
+  "new_jupyter_instances": {
+    "jupyter0-84m1nha3": {
+      "gpu": "A4000",
+      "status": "RUNNING",
+      "name": "pyraclaw-power"
+    },
+    "jupyter0-srt1t9ngj": {
+      "gpu": "A6000",
+      "status": "RUNNING",
+      "name": "cyberclaw-gpu"
+    }
+  }
+}

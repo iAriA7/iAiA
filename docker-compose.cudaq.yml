@@ -1,0 +1,56 @@
+# ============================================================================
+# PyraClaw CUDA-Q Overlay — Quantum + Classical Hybrid Compute
+# Use with: docker compose -f docker-compose.pyraclaw-gpu.yml -f docker-compose.cudaq.yml up -d
+#
+# Adds CUDA-Q quantum simulation container alongside the sovereign stack.
+# Environment: h8mokoown (brev.nvidia.com)
+# DOI: 10.5281/zenodo.pyraclaw-cudaq-h8mokoown
+# Patent: PCT/EP2025/080977
+# ============================================================================
+
+services:
+  # ============================================================
+  # CUDA-Q Quantum Simulation Runtime
+  # ============================================================
+  cuda-q:
+    image: nvcr.io/nvidia/cuda-quantum:0.9.0
+    container_name: cuda-q
+    hostname: cuda-q
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    ports:
+      - "8015:8015"
+    environment:
+      - SERVICE_NAME=cuda-q
+      - PORT=8015
+      - NVIDIA_VISIBLE_DEVICES=all
+      - CUDAQ_DEFAULT_SIMULATOR=nvidia
+      - PYRACLAW_BRIDGE_URL=${PYRACLAW_BRIDGE_URL:-https://pyraclaw-agent.dd7agents.workers.dev}
+    volumes:
+      - ./services/cuda-q:/workspace:ro
+      - ./notebooks:/notebooks:ro
+    working_dir: /workspace
+    command: >
+      bash -c "
+        pip install --quiet fastapi uvicorn httpx pydantic &&
+        python -m uvicorn main:app --host 0.0.0.0 --port 8015 --workers 1
+      "
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8015/health"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.2.15
+
+networks:
+  pyraclaw-mesh:
+    external: true

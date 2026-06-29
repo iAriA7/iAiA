@@ -1,0 +1,67 @@
+{
+  "capture_type": "environment_onboard",
+  "captured_by": "iAiA 2 Cyber Specialist v2.0.0",
+  "timestamp": "2026-04-07T08:45:56Z",
+  "epoch": 1775551556,
+  "environment": {
+    "id": "7km48ok7h",
+    "org": "org-37L5GKY1mkuxGDVvutsugq3Kix1",
+    "platform": "brev.nvidia.com",
+    "url": "https://brev.nvidia.com/org/org-37L5GKY1mkuxGDVvutsugq3Kix1/environments/7km48ok7h#Access",
+    "gpu": "NVIDIA T4",
+    "gpu_vram_gb": 16,
+    "roles": [
+      "customer_service_ai",
+      "machine_awareness",
+      "recursive_self_evolution"
+    ],
+    "capabilities": [
+      "customer_service_inference",
+      "recursive_self_improvement",
+      "machine_awareness_loop",
+      "self_evolving_agents",
+      "heavy_execution"
+    ]
+  },
+  "fabric_after": {
+    "total_instances": 12,
+    "total_brev_envs": 7,
+    "gpu_inventory": {
+      "h8f02ie72_h100": {
+        "gpu": "H100 PCIe",
+        "vram_gb": 80
+      },
+      "h8f02ie72_a100": {
+        "gpu": "A100-SXM4-40GB",
+        "vram_gb": 40
+      },
+      "w4bk0yrmp_a100": {
+        "gpu": "A100 80GiB",
+        "vram_gb": 80,
+        "provider": "Crusoe"
+      },
+      "7km48ok7h_t4": {
+        "gpu": "T4",
+        "vram_gb": 16
+      }
+    },
+    "total_vram_gb": 216,
+    "environments": [
+      "jvcae818c",
+      "zamp5nn35",
+      "ikjroxhh8",
+      "h8mokoown",
+      "w4bk0yrmp",
+      "7km48ok7h"
+    ]
+  },
+  "patent": "PCT/EP2025/080977",
+  "doi": "10.5281/zenodo.18910246",
+  "orcid": "0009-0001-9561-5483",
+  "shax3_seal": {
+    "sha256": "8920ebfd3e4be962ed39d3f9aa772c40301210d85a41523b6f8776bb674ec7dd",
+    "sha3_256": "972fb8861a25959d45bba5a5a6b211643a0e5bd5d30058c35c5f0a13cb01dcc1",
+    "blake2b": "591660d041749b6dd02c41f3d6e40abfbca38f1f98ee17aab52b0d54cc28a26c",
+    "triad": "8088ad21d2baa181269e93d326b1161553d59ed12a3cf79d554da4d258bb99e2"
+  }
+}
