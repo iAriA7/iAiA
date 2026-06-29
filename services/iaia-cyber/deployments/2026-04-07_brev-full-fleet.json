@@ -1,0 +1,161 @@
+{
+  "capture_type": "brev_full_fleet",
+  "timestamp": "2026-04-08T17:10:23Z",
+  "org": "NCA-fea2-86336",
+  "total_instances": 39,
+  "running": {
+    "h8f02ie72": {
+      "name": "enterprise--pyraclaw-rag-f88f75",
+      "gpu": "H100",
+      "machine": "hyperstack_H100",
+      "status": "RUNNING"
+    },
+    "srt1t9ngj": {
+      "name": "cyberclaw-gpu",
+      "gpu": "A6000",
+      "machine": "hyperstack_A6000",
+      "status": "RUNNING"
+    },
+    "84m1nha3": {
+      "name": "pyraclaw-power",
+      "gpu": "A4000",
+      "machine": "hyperstack_A4000",
+      "status": "RUNNING"
+    }
+  },
+  "gpu_inventory": {
+    "H100": [
+      {
+        "id": "h8f02ie72",
+        "name": "enterprise--pyraclaw-rag",
+        "vram_gb": 80,
+        "status": "RUNNING"
+      }
+    ],
+    "A6000": [
+      {
+        "id": "srt1t9ngj",
+        "name": "cyberclaw-gpu",
+        "vram_gb": 48,
+        "status": "RUNNING"
+      }
+    ],
+    "A4000": [
+      {
+        "id": "84m1nha3",
+        "name": "pyraclaw-power",
+        "vram_gb": 16,
+        "status": "RUNNING"
+      }
+    ],
+    "A100": [
+      {
+        "id": "4tsaaqnxj",
+        "name": "build-an-agent-workshop",
+        "vram_gb": 80,
+        "status": "STOPPED"
+      },
+      {
+        "id": "r7b5iawrv",
+        "name": "build-an-agent-workshop-2",
+        "vram_gb": 80,
+        "status": "STOPPING"
+      },
+      {
+        "id": "w4bk0yrmp",
+        "name": "pyrabuild-an-agent-workshop",
+        "vram_gb": 80,
+        "status": "STOPPED"
+      }
+    ],
+    "L40S": [
+      {
+        "id": "bbjpc1n49",
+        "name": "biomedical-ai-q-research",
+        "vram_gb": 96,
+        "status": "STOPPED",
+        "note": "2x L40S!"
+      },
+      {
+        "id": "yqlcyvc89",
+        "name": "isaac-launchable",
+        "vram_gb": 48,
+        "status": "STOPPED"
+      },
+      {
+        "id": "a270dpdkl",
+        "name": "pyraclaw",
+        "vram_gb": 48,
+        "status": "STOPPED"
+      }
+    ],
+    "L4": [
+      {
+        "id": "48mnhgfmv",
+        "name": "cuda-q-academic",
+        "vram_gb": 24,
+        "status": "STOPPED"
+      },
+      {
+        "id": "lfgcqj936",
+        "name": "cuda-q-academic-2",
+        "vram_gb": 24,
+        "status": "STOPPED"
+      },
+      {
+        "id": "d49k3qhvn",
+        "name": "cuda-q-academic-3",
+        "vram_gb": 24,
+        "status": "STOPPED"
+      },
+      {
+        "id": "h8mokoown",
+        "name": "pyracuda-q-academic",
+        "vram_gb": 24,
+        "status": "STOPPED"
+      }
+    ],
+    "T4": [
+      {
+        "id": "j70ao0qkq",
+        "name": "ai-virtual-assistant",
+        "vram_gb": 16,
+        "status": "STOPPED"
+      },
+      {
+        "id": "7km48ok7h",
+        "name": "ai-virtual-assistant-2",
+        "vram_gb": 16,
+        "status": "STOPPED"
+      }
+    ]
+  },
+  "running_vram_gb": 144,
+  "total_gpu_vram_gb": 704,
+  "total_gpu_instances": 15,
+  "cpu_only_instances": 24,
+  "openclaw_instances": [
+    "9euiia2c0",
+    "wlfn2zwfc",
+    "bpimk8you",
+    "7kf0b9yir",
+    "dhv39rjkg",
+    "wf6qn600z",
+    "j73aduy42",
+    "w8wapoxpq",
+    "srfb7z6mb",
+    "wa5t2ccdz",
+    "qponnd7s2",
+    "gspflljv6",
+    "86hv3a7oa",
+    "j8ff2paqu"
+  ],
+  "patent": "PCT/EP2025/080977",
+  "doi": "10.5281/zenodo.18910246",
+  "shax3_seal": {
+    "sha256": "542ed5089727695f69b3414d5a859f8e2a38fd01ac00232b32afca8a06a4936b",
+    "sha3_256": "e55b3add6bddadf51aefe1b19e2061b144265a63756015b8948812fdde22d39a",
+    "blake2b": "51329d729940044d2b1230811f4e21005a9e66c6b7ae3eb6923e633a36fb23e7",
+    "triad": "98f987401ac074d7cec4c7c390bc1ac3f971e1b35b7f68ed371f59b7a6e570dc"
+  }
+}

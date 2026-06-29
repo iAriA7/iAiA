@@ -1,0 +1,72 @@
+{
+  "capture_type": "h100_full_inventory",
+  "host": "brev-h8f02ie72",
+  "timestamp": "2026-04-08T15:33:28Z",
+  "root": "/home/shadeform/pyraclaw_power",
+  "stats": {
+    "directories": 123,
+    "notebooks": 19,
+    "python_files": 5,
+    "top_level_dirs": 16
+  },
+  "existing_projects": {
+    "pradepth": {
+      "type": "core_framework",
+      "contains": "PyraCodec, JellyfishCNS, WolfPackSwarm, HopeKernel, LoveOS, ComplianceEngine"
+    },
+    "wash": {
+      "type": "evidence_pipeline",
+      "contains": "nemoclaw_wash.py, five_dip_seal"
+    },
+    "bridge": {
+      "type": "relay",
+      "contains": "NemoClawBridge \u2192 pyraclaw-agent.dd7agents.workers.dev"
+    },
+    "hive_mind": {
+      "type": "swarm_intelligence",
+      "contains": "Multi-agent hive coordination (discovered)"
+    },
+    "super-agents-v3": {
+      "type": "agent_framework",
+      "contains": "v3 super-agent architecture (discovered)"
+    },
+    "pyrastru369": {
+      "type": "structural_math",
+      "contains": "369 structural mathematics (discovered)"
+    },
+    "launch-pack": {
+      "type": "deployment",
+      "contains": "Launch configuration pack (discovered)"
+    }
+  },
+  "new_pyraos": {
+    "pyraos": "Operating system (kernels: hope/love/freedom, drivers, services, lib)",
+    "PyraFile": "110GB sovereign aggregate (brev/claude/xai/glm5/nemotron)",
+    "obmi": "Owl Brain Mapping Interface (8 channels, 6-layer cortex)",
+    "vaults": "Swiss-grade compliance (EU AI Act/SOC2/GDPR/ISO27001/OWASP/MITRE)",
+    "pyracode": "Code repository structure (20 services, 6 libraries)",
+    "records": "Audit trail (deployments, captures, DOI mints)"
+  },
+  "notebooks": [
+    "Untitled.ipynb \u2192 Untitled14.ipynb (15 notebooks)",
+    "nemoclaw_wash.ipynb",
+    "pradepth_verify.ipynb",
+    "pyraOS_sovereign.ipynb",
+    "pyraclaw_full_stack.ipynb"
+  ],
+  "gpu": {
+    "h100": "81559 MiB",
+    "a100": "40960 MiB",
+    "total_vram_gb": 119.6
+  },
+  "cpu": "AMD EPYC 9554 64-Core (28 cores)",
+  "ram_gb": 177.0,
+  "patent": "PCT/EP2025/080977",
+  "doi": "10.5281/zenodo.18910246",
+  "shax3_seal": {
+    "sha256": "0cddc69b10468cc6217361948abfcc4d3554f60e1319fc022fabbafd8f61125c",
+    "sha3_256": "cc75c432185409edded37710c76960b35ba006a287625f3e831cb08da1decbe4",
+    "blake2b": "875ccf82cf76cd1ce72c1d8322175e0600d80324f4534f9d028ab191aa31aa62",
+    "triad": "c1f76efbc95a54424c72cf273b9a709d06736038e709251c3063ce8f624f4b33"
+  }
+}

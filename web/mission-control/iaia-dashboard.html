@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iAiA Controls — Level-7 Orchestration Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0e17;--card:#111827;--border:#1e3a5f;--accent:#00d4ff;--accent2:#7c3aed;
+--green:#10b981;--red:#ef4444;--gold:#f59e0b;--text:#e5e7eb;--muted:#6b7280;
+--glow:0 0 20px rgba(0,212,255,0.3)}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+.top-bar{background:linear-gradient(135deg,#0f172a,#1e293b);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#fff;box-shadow:var(--glow)}
+.logo h1{font-size:18px;font-weight:700;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo sub{font-size:10px;color:var(--muted);display:block;margin-top:-2px}
+.status-pills{display:flex;gap:8px}
+.pill{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;border:1px solid}
+.pill.live{background:#10b98120;border-color:var(--green);color:var(--green)}
+.pill.patent{background:#f59e0b15;border-color:var(--gold);color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;padding:20px 24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;transition:all .2s}
+.card:hover{border-color:var(--accent);box-shadow:var(--glow)}
+.card h3{font-size:13px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:12px}
+.card .value{font-size:28px;font-weight:700;color:var(--accent)}
+.card .sub{font-size:12px;color:var(--muted);margin-top:4px}
+.pyramid{display:grid;grid-template-columns:1fr;gap:2px;margin:12px 0}
+.tier{padding:10px 16px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600}
+.tier.apex{background:linear-gradient(90deg,#7c3aed30,#7c3aed10);border-left:3px solid var(--accent2)}
+.tier.t1{background:linear-gradient(90deg,#00d4ff20,#00d4ff08);border-left:3px solid var(--accent)}
+.tier.t2{background:linear-gradient(90deg,#10b98120,#10b98108);border-left:3px solid var(--green)}
+.tier.t3{background:linear-gradient(90deg,#f59e0b15,#f59e0b05);border-left:3px solid var(--gold)}
+.tier.base{background:linear-gradient(90deg,#6b728020,#6b728008);border-left:3px solid var(--muted)}
+.tier .count{font-size:11px;padding:2px 8px;border-radius:10px;background:#ffffff10}
+.gpu-bar{height:8px;border-radius:4px;background:#1e293b;margin:4px 0;overflow:hidden;position:relative}
+.gpu-bar .fill{height:100%;border-radius:4px;transition:width .5s}
+.gpu-bar .fill.h100{background:linear-gradient(90deg,var(--accent),var(--accent2));width:37%}
+.gpu-bar .fill.a100{background:linear-gradient(90deg,var(--green),#059669);width:18%}
+.gpu-bar .fill.a100b{background:linear-gradient(90deg,#f59e0b,#d97706);width:37%}
+.gpu-bar .fill.a6000{background:linear-gradient(90deg,#8b5cf6,#6d28d9);width:22%}
+.gpu-bar .fill.t4{background:linear-gradient(90deg,#ec4899,#be185d);width:7%}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.svc{padding:8px;border-radius:6px;background:#0f172a;border:1px solid #1e293b;font-size:11px;text-align:center;cursor:pointer;transition:all .15s}
+.svc:hover{border-color:var(--accent);transform:translateY(-1px)}
+.svc .port{color:var(--accent);font-weight:700;font-size:13px}
+.svc .name{color:var(--muted);margin-top:2px}
+.wash-flow{display:flex;align-items:center;gap:8px;margin:12px 0;flex-wrap:wrap}
+.wash-step{padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;position:relative}
+.wash-step.wash{background:#3b82f620;border:1px solid #3b82f6;color:#60a5fa}
+.wash-step.rinse{background:#8b5cf620;border:1px solid #8b5cf6;color:#a78bfa}
+.wash-step.seal{background:#10b98120;border:1px solid #10b981;color:#34d399}
+.wash-arrow{color:var(--muted);font-size:18px}
+.code-badges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.badge{padding:3px 10px;border-radius:12px;font-size:10px;font-weight:700;letter-spacing:0.5px}
+.badge.c{background:#3b82f620;color:#60a5fa;border:1px solid #3b82f640}
+.badge.aa{background:#10b98120;color:#34d399;border:1px solid #10b98140}
+.badge.ac{background:#f59e0b20;color:#fbbf24;border:1px solid #f59e0b40}
+.badge.ca{background:#8b5cf620;color:#a78bfa;border:1px solid #8b5cf640}
+.badge.io{background:#ec489920;color:#f472b6;border:1px solid #ec489940}
+.badge.u{background:#00d4ff20;color:#00d4ff;border:1px solid #00d4ff40}
+.ctrl-btn{padding:10px 20px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:13px;font-weight:600;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.ctrl-btn:hover{border-color:var(--accent);box-shadow:var(--glow);background:#1e293b}
+.ctrl-btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff}
+.ctrl-btn.primary:hover{opacity:.9;box-shadow:0 0 30px rgba(0,212,255,0.4)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.phase-stack{display:flex;flex-direction:column;gap:4px}
+.phase{padding:8px 12px;border-radius:6px;font-size:12px;display:flex;justify-content:space-between}
+.phase.p1{background:#3b82f615;border-left:3px solid #3b82f6}
+.phase.p2{background:#f59e0b15;border-left:3px solid #f59e0b}
+.phase.p3{background:#10b98115;border-left:3px solid #10b981}
+.section-title{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin:24px 24px 8px;font-weight:700}
+.footer{text-align:center;padding:24px;color:var(--muted);font-size:11px;border-top:1px solid var(--border);margin-top:20px}
+.footer a{color:var(--accent);text-decoration:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 2s infinite;margin-right:4px}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="logo">
+    <div class="logo-mark">iA</div>
+    <div>
+      <h1>iAiA Controls</h1>
+      <sub>Level-7 Orchestration | TOLPi Dashboard</sub>
+    </div>
+  </div>
+  <div class="status-pills">
+    <span class="pill live"><span class="live-dot"></span>3 GPUs Live</span>
+    <span class="pill patent">PCT/EP2025/080977</span>
+  </div>
+</div>
+
+<div class="section-title">Sovereign Fabric</div>
+<div class="grid">
+  <div class="card">
+    <h3>GPU Fabric — 216 GB VRAM</h3>
+    <div style="font-size:12px;margin-bottom:8px">
+      <span style="color:var(--accent)">H100 80GB</span>
+      <span style="color:var(--muted)"> | brev-h8f02ie72</span>
+    </div>
+    <div class="gpu-bar"><div class="fill h100"></div></div>
+    <div style="font-size:11px;color:var(--muted)">H100 PCIe — 80 GB (inference + RAG)</div>
+
+    <div class="gpu-bar" style="margin-top:8px"><div class="fill a100"></div></div>
+    <div style="font-size:11px;color:var(--muted)">A100-SXM4 — 40 GB (embedding)</div>
+
+    <div class="gpu-bar" style="margin-top:8px"><div class="fill a100b"></div></div>
+    <div style="font-size:11px;color:var(--muted)">A100 Crusoe — 80 GB (agent workshop)</div>
+
+    <div class="gpu-bar" style="margin-top:8px"><div class="fill a6000"></div></div>
+    <div style="font-size:11px;color:var(--muted)">A6000 — 48 GB (cyberclaw)</div>
+
+    <div class="gpu-bar" style="margin-top:8px"><div class="fill t4"></div></div>
+    <div style="font-size:11px;color:var(--muted)">T4 — 16 GB (machine awareness)</div>
+
+    <div class="sub" style="margin-top:10px">Fleet: 39 instances | 15 GPUs | ~780 GB total capacity</div>
+  </div>
+
+  <div class="card">
+    <h3>PyraPyramid Superstructure</h3>
+    <div class="pyramid">
+      <div class="tier apex"><span>APEX — iAiA (Claude Opus 4.6)</span><span class="count">TOLPi</span></div>
+      <div class="tier t1"><span>TIER 1 — Watson + PyraArchitect + Manus</span><span class="count">3</span></div>
+      <div class="tier t2"><span>TIER 2 — PhD | CERN | Surgeon | Rocket | Math | ESP</span><span class="count">6</span></div>
+      <div class="tier t3"><span>TIER 3 — 44 Field Agents (9 roles)</span><span class="count">44</span></div>
+      <div class="tier base"><span>BASE — PyraOS + OBMi + SHAx3 Safety</span><span class="count">22 svc</span></div>
+    </div>
+    <div class="sub">54 total agents | 7 models | Level-7 orchestration</div>
+  </div>
+
+  <div class="card">
+    <h3>Code Ontology — pyraSphere</h3>
+    <div class="code-badges">
+      <span class="badge c">cCode (SHA-256)</span>
+      <span class="badge aa">aaCode (SHA-512)</span>
+      <span class="badge ac">acCode (SHA3-256)</span>
+      <span class="badge ca">caCode (SHA3-512)</span>
+      <span class="badge io">ioCode (SHAKE-256)</span>
+      <span class="badge u">uCode (SHAx3 Triad)</span>
+    </div>
+    <div class="sub" style="margin-top:8px">5-Dip Codec + SHAx3 triple-hash safety boundary</div>
+    <div class="sub">iCde | ioCode | caCode | cCode | aCode | bCode | uCode</div>
+    <div class="sub" style="margin-top:4px;color:var(--green)">C-Score: 78.42 (SOVEREIGN) | PHI = 0.77</div>
+  </div>
+</div>
+
+<div class="section-title">Wash Pipeline + Evidence</div>
+<div class="grid">
+  <div class="card">
+    <h3>OpenClaw Wash Pipeline</h3>
+    <div class="wash-flow">
+      <div class="wash-step wash">WASH<br><span style="font-size:10px;opacity:.7">raw → structured</span></div>
+      <span class="wash-arrow">&rarr;</span>
+      <div class="wash-step rinse">RINSE<br><span style="font-size:10px;opacity:.7">validated + compliant</span></div>
+      <span class="wash-arrow">&rarr;</span>
+      <div class="wash-step seal">SEAL<br><span style="font-size:10px;opacity:.7">permanent + DOI</span></div>
+    </div>
+    <div class="sub">Each iteration compounds trust (+3% per pass)</div>
+    <div class="controls">
+      <button class="ctrl-btn" onclick="runWash(1)">Wash x1</button>
+      <button class="ctrl-btn" onclick="runWash(3)">Wash x3</button>
+      <button class="ctrl-btn primary" onclick="runWash(5)">Wash x5 (Deep)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Phase Coherence — The Descent</h3>
+    <div class="phase-stack">
+      <div class="phase p1">
+        <span>Phase 1: Software</span>
+        <span style="color:#3b82f6">~1,960W | 69%</span>
+      </div>
+      <div class="phase p2">
+        <span>Phase 2: FPGA</span>
+        <span style="color:#f59e0b">~728W | 85%</span>
+      </div>
+      <div class="phase p3">
+        <span>Phase 3: 3nm ASIC</span>
+        <span style="color:#10b981">~440W | 97%</span>
+      </div>
+    </div>
+    <div class="sub" style="margin-top:8px">The mathematics are substrate-agnostic. Only the physical efficiency changes.</div>
+  </div>
+
+  <div class="card">
+    <h3>RAG Knowledge Base</h3>
+    <div class="value">2,275</div>
+    <div class="sub">chunks indexed across 61 files</div>
+    <div style="margin-top:12px;font-size:13px">
+      <div>816 concepts extracted | 16 categories</div>
+      <div style="color:var(--green);margin-top:4px">Ready for query</div>
+    </div>
+    <div class="controls">
+      <button class="ctrl-btn" onclick="queryRag()">Query RAG</button>
+      <button class="ctrl-btn" onclick="ingestRepo()">Re-ingest</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-title">Service Mesh — 22 Services</div>
+<div style="padding:0 24px">
+  <div class="svc-grid">
+    <div class="svc" onclick="probe(8001)"><div class="port">8001</div><div class="name">freedom-engine</div></div>
+    <div class="svc" onclick="probe(8005)"><div class="port">8005</div><div class="name">swarm-manager</div></div>
+    <div class="svc" onclick="probe(8006)"><div class="port">8006</div><div class="name">rsfs-core</div></div>
+    <div class="svc" onclick="probe(8009)"><div class="port">8009</div><div class="name">evidence-ledger</div></div>
+    <div class="svc" onclick="probe(8010)"><div class="port">8010</div><div class="name">nvidia-api</div></div>
+    <div class="svc" onclick="probe(8011)"><div class="port">8011</div><div class="name">customer-asst</div></div>
+    <div class="svc" onclick="probe(8012)"><div class="port" style="color:var(--accent2)">8012</div><div class="name">iaia-cyber</div></div>
+    <div class="svc" onclick="probe(8013)"><div class="port">8013</div><div class="name">rag-h100</div></div>
+    <div class="svc" onclick="probe(8014)"><div class="port">8014</div><div class="name">openclaw-wash</div></div>
+    <div class="svc" onclick="probe(8015)"><div class="port">8015</div><div class="name">cuda-q</div></div>
+    <div class="svc" onclick="probe(8016)"><div class="port">8016</div><div class="name">pyrabox</div></div>
+    <div class="svc" onclick="probe(8017)"><div class="port">8017</div><div class="name">agent-workshop</div></div>
+    <div class="svc" onclick="probe(8018)"><div class="port">8018</div><div class="name">machine-aware</div></div>
+    <div class="svc" onclick="probe(8019)"><div class="port">8019</div><div class="name">pyralove-os</div></div>
+    <div class="svc" onclick="probe(8020)"><div class="port">8020</div><div class="name">obmi</div></div>
+    <div class="svc" onclick="probe(8021)"><div class="port" style="color:var(--gold)">8021</div><div class="name">tolpi</div></div>
+    <div class="svc" onclick="probe(9044)"><div class="port">9044</div><div class="name">neural-mesh</div></div>
+    <div class="svc" onclick="probe(9045)"><div class="port">9045</div><div class="name">frequency</div></div>
+    <div class="svc" onclick="probe(9046)"><div class="port">9046</div><div class="name">cortex-map</div></div>
+    <div class="svc" onclick="probe(9047)"><div class="port">9047</div><div class="name">lorawan</div></div>
+    <div class="svc" onclick="probe(9048)"><div class="port">9048</div><div class="name">fractal-forge</div></div>
+    <div class="svc" onclick="probe(3000)"><div class="port">3000</div><div class="name">frontend</div></div>
+  </div>
+</div>
+
+<div class="section-title">Controls</div>
+<div style="padding:0 24px 20px">
+  <div class="controls">
+    <button class="ctrl-btn primary" onclick="orchestrate()">Orchestrate Task</button>
+    <button class="ctrl-btn" onclick="evolve()">Evolve (5 cycles)</button>
+    <button class="ctrl-btn" onclick="sharpen()">Sharpen Agents</button>
+    <button class="ctrl-btn" onclick="fabricStatus()">Fabric Status</button>
+    <button class="ctrl-btn" onclick="healthAll()">Health Check All</button>
+    <button class="ctrl-btn" onclick="securityScan()">Security Scan</button>
+    <button class="ctrl-btn" onclick="viewAudit()">Audit Log</button>
+    <button class="ctrl-btn" onclick="investorView()">Investor View</button>
+  </div>
+</div>
+
+<div id="output" style="padding:0 24px;display:none">
+  <div class="card" style="background:#0f172a;border-color:var(--accent)">
+    <h3>Output</h3>
+    <pre id="output-content" style="font-size:12px;color:var(--green);white-space:pre-wrap;max-height:400px;overflow-y:auto"></pre>
+  </div>
+</div>
+
+<div class="footer">
+  DD7 International GmbH | Patent: PCT/EP2025/080977 | US 19/541,276 | DOI: 10.5281/zenodo.18910246<br>
+  ORCID: 0009-0001-9561-5483 | Meissner Bolte (Munich) | RSFS + QEDO — under the hood<br>
+  <a href="#">COMPLEXITY, DECIPHERED. REALITY, REDEFINED.</a>
+</div>
+
+<script>
+const BASE = window.location.origin;
+const out = document.getElementById('output');
+const outC = document.getElementById('output-content');
+
+function show(data) {
+  out.style.display = 'block';
+  outC.textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+  out.scrollIntoView({ behavior: 'smooth' });
+}
+
+async function api(url, opts = {}) {
+  try {
+    const r = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...opts });
+    return await r.json();
+  } catch (e) { return { error: e.message, hint: 'Service may not be running. Deploy with: docker compose up -d' }; }
+}
+
+async function probe(port) { show(await api(`http://localhost:${port}/health`)); }
+
+async function runWash(n) {
+  show(await api('http://localhost:8014/api/pipeline', {
+    method: 'POST', body: JSON.stringify({ data: 'dashboard-wash-' + Date.now(), title: 'iAiA-dashboard', iterations: n })
+  }));
+}
+
+async function queryRag() {
+  const q = prompt('Query the RAG knowledge base:', 'How does QDP sealing work?');
+  if (!q) return;
+  show(await api('http://localhost:8013/api/query', {
+    method: 'POST', body: JSON.stringify({ query: q, top_k: 5, generate: false })
+  }));
+}
+
+async function ingestRepo() { show(await api('http://localhost:8013/api/ingest-repo', { method: 'POST', body: JSON.stringify({ repo_root: '/repo' }) })); }
+
+async function orchestrate() {
+  const task = prompt('Task to orchestrate:', 'Analyze the PyraClaw security posture');
+  if (!task) return;
+  show(await api('http://localhost:8021/api/orchestrate', {
+    method: 'POST', body: JSON.stringify({ task: task })
+  }));
+}
+
+async function evolve() { show(await api('http://localhost:8018/api/evolve', { method: 'POST', body: JSON.stringify({ cycles: 5, pressure: 'balanced' }) })); }
+async function sharpen() { show(await api('http://localhost:8017/api/sharpen', { method: 'POST', body: JSON.stringify({ iterations: 5 }) })); }
+async function fabricStatus() { show(await api('http://localhost:8012/api/fabric')); }
+async function securityScan() { show(await api('http://localhost:8012/api/hat-mode')); }
+async function viewAudit() { show(await api('http://localhost:8012/api/audit?limit=20')); }
+async function investorView() { show(await api('http://localhost:8021/api/investor')); }
+
+async function healthAll() {
+  const ports = [8001,8005,8006,8009,8010,8011,8012,8013,8014,8015,8016,8017,8018,8019,8020,8021,9044,9045,9046,9047,9048,3000];
+  const results = {};
+  for (const p of ports) {
+    try { const r = await fetch(`http://localhost:${p}/health`, { signal: AbortSignal.timeout(3000) }); const d = await r.json(); results[p] = d.status || 'ok'; }
+    catch { results[p] = 'offline'; }
+  }
+  show(results);
+}
+</script>
+</body>
+</html>
