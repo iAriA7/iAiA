@@ -1,0 +1,37 @@
+{
+  "agent": {
+    "name": "CodeClaw",
+    "id": "f6d9a4f1",
+    "role": "worker",
+    "version": "2.0.0",
+    "model": "claude-sonnet-4-20250514",
+    "description": "Full-stack code generation and execution",
+    "forged_at": "2026-04-09T10:02:02Z"
+  },
+  "deployment": {
+    "gpu": "A6000",
+    "gpu_index": 1,
+    "fleet_instance": "cyberclaw-gpu",
+    "fleet_id": "srt1t9ngj",
+    "port": 8102
+  },
+  "governance": {
+    "patent": "PCT/EP2025/080977",
+    "patent_us": "US 19/541,276",
+    "orcid": "0009-0001-9561-5483",
+    "qdp_enabled": true,
+    "rsfs_c_opt": 78.42,
+    "rsfs_c_crit": 52.79,
+    "rsfs_phi": 0.77,
+    "rsfs_kappa": 0.618
+  },
+  "endpoints": {
+    "health": "/health",
+    "identity": "/identity",
+    "task": "/task",
+    "evidence": "/evidence",
+    "rsfs": "/rsfs",
+    "reason": "/reason",
+    "role_specific": "/execute,/review"
+  }
+}

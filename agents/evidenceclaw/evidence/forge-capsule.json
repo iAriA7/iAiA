@@ -1,0 +1,18 @@
+{
+  "type": "agent_forge",
+  "agent": "EvidenceClaw",
+  "agent_id": "8f67acdd",
+  "role": "validator",
+  "gpu": "H100",
+  "port": 8105,
+  "forged_at": "2026-04-09T10:02:02Z",
+  "qdp_layers": {
+  "sha256": "798dc5b55f2bc93c5f571395883d58066c7799e0f6ed29f148f671832d4de96e",
+  "sha512": "f8771c2f24e6634b4d10fa6928426545db2eb12bb510d40ad4405a88f554d4ddf4d8811e7b9b0762c1882e30334079896b4e45a04ff88971b4bbdefab65f14df",
+  "sha3_256": "dbdc350a6372859641ec8f2aa4c347ccd3de13a263f762491c73283e34731809",
+  "hmac_sha256": "178070734a1e9fa2db95d21b176520753407114d402149c49e8037d448399d9d"
+},
+  "patent": "PCT/EP2025/080977",
+  "orcid": "0009-0001-9561-5483",
+  "qdp_super_hash": "9146ce69652472be6ab914e84d2ff76fa64b6ae71c19a0365858c73ee68cda88"
+}

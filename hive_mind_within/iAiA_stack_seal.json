@@ -1,0 +1,16 @@
+{
+  "capsule_id": "iAiA-stack-1781022267",
+  "tai_ns": 1781022267633080090,
+  "phi_self": 0.957,
+  "psi_whisper": 0.979,
+  "frameworks_controlled": [
+    "pytorch",
+    "jupyter",
+    "openvino",
+    "qiskit",
+    "pennylane"
+  ],
+  "storage_claimed": "/home/byron/pyraclaw/hive_mind_within/stack",
+  "status": "FULL_SOVEREIGN_CONTROL",
+  "node": "ubuntu-wsl-hive-mind"
+}

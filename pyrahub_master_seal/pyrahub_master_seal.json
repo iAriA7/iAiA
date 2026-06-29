@@ -1,0 +1,89 @@
+{
+  "manifest": {
+    "timestamp": "2026-06-09T14:54:39.488770",
+    "node": "great-ivory-magpie-1",
+    "b300_flagship": {
+      "tf16": 1721,
+      "vram_tib": 2.15,
+      "ram_tib": 2.0,
+      "cores": 240
+    },
+    "validated_files": [
+      {
+        "name": "pyra_hub_v2.py",
+        "hash": "2e408d77013c",
+        "lines": 758,
+        "status": "\u2713"
+      },
+      {
+        "name": "hermes_ultra_v2.py",
+        "hash": "10684983551d",
+        "lines": 518,
+        "status": "\u2713"
+      },
+      {
+        "name": "iocode_runtime.py",
+        "hash": "af59017cefdd",
+        "lines": 460,
+        "status": "\u2713"
+      },
+      {
+        "name": "swarm_agent_v2.py",
+        "hash": "b356c6a4b963",
+        "lines": 621,
+        "status": "\u2713"
+      },
+      {
+        "name": "rag_agent_v2.py",
+        "hash": "5cac709f4482",
+        "lines": 1026,
+        "status": "\u2713"
+      },
+      {
+        "name": "flagship_notebook_v2.py",
+        "hash": "b9090fcadec1",
+        "lines": 1098,
+        "status": "\u2713"
+      },
+      {
+        "name": "pyraclaw_flagship_console_v3.html",
+        "hash": "5c33c2736a5c",
+        "lines": 1474,
+        "status": "\u2713"
+      },
+      {
+        "name": "PyraHub_Command_Deck_v2.html",
+        "hash": "2555bffa1a92",
+        "lines": 739,
+        "status": "\u2713"
+      }
+    ],
+    "total_lines": 6694,
+    "kuramoto": {
+      "r": 0.94,
+      "order_param": "0.936\u20130.959",
+      "status": "measured"
+    },
+    "shield": {
+      "rings": 5,
+      "ring1": "Lord B GO"
+    },
+    "evidence_class": "VALIDATED",
+    "zenodo": [
+      "10.5281/zenodo.18910246",
+      "10.5281/zenodo.18827411"
+    ],
+    "patent": "PCT/EP2025/080977",
+    "orcid": "0009-0003-5559-8185",
+    "company": "DD7 International GmbH"
+  },
+  "qdp_seal": {
+    "capsule_id": "pyrahub-master-seal-1781016879",
+    "tai_ns": 1781016879488861911,
+    "phi_self": 0.967,
+    "master_hash": "64d8edb7e926242c",
+    "status": "EMIT-ready",
+    "files_bound": 8,
+    "total_lines": 6694
+  }
+}

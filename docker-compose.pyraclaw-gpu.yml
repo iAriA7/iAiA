@@ -1,0 +1,998 @@
+# PyraClaw GPU Production Stack — PYRA_ISOSCELES 8x H200
+# Patent Pending: PCT/EP2025/080977 | A-GRADE INVENTIONS (professor/PhD level) | A-GRADE INVENTIONS (professor/PhD level) | ORCID: 0009-0001-9561-5483
+# Network: pyraclaw-mesh 172.44.0.0/16
+# Usage: docker compose -f docker-compose.pyraclaw-gpu.yml up -d
+# Instance: pyra_isosceles (8x H200 + 178 CPU Cluster)
+# 8x H200 SXM (141 GiB VRAM each) + 178 vCPU
+# Brilliant professional PyraPower Isosceles — enlightened balanced strength
+#
+# HEAVYWEIGHT SUPER-POWER PYRA_CLUSTER (8x H200 NATIVE)
+# ALL 8 GPUs + ALL 178 CPUs utilised for swarm coordination & super strengths
+# Flagship: Full 8-GPU H200 for AIO Agentic RAG + orchestration
+# Inference: NemoClaw 0-7 (one per GPU) + multiplied swarms (44x8+)
+# All firepower ignited: QDP + NPU (Colab) for spectacular/extraordinary results
+# AIO = PyraClaw Agentic RAG (integrates all chapters of relevance)
+# See: docs/PYRA_CLUSTER.md , scripts/pyra_isosceles_8xh200_deploy.sh , .brev/pyra_claw/
+
+version: "3.9"
+
+x-common: &common
+  restart: unless-stopped
+  env_file: .env
+  logging:
+    driver: json-file
+    options:
+      max-size: "50m"
+      max-file: "5"
+
+x-service-build: &service-build
+  build:
+    context: .
+    dockerfile: Dockerfile
+
+# ============================================================
+# PYRA_CLUSTER HEAVYWEIGHT CONFIG (H200 flagship + L40S pool)
+# ============================================================
+x-pyra-cluster: &pyra-cluster
+  PYRA_CLUSTER: "super_power"
+  PYRA_CLUSTER_MODE: "h200+l40s"
+  H200_FLAGSHIP: "true"
+  L40S_POOL: "true"
+  MULTI_SWARM: "4"  # multiply swarms
+  AGENT_MULTIPLIER: "8"  # 44 * 8 = 352 agents firepower
+  AIO_AGENTIC_RAG: "true"  # all chapters of relevance ingested + agent loops
+  NPU_COLAB: "https://colab.research.google.com/drive/15yYipmMX1kFPxUOjcIFjQ8u8VfifOCNx"
+  FIREPOWER_IGNITED: "spectacular_extraordinary_results"
+
+x-healthcheck-http: &healthcheck-http
+  interval: 30s
+  timeout: 10s
+  retries: 5
+  start_period: 40s
+
+networks:
+  pyraclaw-mesh:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.44.0.0/16
+
+volumes:
+  postgres-data:
+  qdrant-data:
+  redis-data:
+  prometheus-data:
+  grafana-data:
+  nemoclaw-cache:
+
+services:
+  # ============================================================
+  # NemoClaw GPU Inference Cluster (H200 flagship + L40S multiplied pool for PyraCluster)
+  # Heavyweight: H200 for AIO agentic RAG + orchestration, L40S for swarm firepower
+  # ============================================================
+  nemoclaw-0:
+    <<: *common
+    image: nemoclaw:latest
+    container_name: nemoclaw-0
+    hostname: nemoclaw-0
+    ports:
+      - "19000:19000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0"]
+              capabilities: [gpu]
+        limits:
+          memory: 32G
+    runtime: nvidia
+    environment:
+      - NEMOCLAW_NODE_ID=0
+      - NEMOCLAW_PORT=19000
+      - NEMOCLAW_CLUSTER_PEERS=nemoclaw-1:19001,nemoclaw-2:19002,nemoclaw-h200:19010,nemoclaw-l40s-*:1902*
+      - CUDA_VISIBLE_DEVICES=0
+      - <<: *pyra-cluster
+      - NEMOCLAW_CLUSTER_TYPE: "h200+l40s_pyra"
+    volumes:
+      - nemoclaw-cache:/cache
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:19000/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.1.1
+
+  nemoclaw-1:
+    <<: *common
+    image: nemoclaw:latest
+    container_name: nemoclaw-1
+    hostname: nemoclaw-1
+    ports:
+      - "19001:19001"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["1"]
+              capabilities: [gpu]
+        limits:
+          memory: 32G
+    runtime: nvidia
+    environment:
+      - NEMOCLAW_NODE_ID=1
+      - NEMOCLAW_PORT=19001
+      - NEMOCLAW_CLUSTER_PEERS=nemoclaw-0:19000,nemoclaw-2:19002
+      - CUDA_VISIBLE_DEVICES=0
+    volumes:
+      - nemoclaw-cache:/cache
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:19001/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.1.2
+
+  nemoclaw-2:
+    <<: *common
+    image: nemoclaw:latest
+    container_name: nemoclaw-2
+    hostname: nemoclaw-2
+    ports:
+      - "19002:19002"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["2"]
+              capabilities: [gpu]
+        limits:
+          memory: 32G
+    runtime: nvidia
+    environment:
+      - NEMOCLAW_NODE_ID=2
+      - NEMOCLAW_PORT=19002
+      - NEMOCLAW_CLUSTER_PEERS=nemoclaw-0:19000,nemoclaw-1:19001
+      - CUDA_VISIBLE_DEVICES=0
+    volumes:
+      - nemoclaw-cache:/cache
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:19002/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.1.3
+
+  nemoclaw-3:
+    <<: *common
+    image: nemoclaw:latest
+    container_name: nemoclaw-3
+    hostname: nemoclaw-3
+    ports: ["19003:19003"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["3"]
+              capabilities: [gpu]
+        limits: {memory: "64G"}
+    runtime: nvidia
+    environment:
+      - NEMOCLAW_NODE_ID=3
+      - NEMOCLAW_PORT=19003
+      - NEMOCLAW_CLUSTER_PEERS=nemoclaw-0:19000,nemoclaw-1:19001,nemoclaw-2:19002,nemoclaw-4:19004,nemoclaw-5:19005,nemoclaw-6:19006,nemoclaw-7:19007
+      - CUDA_VISIBLE_DEVICES=3
+      - <<: *pyra-cluster
+    volumes: ["nemoclaw-cache:/cache"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:19003/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh: {ipv4_address: 172.44.1.4}
+
+  nemoclaw-4:
+    <<: *common
+    image: nemoclaw:latest
+    container_name: nemoclaw-4
+    hostname: nemoclaw-4
+    ports: ["19004:19004"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["4"]
+              capabilities: [gpu]
+        limits: {memory: "64G"}
+    runtime: nvidia
+    environment:
+      - NEMOCLAW_NODE_ID=4
+      - NEMOCLAW_PORT=19004
+      - NEMOCLAW_CLUSTER_PEERS=nemoclaw-0:19000,nemoclaw-1:19001,nemoclaw-2:19002,nemoclaw-3:19003,nemoclaw-5:19005,nemoclaw-6:19006,nemoclaw-7:19007
+      - CUDA_VISIBLE_DEVICES=4
+      - <<: *pyra-cluster
+    volumes: ["nemoclaw-cache:/cache"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:19004/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh: {ipv4_address: 172.44.1.5}
+
+  nemoclaw-5:
+    <<: *common
+    image: nemoclaw:latest
+    container_name: nemoclaw-5
+    hostname: nemoclaw-5
+    ports: ["19005:19005"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["5"]
+              capabilities: [gpu]
+        limits: {memory: "64G"}
+    runtime: nvidia
+    environment:
+      - NEMOCLAW_NODE_ID=5
+      - NEMOCLAW_PORT=19005
+      - NEMOCLAW_CLUSTER_PEERS=nemoclaw-0:19000,nemoclaw-1:19001,nemoclaw-2:19002,nemoclaw-3:19003,nemoclaw-4:19004,nemoclaw-6:19006,nemoclaw-7:19007
+      - CUDA_VISIBLE_DEVICES=5
+      - <<: *pyra-cluster
+    volumes: ["nemoclaw-cache:/cache"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:19005/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh: {ipv4_address: 172.44.1.6}
+
+  nemoclaw-6:
+    <<: *common
+    image: nemoclaw:latest
+    container_name: nemoclaw-6
+    hostname: nemoclaw-6
+    ports: ["19006:19006"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["6"]
+              capabilities: [gpu]
+        limits: {memory: "64G"}
+    runtime: nvidia
+    environment:
+      - NEMOCLAW_NODE_ID=6
+      - NEMOCLAW_PORT=19006
+      - NEMOCLAW_CLUSTER_PEERS=nemoclaw-0:19000,nemoclaw-1:19001,nemoclaw-2:19002,nemoclaw-3:19003,nemoclaw-4:19004,nemoclaw-5:19005,nemoclaw-7:19007
+      - CUDA_VISIBLE_DEVICES=6
+      - <<: *pyra-cluster
+    volumes: ["nemoclaw-cache:/cache"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:19006/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh: {ipv4_address: 172.44.1.7}
+
+  nemoclaw-7:
+    <<: *common
+    image: nemoclaw:latest
+    container_name: nemoclaw-7
+    hostname: nemoclaw-7
+    ports: ["19007:19007"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["7"]
+              capabilities: [gpu]
+        limits: {memory: "64G"}
+    runtime: nvidia
+    environment:
+      - NEMOCLAW_NODE_ID=7
+      - NEMOCLAW_PORT=19007
+      - NEMOCLAW_CLUSTER_PEERS=nemoclaw-0:19000,nemoclaw-1:19001,nemoclaw-2:19002,nemoclaw-3:19003,nemoclaw-4:19004,nemoclaw-5:19005,nemoclaw-6:19006
+      - CUDA_VISIBLE_DEVICES=7
+      - <<: *pyra-cluster
+    volumes: ["nemoclaw-cache:/cache"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:19007/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh: {ipv4_address: 172.44.1.8}
+
+  nemoclaw-router:
+    <<: *common
+    image: nginx:1.25-alpine
+    container_name: nemoclaw-router
+    hostname: nemoclaw-router
+    ports:
+      - "19080:19080"
+    volumes:
+      - ./infra/nginx/nemoclaw-router.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      nemoclaw-0:
+        condition: service_healthy
+      nemoclaw-1:
+        condition: service_healthy
+      nemoclaw-2:
+        condition: service_healthy
+      nemoclaw-3:
+        condition: service_healthy
+      nemoclaw-4:
+        condition: service_healthy
+      nemoclaw-5:
+        condition: service_healthy
+      nemoclaw-6:
+        condition: service_healthy
+      nemoclaw-7:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:19080/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.1.10
+
+  # ============================================================
+  # Core Services
+  # ============================================================
+  freedom-engine:
+    <<: *common
+    <<: *service-build
+    container_name: freedom-engine
+    hostname: freedom-engine
+    build:
+      context: ./services/freedom-engine
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    environment:
+      - SERVICE_NAME=freedom-engine
+      - PORT=8001
+    depends_on:
+      - redis
+      - postgres
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.2.1
+
+  orchestrator:
+    <<: *common
+    <<: *service-build
+    container_name: orchestrator
+    hostname: orchestrator
+    ports:
+      - "8002:8002"
+    environment:
+      - SERVICE_NAME=orchestrator
+      - PORT=8002
+    depends_on:
+      - redis
+      - postgres
+      - nemoclaw-router
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.2.2
+
+  engine-adapter:
+    <<: *common
+    <<: *service-build
+    container_name: engine-adapter
+    hostname: engine-adapter
+    ports:
+      - "8003:8003"
+    environment:
+      - SERVICE_NAME=engine-adapter
+      - PORT=8003
+    depends_on:
+      - redis
+      - orchestrator
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8003/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.2.3
+
+  rag-gateway:
+    <<: *common
+    <<: *service-build
+    container_name: rag-gateway
+    hostname: rag-gateway
+    ports:
+      - "8004:8004"
+    environment:
+      - SERVICE_NAME=rag-gateway
+      - PORT=8004
+    depends_on:
+      - qdrant
+      - postgres
+      - redis
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8004/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.2.4
+
+  swarm-manager:
+    <<: *common
+    <<: *service-build
+    container_name: swarm-manager
+    hostname: swarm-manager
+    ports:
+      - "8005:8005"
+    environment:
+      - SERVICE_NAME=swarm-manager
+      - PORT=8005
+      - <<: *pyra-cluster
+    depends_on:
+      - redis
+      - orchestrator
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8005/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.2.5
+
+  # Swiss Vault — Fort Knox around swarm + pyra_sandbox (quanta + NPU)
+  swiss-vault:
+    <<: *common
+    <<: *service-build
+    container_name: swiss-vault
+    hostname: swiss-vault
+    ports:
+      - "8020:8020"
+    environment:
+      - SERVICE_NAME=swiss-vault
+      - PORT=8020
+    depends_on:
+      - swarm-manager
+      - pyrabox
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8020/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.2.20
+
+  # PyraBox 3i1 sandbox triad (enhanced with swiss_vault wrap for swarm)
+  pyrabox:
+    <<: *common
+    <<: *service-build
+    container_name: pyrabox
+    hostname: pyrabox
+    ports:
+      - "8016:8016"
+    environment:
+      - SERVICE_NAME=pyrabox
+      - PORT=8016
+    depends_on:
+      - swiss-vault
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8016/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.2.16
+
+  rsfs-core:
+    <<: *common
+    <<: *service-build
+    container_name: rsfs-core
+    hostname: rsfs-core
+    ports:
+      - "8006:8006"
+    environment:
+      - SERVICE_NAME=rsfs-core
+      - PORT=8006
+    depends_on:
+      - redis
+      - postgres
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8006/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.2.6
+
+  deploy-gate:
+    <<: *common
+    <<: *service-build
+    container_name: deploy-gate
+    hostname: deploy-gate
+    ports:
+      - "8007:8007"
+    environment:
+      - SERVICE_NAME=deploy-gate
+      - PORT=8007
+    depends_on:
+      - redis
+      - evidence-ledger
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8007/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.2.7
+
+  evidence-ledger:
+    <<: *common
+    <<: *service-build
+    container_name: evidence-ledger
+    hostname: evidence-ledger
+    ports:
+      - "8009:8009"
+    environment:
+      - SERVICE_NAME=evidence-ledger
+      - PORT=8009
+    depends_on:
+      - postgres
+      - redis
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8009/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.2.9
+
+  kimi-agent:
+    <<: *common
+    <<: *service-build
+    container_name: kimi-agent
+    hostname: kimi-agent
+    ports:
+      - "8012:8012"
+    environment:
+      - SERVICE_NAME=kimi-agent
+      - PORT=8012
+      - KIMI_API_KEY=${KIMI_API_KEY:-}
+      - KIMI_BASE_URL=${KIMI_BASE_URL:-https://api.moonshot.ai/v1}
+      - KIMI_DEFAULT_MODEL=${KIMI_DEFAULT_MODEL:-moonshot-v1-8k}
+      - KIMI_ALLOWED_MODELS=${KIMI_ALLOWED_MODELS:-moonshot-v1-8k,moonshot-v1-32k,moonshot-v1-128k,kimi-k2-0711-preview}
+      - KIMI_MAX_TOKENS_CAP=${KIMI_MAX_TOKENS_CAP:-1024}
+      - KIMI_MAX_BODY_KIB=${KIMI_MAX_BODY_KIB:-64}
+      - KIMI_TIMEOUT_S=${KIMI_TIMEOUT_S:-30}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8012/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.2.10
+
+  erc7007-verifier:
+    <<: *common
+    <<: *service-build
+    container_name: erc7007-verifier
+    hostname: erc7007-verifier
+    ports:
+      - "8010:8010"
+    environment:
+      - SERVICE_NAME=erc7007-verifier
+      - PORT=8010
+      # Optional on-chain lookup (when SEPOLIA_RPC_URL + PYRACLAW_NFT_ADDRESS set):
+      - SEPOLIA_RPC_URL=${SEPOLIA_RPC_URL:-}
+      - ETH_MAINNET_RPC_URL=${ETH_MAINNET_RPC_URL:-}
+      - PYRACLAW_NFT_ADDRESS=${PYRACLAW_NFT_ADDRESS:-}
+      - VERIFIER_MAX_BODY_KIB=${VERIFIER_MAX_BODY_KIB:-256}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8010/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.2.11
+
+  control-panel:
+    <<: *common
+    <<: *service-build
+    container_name: control-panel
+    hostname: control-panel
+    ports:
+      - "8011:8011"
+    environment:
+      - SERVICE_NAME=control-panel
+      - PORT=8011
+      - KIMI_AGENT_URL=http://kimi-agent:8012
+      - VERIFIER_URL=http://erc7007-verifier:8010
+      - LEDGER_URL=http://evidence-ledger:8009
+      # Override the monitored set with PYRACLAW_MONITOR_TARGETS if needed:
+      - PYRACLAW_MONITOR_TARGETS=${PYRACLAW_MONITOR_TARGETS:-}
+    depends_on:
+      - kimi-agent
+      - erc7007-verifier
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8011/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.2.12
+
+  # ============================================================
+  # Neural / Research Services
+  # ============================================================
+  neural-mesh:
+    <<: *common
+    <<: *service-build
+    container_name: neural-mesh
+    hostname: neural-mesh
+    ports:
+      - "9044:9044"
+    environment:
+      - SERVICE_NAME=neural-mesh
+      - PORT=9044
+    depends_on:
+      - redis
+      - qdrant
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9044/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.3.1
+
+  frequency-engine:
+    <<: *common
+    <<: *service-build
+    container_name: frequency-engine
+    hostname: frequency-engine
+    ports:
+      - "9045:9045"
+    environment:
+      - SERVICE_NAME=frequency-engine
+      - PORT=9045
+    depends_on:
+      - redis
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9045/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.3.2
+
+  cortex-mapper:
+    <<: *common
+    <<: *service-build
+    container_name: cortex-mapper
+    hostname: cortex-mapper
+    ports:
+      - "9046:9046"
+    environment:
+      - SERVICE_NAME=cortex-mapper
+      - PORT=9046
+    depends_on:
+      - redis
+      - neural-mesh
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9046/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.3.3
+
+  lorawan-bridge:
+    <<: *common
+    <<: *service-build
+    container_name: lorawan-bridge
+    hostname: lorawan-bridge
+    ports:
+      - "9047:9047"
+    environment:
+      - SERVICE_NAME=lorawan-bridge
+      - PORT=9047
+    depends_on:
+      - redis
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9047/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.3.4
+
+  fractal-forge:
+    <<: *common
+    <<: *service-build
+    container_name: fractal-forge
+    hostname: fractal-forge
+    ports:
+      - "9048:9048"
+    environment:
+      - SERVICE_NAME=fractal-forge
+      - PORT=9048
+    depends_on:
+      - redis
+      - neural-mesh
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9048/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.3.5
+
+  # ============================================================
+  # NVIDIA API Gateway
+  # ============================================================
+  nvidia-api:
+    <<: *common
+    build:
+      context: ./services/nvidia-api
+      dockerfile: Dockerfile
+    container_name: nvidia-api
+    hostname: nvidia-api
+    ports:
+      - "8010:8010"
+    environment:
+      - SERVICE_NAME=nvidia-api
+      - PORT=8010
+      - NVIDIA_API_KEY=${NVIDIA_API_KEY}
+      - NVIDIA_BASE_URL=${NVIDIA_BASE_URL:-https://integrate.api.nvidia.com/v1}
+      - NVIDIA_NEMOTRON_DEFAULT_MODEL=${NVIDIA_NEMOTRON_DEFAULT_MODEL:-nvidia/llama-3.3-nemotron-super-49b-v1}
+      - NVIDIA_NEMOTRON_VISION_MODEL=${NVIDIA_NEMOTRON_VISION_MODEL:-nvidia/llama-3.2-nv-vision-90b}
+      - <<: *pyra-cluster
+      - GPU_POOL: "H200_FLAGHIP+L40S_INFERENCE"
+    depends_on:
+      - redis
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8010/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.2.10
+
+  customer-assistant:
+    <<: *common
+    build:
+      context: ./services/customer-assistant
+      dockerfile: Dockerfile
+    container_name: customer-assistant
+    hostname: customer-assistant
+    ports:
+      - "8011:8011"
+    environment:
+      - SERVICE_NAME=customer-assistant
+      - PORT=8011
+      - NIM_URL=http://nvidia-api:8010
+    depends_on:
+      - nvidia-api
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8011/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.2.11
+
+  # ============================================================
+  # iAiA 2 Cyber Specialist (Claude API)
+  # ============================================================
+  iaia-cyber:
+    <<: *common
+    build:
+      context: ./services/iaia-cyber
+      dockerfile: Dockerfile
+    container_name: iaia-cyber
+    hostname: iaia-cyber
+    ports:
+      - "8012:8012"
+    environment:
+      - SERVICE_NAME=iaia-cyber
+      - PORT=8012
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - IAIA_HAT_MODE=${IAIA_HAT_MODE:-white}
+      - IAIA_AUTH_TOKEN=${IAIA_AUTH_TOKEN:-}
+      - IAIA_PHASE=${IAIA_PHASE:-1}
+    depends_on:
+      - redis
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8012/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.2.12
+
+  # ============================================================
+  # RAG H100 Pipeline (Fabric-Aware)
+  # ============================================================
+  rag-h100:
+    <<: *common
+    build:
+      context: ./services/rag-h100
+      dockerfile: Dockerfile
+    container_name: rag-h100
+    hostname: rag-h100
+    ports:
+      - "8013:8013"
+    environment:
+      - SERVICE_NAME=rag-h100
+      - PORT=8013
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - NIM_URL=http://nvidia-api:8010
+      - PYRACLAW_BRIDGE_URL=${PYRACLAW_BRIDGE_URL:-https://pyraclaw-agent.dd7agents.workers.dev}
+      - EMBED_MODEL=${EMBED_MODEL:-nvidia/nv-embedqa-e5-v5}
+      - RAG_CHUNK_SIZE=${RAG_CHUNK_SIZE:-512}
+      - RAG_TOP_K=${RAG_TOP_K:-5}
+      - PYRACLAW_REPO_ROOT=/repo
+      - <<: *pyra-cluster
+      - AIO: "pyraclaw_agentic_rag"  # heavy AIO for spectacular agentic results from all chapters
+    volumes:
+      - .:/repo:ro
+    depends_on:
+      - nvidia-api
+      - redis
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8013/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.2.13
+
+  # ============================================================
+  # PyraClaw / OpenClaw Wash Pipeline (3-Stage Sovereign Evidence) — rebranded, sandbox + swiss_vault around swarm
+  # ============================================================
+  openclaw-wash:
+    <<: *common
+    build:
+      context: ./services/openclaw-wash
+      dockerfile: Dockerfile
+    container_name: openclaw-wash
+    hostname: openclaw-wash
+    ports:
+      - "8014:8014"
+    environment:
+      - SERVICE_NAME=openclaw-wash
+      - PORT=8014
+      - PYRACLAW_BRIDGE_URL=${PYRACLAW_BRIDGE_URL:-https://pyraclaw-agent.dd7agents.workers.dev}
+      - RAG_H100_URL=http://rag-h100:8013
+      - IAIA_CYBER_URL=http://iaia-cyber:8012
+      - NIM_URL=http://nvidia-api:8010
+    depends_on:
+      - iaia-cyber
+      - rag-h100
+      - redis
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8014/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.2.14
+
+  # ============================================================
+  # Frontend
+  # ============================================================
+  prototype-casa:
+    <<: *common
+    build:
+      context: ./services/prototype-casa
+      dockerfile: Dockerfile
+    container_name: prototype-casa
+    hostname: prototype-casa
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    depends_on:
+      - orchestrator
+      - rag-gateway
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.4.1
+
+  # ============================================================
+  # Data Stores
+  # ============================================================
+  postgres:
+    <<: *common
+    image: pgvector/pgvector:pg16
+    container_name: pyraclaw-postgres
+    hostname: postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB:-pyraclaw}
+      - POSTGRES_USER=${POSTGRES_USER:-pyraclaw}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?POSTGRES_PASSWORD required}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pyraclaw}"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.5.1
+
+  qdrant:
+    <<: *common
+    image: qdrant/qdrant:v1.9.0
+    container_name: pyraclaw-qdrant
+    hostname: qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant-data:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/healthz"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.5.2
+
+  redis:
+    <<: *common
+    image: redis:7.2-alpine
+    container_name: pyraclaw-redis
+    hostname: redis
+    ports:
+      - "6379:6379"
+    command: redis-server --maxmemory 2gb --maxmemory-policy allkeys-lru --appendonly yes
+    volumes:
+      - redis-data:/data
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.5.3
+
+  # ============================================================
+  # Monitoring
+  # ============================================================
+  prometheus:
+    <<: *common
+    image: prom/prometheus:v2.50.0
+    container_name: pyraclaw-prometheus
+    hostname: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=30d"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9090/-/healthy"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.6.1
+
+  grafana:
+    <<: *common
+    image: grafana/grafana:10.3.1
+    container_name: pyraclaw-grafana
+    hostname: grafana
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      <<: *healthcheck-http
+    networks:
+      pyraclaw-mesh:
+        ipv4_address: 172.44.6.2

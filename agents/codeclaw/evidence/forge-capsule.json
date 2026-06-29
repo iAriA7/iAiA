@@ -1,0 +1,18 @@
+{
+  "type": "agent_forge",
+  "agent": "CodeClaw",
+  "agent_id": "f6d9a4f1",
+  "role": "worker",
+  "gpu": "A6000",
+  "port": 8102,
+  "forged_at": "2026-04-09T10:02:02Z",
+  "qdp_layers": {
+  "sha256": "0cbc8fea5b0bf23edc5e232e665fc8fa042261e74f6a706e7a64e5bf56991413",
+  "sha512": "1bc316beb2edc62ee81d58ac61e581eb3a5a9d65ba2f77c081bb96e42eb7804ede5b272294d7b557f63f62a8e0d3573d9881e68dd0a80f49fb22e62d4b3077b8",
+  "sha3_256": "ec9990541553fde83ab65870cadfd3743d7e5a0145c59a4ffb7503aa5a10104d",
+  "hmac_sha256": "7f672c79fc9e534d11226cbdbcf6b5c1b0e6b3ac371ea7e916ce8521b728d835"
+},
+  "patent": "PCT/EP2025/080977",
+  "orcid": "0009-0001-9561-5483",
+  "qdp_super_hash": "9146ce69652472be6ab914e84d2ff76fa64b6ae71c19a0365858c73ee68cda88"
+}

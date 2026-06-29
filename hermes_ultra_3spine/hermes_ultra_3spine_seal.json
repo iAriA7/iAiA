@@ -1,0 +1,14 @@
+{
+  "capsule_id": "hermes-ultra-3spine-1781016855",
+  "tai_ns": 1781016855380450006,
+  "phi_self": 0.958,
+  "kuramoto_order_param": "0.936\u20130.959",
+  "r_value": 0.94,
+  "edge_tests": "7/7 pass",
+  "shield_rings": 5,
+  "evidence_class": "MEASURED",
+  "zenodo_pyraclaw": "10.5281/zenodo.18910246",
+  "status": "EMIT-ready",
+  "variance_gate": "passed",
+  "node": "great-ivory-magpie-1"
+}

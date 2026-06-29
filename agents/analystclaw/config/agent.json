@@ -1,0 +1,37 @@
+{
+  "agent": {
+    "name": "AnalystClaw",
+    "id": "59abca59",
+    "role": "analyst",
+    "version": "2.0.0",
+    "model": "claude-sonnet-4-20250514",
+    "description": "RSFS scoring — 8-dimension quality evaluation",
+    "forged_at": "2026-04-09T10:02:02Z"
+  },
+  "deployment": {
+    "gpu": "A4000",
+    "gpu_index": 2,
+    "fleet_instance": "pyraclaw-power",
+    "fleet_id": "84m1nha3",
+    "port": 8107
+  },
+  "governance": {
+    "patent": "PCT/EP2025/080977",
+    "patent_us": "US 19/541,276",
+    "orcid": "0009-0001-9561-5483",
+    "qdp_enabled": true,
+    "rsfs_c_opt": 78.42,
+    "rsfs_c_crit": 52.79,
+    "rsfs_phi": 0.77,
+    "rsfs_kappa": 0.618
+  },
+  "endpoints": {
+    "health": "/health",
+    "identity": "/identity",
+    "task": "/task",
+    "evidence": "/evidence",
+    "rsfs": "/rsfs",
+    "reason": "/reason",
+    "role_specific": "/evaluate,/score"
+  }
+}

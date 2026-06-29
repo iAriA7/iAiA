@@ -1,0 +1,18 @@
+{
+  "type": "agent_forge",
+  "agent": "AnalystClaw",
+  "agent_id": "59abca59",
+  "role": "analyst",
+  "gpu": "A4000",
+  "port": 8107,
+  "forged_at": "2026-04-09T10:02:02Z",
+  "qdp_layers": {
+  "sha256": "ba2a5cb9dd05c4f4705906a124c24cafef102891636ea7c473e57e7c9fde334b",
+  "sha512": "0825a1a8b9259f6a7ad124faad2f1b417b944c1d45be11cc6790e75b2ec2229a283fc9394bf835c885c52f652fdf348dd97d1f4301e600c57b48d2331da4f18c",
+  "sha3_256": "a81bfe13e87057f1cf6b0d80a21e78492fca87b9658d930142c901f86e85b0f5",
+  "hmac_sha256": "711bcf97a01ff26e5f739a6c162bc2a23f4ca62cc16c7de66a4dc6728bfd6911"
+},
+  "patent": "PCT/EP2025/080977",
+  "orcid": "0009-0001-9561-5483",
+  "qdp_super_hash": "9146ce69652472be6ab914e84d2ff76fa64b6ae71c19a0365858c73ee68cda88"
+}

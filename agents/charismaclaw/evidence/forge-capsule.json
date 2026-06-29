@@ -1,0 +1,18 @@
+{
+  "type": "agent_forge",
+  "agent": "CharismaClaw",
+  "agent_id": "75114841",
+  "role": "bridge",
+  "gpu": "A4000",
+  "port": 8103,
+  "forged_at": "2026-04-09T10:02:02Z",
+  "qdp_layers": {
+  "sha256": "e7b597eba9567940696f099d6ffd26b3d70e0297db996ab472e0d0da472286e3",
+  "sha512": "838cbf7615c5dfc40203bfba03e549fc54fb73e305dd7f76a5dcb92a28b70d6351e5878136d14fd5dda149f49275dcafb86e8a509be514728fdfb76d7dec3269",
+  "sha3_256": "f20e1a5747baae7255b15712cf0ff2e265fc76cb048cf8a073abec5eb8572f59",
+  "hmac_sha256": "5f08e9d77e8db5d1490fe7148d389eaf6ac79d8be566095a5afb0cf2b28bb60c"
+},
+  "patent": "PCT/EP2025/080977",
+  "orcid": "0009-0001-9561-5483",
+  "qdp_super_hash": "9146ce69652472be6ab914e84d2ff76fa64b6ae71c19a0365858c73ee68cda88"
+}

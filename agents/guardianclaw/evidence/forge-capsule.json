@@ -1,0 +1,18 @@
+{
+  "type": "agent_forge",
+  "agent": "GuardianClaw",
+  "agent_id": "9bd68e74",
+  "role": "guardian",
+  "gpu": "A6000",
+  "port": 8104,
+  "forged_at": "2026-04-09T10:02:02Z",
+  "qdp_layers": {
+  "sha256": "72fad6b6506bff9a4590c001f97b2b138b0a1ef6792ea96e7558151903fc8b36",
+  "sha512": "be4fd17cb2d1d517ca712cfd1099252b9503575cc6da3b62110367edbaf69bd358eba68d1c813d538da432905ed039591232cdc23aca42dbe023ee95ce26e620",
+  "sha3_256": "33b3cd3b1a85848e70dc7590f899e30812b8281914b52e17f0afbe6fa67aadbb",
+  "hmac_sha256": "db93a08128910bf525ad0267e9837ff34442b42b1eca908fa60bcc618b85596b"
+},
+  "patent": "PCT/EP2025/080977",
+  "orcid": "0009-0001-9561-5483",
+  "qdp_super_hash": "9146ce69652472be6ab914e84d2ff76fa64b6ae71c19a0365858c73ee68cda88"
+}

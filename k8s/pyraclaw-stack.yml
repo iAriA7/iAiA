@@ -1,0 +1,341 @@
+# PyraClaw Sovereign Stack — K3s/K8s Deployment
+# Compatible with both K3s (lightweight) and K8s (production)
+# GPU nodes require NVIDIA device plugin
+# Patent Pending: PCT/EP2025/080977 | A-GRADE INVENTIONS (professor/PhD level) | DOI: 10.5281/zenodo.18910246
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rag-h100
+  namespace: pyraclaw
+  labels: {app: rag-h100, tier: compute}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: rag-h100}
+  template:
+    metadata:
+      labels: {app: rag-h100, tier: compute, gpu: required}
+    spec:
+      containers:
+      - name: rag-h100
+        image: pyraclaw/rag-h100:latest
+        ports: [{containerPort: 8013}]
+        env:
+        - {name: ANTHROPIC_API_KEY, valueFrom: {secretKeyRef: {name: pyraclaw-secrets, key: anthropic-api-key}}}
+        - {name: NIM_URL, value: "http://nvidia-api:8010"}
+        - {name: PYRACLAW_REPO_ROOT, value: "/repo"}
+        resources:
+          limits: {nvidia.com/gpu: "1", memory: "32Gi"}
+          requests: {memory: "8Gi", cpu: "4"}
+        livenessProbe:
+          httpGet: {path: /health, port: 8013}
+          initialDelaySeconds: 30
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: iaia-cyber
+  namespace: pyraclaw
+  labels: {app: iaia-cyber, tier: security}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: iaia-cyber}
+  template:
+    metadata:
+      labels: {app: iaia-cyber, tier: security}
+    spec:
+      containers:
+      - name: iaia-cyber
+        image: pyraclaw/iaia-cyber:latest
+        ports: [{containerPort: 8012}]
+        env:
+        - {name: ANTHROPIC_API_KEY, valueFrom: {secretKeyRef: {name: pyraclaw-secrets, key: anthropic-api-key}}}
+        - {name: IAIA_HAT_MODE, value: "white"}
+        resources:
+          limits: {memory: "4Gi"}
+          requests: {memory: "1Gi", cpu: "1"}
+        livenessProbe:
+          httpGet: {path: /health, port: 8012}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openclaw-wash
+  namespace: pyraclaw
+  labels: {app: openclaw-wash, tier: evidence}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: openclaw-wash}
+  template:
+    metadata:
+      labels: {app: openclaw-wash, tier: evidence}
+    spec:
+      containers:
+      - name: openclaw-wash
+        image: pyraclaw/openclaw-wash:latest
+        ports: [{containerPort: 8014}]
+        resources:
+          limits: {memory: "2Gi"}
+          requests: {memory: "512Mi", cpu: "500m"}
+        livenessProbe:
+          httpGet: {path: /health, port: 8014}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tolpi
+  namespace: pyraclaw
+  labels: {app: tolpi, tier: apex}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: tolpi}
+  template:
+    metadata:
+      labels: {app: tolpi, tier: apex}
+    spec:
+      containers:
+      - name: tolpi
+        image: pyraclaw/tolpi:latest
+        ports: [{containerPort: 8021}]
+        env:
+        - {name: ANTHROPIC_API_KEY, valueFrom: {secretKeyRef: {name: pyraclaw-secrets, key: anthropic-api-key}}}
+        resources:
+          limits: {memory: "4Gi"}
+          requests: {memory: "1Gi", cpu: "1"}
+        livenessProbe:
+          httpGet: {path: /health, port: 8021}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: obmi
+  namespace: pyraclaw
+  labels: {app: obmi, tier: routing}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: obmi}
+  template:
+    metadata:
+      labels: {app: obmi, tier: routing}
+    spec:
+      containers:
+      - name: obmi
+        image: pyraclaw/obmi:latest
+        ports: [{containerPort: 8020}]
+        resources:
+          limits: {memory: "2Gi"}
+          requests: {memory: "512Mi", cpu: "500m"}
+---
+# Services
+apiVersion: v1
+kind: Service
+metadata: {name: rag-h100, namespace: pyraclaw}
+spec:
+  selector: {app: rag-h100}
+  ports: [{port: 8013, targetPort: 8013}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: iaia-cyber, namespace: pyraclaw}
+spec:
+  selector: {app: iaia-cyber}
+  ports: [{port: 8012, targetPort: 8012}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: openclaw-wash, namespace: pyraclaw}
+spec:
+  selector: {app: openclaw-wash}
+  ports: [{port: 8014, targetPort: 8014}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: tolpi, namespace: pyraclaw}
+spec:
+  selector: {app: tolpi}
+  ports: [{port: 8021, targetPort: 8021}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: obmi, namespace: pyraclaw}
+spec:
+  selector: {app: obmi}
+  ports: [{port: 8020, targetPort: 8020}]
+---
+# ============================================================
+# PYRA_CLUSTER HEAVYWEIGHT SUPER-POWER (H200 + L40S)
+# Multi-node, multi-swarm (multiply agents/nodes/servers)
+# AIO = PyraClaw Agentic RAG (integrates ALL chapters of relevance)
+# Firepower ignited for spectacular/extraordinary results (as in Colab NPU)
+# H200: flagship for heavy agentic RAG + orchestration + NPU sim
+# L40S: inference pool for swarms, nemo, multiplied scale
+# See: docs/PYRA_CLUSTER.md , swarm-manager /wrap_pyra_sandbox + cluster APIs
+# ============================================================
+
+# ConfigMap for PyraCluster
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pyra-cluster-config
+  namespace: pyraclaw
+data:
+  PYRA_CLUSTER: "super_power_h200_l40s"
+  PYRA_CLUSTER_MODE: "h200+l40s"
+  MULTI_SWARM_COUNT: "4"
+  AGENT_MULTIPLIER: "8"  # 44 base * 8 = 352+ agents
+  AIO_AGENTIC_RAG: "enabled"
+  NPU_COLAB: "https://colab.research.google.com/drive/15yYipmMX1kFPxUOjcIFjQ8u8VfifOCNx"
+  FIREPOWER: "ignited_spectacular_results"
+  INTEGRATED_CHAPTERS: "PYRAIDE_SPEC,STEALTH_SOVEREIGN_RUNTIME,STRATEGY_DEMO_GUIDE,compliance/*,WEB_SUPERSTRUCTURE,MULTI-REPO-ORCHESTRATION + all agent specs + rag chapters"
+---
+# H200 Flagship (heavy agentic RAG AIO + swarm HQ)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rag-h200-aio
+  namespace: pyraclaw
+  labels: {app: rag-h200-aio, tier: compute, gpu: h200, pyra-cluster: super}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: rag-h200-aio}
+  template:
+    metadata:
+      labels: {app: rag-h200-aio, tier: compute, gpu: h200, pyra-cluster: super}
+    spec:
+      nodeSelector:
+        gpu-type: h200
+      containers:
+      - name: rag-h200-aio
+        image: pyraclaw/rag-h100:latest  # reuse, H200 compatible
+        ports: [{containerPort: 8013}]
+        env:
+        - {name: SERVICE_NAME, value: "rag-h200-aio"}
+        - {name: AIO, value: "pyraclaw_agentic_rag"}
+        - {name: PYRA_CLUSTER, valueFrom: {configMapKeyRef: {name: pyra-cluster-config, key: PYRA_CLUSTER}}}
+        - {name: AIO_AGENTIC_RAG, valueFrom: {configMapKeyRef: {name: pyra-cluster-config, key: AIO_AGENTIC_RAG}}}
+        - {name: NPU_COLAB, valueFrom: {configMapKeyRef: {name: pyra-cluster-config, key: NPU_COLAB}}}
+        - {name: INTEGRATED_CHAPTERS, valueFrom: {configMapKeyRef: {name: pyra-cluster-config, key: INTEGRATED_CHAPTERS}}}
+        resources:
+          limits: {nvidia.com/gpu: "1", memory: "128Gi"}  # H200 beast mode
+          requests: {memory: "32Gi", cpu: "8", nvidia.com/gpu: "1"}
+        livenessProbe:
+          httpGet: {path: /health, port: 8013}
+          initialDelaySeconds: 45
+---
+# L40S Inference Pool (multiplied swarms, agents, nodes)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: swarm-l40s-pool
+  namespace: pyraclaw
+  labels: {app: swarm-l40s-pool, tier: swarm, gpu: l40s, pyra-cluster: super}
+spec:
+  replicas: 4  # multiply swarms/nodes
+  selector:
+    matchLabels: {app: swarm-l40s-pool}
+  template:
+    metadata:
+      labels: {app: swarm-l40s-pool, tier: swarm, gpu: l40s, pyra-cluster: super}
+    spec:
+      nodeSelector:
+        gpu-type: l40s
+      containers:
+      - name: swarm-l40s-pool
+        image: pyraclaw/swarm-manager:latest
+        ports: [{containerPort: 8005}]
+        env:
+        - {name: SERVICE_NAME, value: "swarm-l40s-pool"}
+        - {name: PYRA_CLUSTER, valueFrom: {configMapKeyRef: {name: pyra-cluster-config, key: PYRA_CLUSTER}}}
+        - {name: MULTI_SWARM, valueFrom: {configMapKeyRef: {name: pyra-cluster-config, key: MULTI_SWARM_COUNT}}}
+        - {name: AGENT_MULTIPLIER, valueFrom: {configMapKeyRef: {name: pyra-cluster-config, key: AGENT_MULTIPLIER}}}
+        - {name: FIREPOWER_IGNITED, valueFrom: {configMapKeyRef: {name: pyra-cluster-config, key: FIREPOWER}}}
+        resources:
+          limits: {nvidia.com/gpu: "2", memory: "48Gi"}  # L40S pool
+          requests: {memory: "8Gi", cpu: "4", nvidia.com/gpu: "1"}
+---
+# Swiss Vault + PyraSandbox for the entire super cluster (QDP across nodes)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: swiss-vault-cluster
+  namespace: pyraclaw
+  labels: {app: swiss-vault-cluster, tier: security, pyra-cluster: super}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: swiss-vault-cluster}
+  template:
+    metadata:
+      labels: {app: swiss-vault-cluster, tier: security, pyra-cluster: super}
+    spec:
+      containers:
+      - name: swiss-vault-cluster
+        image: pyraclaw/swiss-vault:latest
+        ports: [{containerPort: 8020}]
+        env:
+        - {name: SERVICE_NAME, value: "swiss-vault-cluster"}
+        - {name: PYRA_CLUSTER, valueFrom: {configMapKeyRef: {name: pyra-cluster-config, key: PYRA_CLUSTER}}}
+        resources:
+          limits: {memory: "8Gi"}
+          requests: {memory: "2Gi", cpu: "2"}
+---
+# PyraBox sandbox triad (cluster wide)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pyrabox-cluster
+  namespace: pyraclaw
+  labels: {app: pyrabox-cluster, tier: sandbox, pyra-cluster: super}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: pyrabox-cluster}
+  template:
+    metadata:
+      labels: {app: pyrabox-cluster, tier: sandbox, pyra-cluster: super}
+    spec:
+      containers:
+      - name: pyrabox-cluster
+        image: pyraclaw/pyrabox:latest
+        ports: [{containerPort: 8016}]
+        env:
+        - {name: SERVICE_NAME, value: "pyrabox-cluster"}
+        - {name: PYRA_CLUSTER, valueFrom: {configMapKeyRef: {name: pyra-cluster-config, key: PYRA_CLUSTER}}}
+        resources:
+          limits: {memory: "4Gi"}
+          requests: {memory: "1Gi", cpu: "1"}
+---
+# Cluster Services
+apiVersion: v1
+kind: Service
+metadata: {name: rag-h200-aio, namespace: pyraclaw}
+spec:
+  selector: {app: rag-h200-aio}
+  ports: [{port: 8013, targetPort: 8013}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: swarm-l40s-pool, namespace: pyraclaw}
+spec:
+  selector: {app: swarm-l40s-pool}
+  ports: [{port: 8005, targetPort: 8005}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: swiss-vault-cluster, namespace: pyraclaw}
+spec:
+  selector: {app: swiss-vault-cluster}
+  ports: [{port: 8020, targetPort: 8020}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: pyrabox-cluster, namespace: pyraclaw}
+spec:
+  selector: {app: pyrabox-cluster}
+  ports: [{port: 8016, targetPort: 8016}]

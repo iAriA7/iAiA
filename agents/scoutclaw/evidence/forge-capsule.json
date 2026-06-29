@@ -1,0 +1,18 @@
+{
+  "type": "agent_forge",
+  "agent": "ScoutClaw",
+  "agent_id": "e4b2b5a6",
+  "role": "scout",
+  "gpu": "H100",
+  "port": 8106,
+  "forged_at": "2026-04-09T10:02:02Z",
+  "qdp_layers": {
+  "sha256": "6d764172faf21f93b3718f1771cfbfa002e20b9c9c5161c44c26faa92435180c",
+  "sha512": "e7d99cc2115eda5d37864ceada54febea897ff7fbcaca11e43217c674a4943ce13a0664507535cebe57fca36487126e073a6886d28c67056a01e9e921e2f137c",
+  "sha3_256": "ed989888918f66b88b1761c92cb118055eb816b628c4445a6013f1c19d42c8bf",
+  "hmac_sha256": "5dcb4d9ce3a4efb8411c8ddf0d935a0800bdcee04b3d4736f9b20d258d29306b"
+},
+  "patent": "PCT/EP2025/080977",
+  "orcid": "0009-0001-9561-5483",
+  "qdp_super_hash": "9146ce69652472be6ab914e84d2ff76fa64b6ae71c19a0365858c73ee68cda88"
+}

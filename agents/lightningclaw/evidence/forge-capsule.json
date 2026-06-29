@@ -1,0 +1,18 @@
+{
+  "type": "agent_forge",
+  "agent": "LightningClaw",
+  "agent_id": "6230821d",
+  "role": "orchestrator",
+  "gpu": "H100",
+  "port": 8101,
+  "forged_at": "2026-04-09T10:02:02Z",
+  "qdp_layers": {
+  "sha256": "8a6ca5e727c5cdddf4ed2e960c5d8a46a8bbf62027194f23a196139c016c1cbb",
+  "sha512": "d53c0a8a20c1b15dc7169aedf632b38100626b763c34bf2dfc24faf5e1a8646606fa11fe4064766f10fe4a52c6aaa462240f9ce6eecc6b7e245a6fc80a0d4cbb",
+  "sha3_256": "5bc3f14b48f230816ffdc9ef1d07aaed1f8bb157c590c98bafa42b5dcbf9209f",
+  "hmac_sha256": "031260bb233617d3f2aa88a269f0f32e27c1cb441004398dd8ce9ba9787b3b18"
+},
+  "patent": "PCT/EP2025/080977",
+  "orcid": "0009-0001-9561-5483",
+  "qdp_super_hash": "9146ce69652472be6ab914e84d2ff76fa64b6ae71c19a0365858c73ee68cda88"
+}

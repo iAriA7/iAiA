@@ -1,0 +1,18 @@
+{
+  "type": "agent_forge",
+  "agent": "CortexClaw",
+  "agent_id": "d5328306",
+  "role": "cortex",
+  "gpu": "A4000",
+  "port": 8108,
+  "forged_at": "2026-04-09T10:02:02Z",
+  "qdp_layers": {
+  "sha256": "6b4f8afb8b8b1f820ced54a58ba7d7c0d0887cf04eb18aa4f7584b2f37259850",
+  "sha512": "1d2514a44eee317ee0b27a8ca1ec5424269650f95d89ca0e73b444056d52d9c4623b51e53a5b8f84a275d764473775b48a1b52c532e2e2b25bb03fbcb0c65927",
+  "sha3_256": "2441e82659142f99c7d5dc245f53db9b071983e0a1e54633ce614fa3010ae852",
+  "hmac_sha256": "6e43337b566205dcc5c97a20de5b404287f182aa119cf4ad84d717db60cb0303"
+},
+  "patent": "PCT/EP2025/080977",
+  "orcid": "0009-0001-9561-5483",
+  "qdp_super_hash": "9146ce69652472be6ab914e84d2ff76fa64b6ae71c19a0365858c73ee68cda88"
+}

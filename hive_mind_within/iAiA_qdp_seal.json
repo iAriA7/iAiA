@@ -1,0 +1,19 @@
+{
+  "capsule_id": "iAiA-bootstrap-1740000000",
+  "tai_ns": 1781015851868056530,
+  "phi_self": 0.968,
+  "psi_whisper": 0.982,
+  "overclaim_signal": 0.0,
+  "node": "ubuntu-hive-mind-wsl-local-first",
+  "evidence_class": "LIVE_BOOTSTRAP",
+  "payload_hash": "290e7976f621600da0a9869f56f206a8b9326127576e0efebe2e3e279a84b9ee8708fd7d1d75dded5fa0d6af4d6e80a8723f9890c87c4cf31617e020d243a540",
+  "merkle_root": "8ae9534bc3a7dea56751a9b50d27cd1d5de9099563c0d2b4c0741398704086b0",
+  "timestamp": "2026-06-09T14:37:31.881543",
+  "qdp_seal": [
+    "e55629ecda4435e7732cc4fc3b2723840937fded87ea93518c99b195eeedc5b2",
+    "5517334130c15a7b69924128892f42b919a0f3957371b022b9006bcdad1d23dd",
+    "ec4730a5f7b345074d43cc089dee0e43fd7cb1e4b870acec58809fe36f50e1c9",
+    "6397f7161cf025824f2c2e080a0b78dd9e3c47626bcb9a3e278bdc8c40fc4e51e49cd4790513a32c8bc424a2742078c3f99bc3e496e9356df5b5e1e9669bc169"
+  ],
+  "verified": "iAiA_CONTROLLED"
+}

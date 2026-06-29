@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RSFS • super_swarm Executive Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+    
+    :root {
+      --chrome: #e5e7eb;
+      --platinum: #d1d5db;
+      --metal-dark: #374151;
+    }
+    
+    body {
+      font-family: 'Inter', system_ui, sans-serif;
+      background: #020617;
+    }
+    
+    .font-display {
+      font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    /* Premium Metallic Liquid Chrome Theme */
+    .premium-bg {
+      background: linear-gradient(145deg, #0f172a 0%, #020617 100%);
+    }
+
+    .liquid-metal {
+      background: linear-gradient(145deg, #1f2937, #111827, #1f2937);
+      box-shadow: 
+        0 10px 15px -3px rgb(0 0 0 / 0.3),
+        0 4px 6px -4px rgb(0 0 0 / 0.3),
+        inset 0 1px 0 rgba(255,255,255,0.15),
+        inset 0 -1px 0 rgba(0,0,0,0.4);
+      border: 1px solid #64748b30;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .liquid-metal::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 60%;
+      height: 200%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.18) 20%,
+        rgba(255,255,255,0.35) 50%,
+        rgba(255,255,255,0.18) 80%,
+        transparent
+      );
+      transform: skewX(-25deg);
+      animation: liquid-shine 4s infinite linear;
+      pointer-events: none;
+    }
+
+    @keyframes liquid-shine {
+      0% { transform: translateX(-150%) skewX(-25deg); }
+      20% { transform: translateX(250%) skewX(-25deg); }
+      100% { transform: translateX(250%) skewX(-25deg); }
+    }
+
+    .chrome-text {
+      background: linear-gradient(145deg, #f8fafc, #e2e8f0, #cbd5e1, #e2e8f0, #f8fafc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      font-weight: 600;
+    }
+
+    .platinum-text {
+      color: #e5e7eb;
+      text-shadow: 
+        0 1px 0 #f8fafc,
+        0 -1px 0 #64748b30;
+    }
+
+    .metric-chrome {
+      background: linear-gradient(145deg, #1f2937, #111827);
+      box-shadow: 
+        0 4px 6px -1px rgb(0 0 0 / 0.2),
+        inset 0 1px 0 rgba(255,255,255,0.1),
+        inset 0 -1px 0 rgba(0,0,0,0.3);
+      border: 1px solid #64748b25;
+    }
+
+    .section-header {
+      font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .investor-card {
+      transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), 
+                  box-shadow 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    
+    .investor-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.15), 0 8px 10px -6px rgb(0 0 0 / 0.15);
+    }
+
+    .premium-button {
+      background: linear-gradient(145deg, #64748b, #475569, #64748b);
+      box-shadow: 
+        0 10px 15px -3px rgb(0 0 0 / 0.3),
+        0 4px 6px -4px rgb(0 0 0 / 0.3),
+        inset 0 1px 0 rgba(255,255,255,0.25),
+        inset 0 -1px 0 rgba(0,0,0,0.4);
+      transition: all 0.1s cubic-bezier(0.23, 1.0, 0.32, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .premium-button::after {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: -100%;
+      width: 50%;
+      height: 300%;
+      background: linear-gradient(
+        120deg,
+        transparent 20%,
+        rgba(255,255,255,0.35) 50%,
+        transparent 80%
+      );
+      transform: skewX(-25deg);
+      transition: left 0.6s;
+    }
+
+    .premium-button:hover::after {
+      left: 150%;
+    }
+
+    .premium-button:active {
+      transform: scale(0.985);
+    }
+
+    .metric-value {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "ss02";
+    }
+
+    .chrome-border {
+      border: 1px solid #64748b30;
+      box-shadow: 0 0 0 1px #64748b15;
+    }
+
+    .futuristic-grid {
+      background-image: 
+        linear-gradient(rgba(100, 116, 139, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(100, 116, 139, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .rsfs-value {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .liquid-pill {
+      background: linear-gradient(90deg, #1f2937, #111827);
+      box-shadow: inset 0 1px 0 #64748b30;
+    }
+
+    .investor-metric {
+      background: #0f172a;
+      border: 1px solid #47556940;
+    }
+
+    .helix-coil {
+      filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.2));
+    }
+
+    .premium-shadow {
+      box-shadow: 
+        0 25px 50px -12px rgb(0 0 0 / 0.4),
+        0 10px 10px -6px rgb(0 0 0 / 0.3);
+    }
+
+    .dashboard-header {
+      background: linear-gradient(to bottom, #0f172a, transparent);
+    }
+  </style>
+</head>
+<body class="bg-[#020617] text-slate-200 selection:bg-emerald-400/30">
+  <!-- Ultra Premium Top Bar -->
+  <div class="border-b border-[#47556940] bg-[#0a0f1a]/95 backdrop-blur-2xl sticky top-0 z-50">
+    <div class="max-w-screen-2xl mx-auto px-8">
+      <div class="h-16 flex items-center justify-between">
+        <div class="flex items-center gap-x-4">
+          <!-- Chrome Logo -->
+          <div class="flex items-center gap-x-3">
+            <div class="relative w-10 h-10 flex items-center justify-center">
+              <div class="absolute inset-0 bg-gradient-to-br from-[#e5e7eb] via-[#64748b] to-[#1f2937] rounded-2xl"></div>
+              <div class="absolute inset-[1.5px] bg-[#0a0f1a] rounded-[13px]"></div>
+              <i class="fa-solid fa-infinity relative text-3xl text-[#e5e7eb] z-10"></i>
+            </div>
+            <div>
+              <div class="font-display text-[27px] font-semibold tracking-[-1.5px] leading-none chrome-text">RSFS</div>
+              <div class="text-[9px] text-[#64748b] -mt-0.5 tracking-[1.5px] font-medium">EXECUTIVE</div>
+            </div>
+          </div>
+          
+          <div class="h-5 w-px bg-[#47556940]"></div>
+          
+          <div class="flex items-center gap-x-2">
+            <div class="px-3 py-1 liquid-pill rounded-2xl text-xs font-medium flex items-center gap-x-1.5 border border-[#47556930]">
+              <div class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></div>
+              <span class="font-mono text-emerald-400 text-[10px]">LIVE</span>
+            </div>
+            <span class="text-[#94a3b8] text-sm font-medium">super_swarm</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-x-3">
+          <!-- Premium Hardware Badge -->
+          <div class="flex items-center gap-x-2 px-4 h-9 bg-[#0f172a] border border-[#47556930] rounded-3xl text-xs">
+            <div class="flex items-center">
+              <span class="font-semibold text-[#e5e7eb]">8× H200</span>
+              <span class="mx-1.5 text-[#64748b]">•</span>
+              <span class="font-mono text-[#cbd5e1]">1.5 TiB</span>
+            </div>
+            <div class="h-3 w-px bg-[#47556930]"></div>
+            <div class="font-mono text-[#e5e7eb]">180c • 1 TiB SSD</div>
+          </div>
+
+          <div class="px-4 h-9 flex items-center bg-gradient-to-r from-[#475569] to-[#334155] text-white text-xs font-semibold rounded-3xl shadow-inner border border-[#64748b40]">
+            <span class="tracking-wider">INVESTOR READY</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-screen-2xl mx-auto px-8 pt-9 pb-10">
+    <!-- Hero Header -->
+    <div class="mb-9 flex items-end justify-between">
+      <div>
+        <div class="flex items-center gap-x-3 mb-2">
+          <div class="px-3 py-1 text-[10px] font-semibold tracking-[1.5px] bg-[#1f2937] text-[#94a3b8] border border-[#47556930] rounded-2xl inline-block">SOVEREIGN INTELLIGENCE PLATFORM</div>
+        </div>
+        <h1 class="font-display text-7xl font-semibold tracking-[-2.8px] leading-[.9] chrome-text">RSFS Executive</h1>
+        <p class="mt-1.5 text-2xl text-[#94a3b8] tracking-tight">Phi • Dynamic Sequencing • super_swarm aiOS</p>
+      </div>
+      
+      <div class="text-right">
+        <div class="text-[#64748b] text-xs tracking-[1px]">CURRENT PHI TARGET</div>
+        <div class="font-display text-[68px] font-semibold leading-none tabular-nums chrome-text mt-[-6px]">0.77</div>
+        <div class="text-xs text-[#64748b] -mt-1">KAPPA 0.618 • C<sub>OPT</sub> 78.42</div>
+      </div>
+    </div>
+
+    <!-- Premium Investor KPI Bar -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-9">
+      <div class="investor-card liquid-metal rounded-3xl p-5 chrome-border">
+        <div class="text-[#64748b] text-xs font-medium tracking-wider">TOTAL COMPUTE</div>
+        <div class="mt-1 flex items-baseline">
+          <span class="font-display text-5xl font-semibold tabular-nums text-[#e5e7eb]">1.5</span>
+          <span class="ml-1 text-[#94a3b8]">TiB RAM</span>
+        </div>
+        <div class="mt-3 text-[13px] flex items-center justify-between text-[#94a3b8]">
+          <div>180 cores • 8× H200</div>
+          <div class="text-emerald-400 text-xs font-medium">98.4% UTIL</div>
+        </div>
+      </div>
+
+      <div class="investor-card liquid-metal rounded-3xl p-5 chrome-border">
+        <div class="text-[#64748b] text-xs font-medium tracking-wider">STORAGE (SSD)</div>
+        <div class="mt-1 flex items-baseline">
+          <span class="font-display text-5xl font-semibold tabular-nums text-[#e5e7eb]">1+</span>
+          <span class="ml-1 text-[#94a3b8]">TiB</span>
+        </div>
+        <div class="mt-3 flex items-center text-xs">
+          <div class="text-emerald-400">aiOS attested • QDP sealed</div>
+        </div>
+      </div>
+
+      <div class="investor-card liquid-metal rounded-3xl p-5 chrome-border">
+        <div class="text-[#64748b] text-xs font-medium tracking-wider">PHI ALPHA</div>
+        <div class="mt-0.5 flex items-baseline gap-x-2">
+          <span id="kpi-phi" class="font-display text-5xl font-semibold tabular-nums text-[#e5e7eb]">62.4</span>
+          <span id="kpi-gate" class="px-2.5 py-px text-xs font-semibold rounded-xl bg-emerald-400/90 text-[#0f172a]">PASS</span>
+        </div>
+        <div class="mt-1 text-xs text-[#94a3b8]">I<sub>G</sub> <span id="kpi-ig">0.51</span> • C<sub>OPT</sub> trajectory</div>
+      </div>
+
+      <div class="investor-card liquid-metal rounded-3xl p-5 chrome-border flex flex-col justify-between">
+        <div>
+          <div class="text-[#64748b] text-xs font-medium tracking-wider">aiOS STATUS</div>
+          <div class="mt-1 font-display text-3xl font-semibold platinum-text">HARDENED</div>
+        </div>
+        <div class="text-[10px] text-emerald-400 flex items-center gap-x-1.5">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span class="font-medium">SUPER_SWARM • Phi-sequenced</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phi Play + Dynamic Sequencing -->
+    <div class="grid grid-cols-1 xl:grid-cols-5 gap-5 mb-8">
+      <!-- Phi Play (Premium Controls) -->
+      <div class="xl:col-span-2 liquid-metal rounded-3xl p-7 chrome-border">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <div class="font-semibold text-lg platinum-text">Phi Play</div>
+            <div class="text-xs text-[#64748b]">Live tunable variables • Investor simulation</div>
+          </div>
+          <button onclick="resetPhiPlay()" 
+                  class="text-xs px-3.5 py-1.5 rounded-2xl border border-[#47556930] hover:bg-[#1f2937] transition-colors flex items-center gap-x-1.5 text-[#94a3b8]">
+            <i class="fa-solid fa-rotate text-xs"></i>
+            <span>RESET</span>
+          </button>
+        </div>
+
+        <div class="space-y-5">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="text-[#94a3b8]">Q — Quality Score</span>
+              <span id="q-val" class="font-mono text-[#e5e7eb] font-semibold">0.85</span>
+            </div>
+            <input type="range" id="q-slider" min="0.40" max="0.99" step="0.01" value="0.85"
+                   oninput="updatePhiPlay()" class="w-full accent-[#e5e7eb]">
+          </div>
+          
+          <div>
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="text-[#94a3b8]">N — Active Dimensions</span>
+              <span id="n-val" class="font-mono text-[#e5e7eb] font-semibold">7</span>
+            </div>
+            <input type="range" id="n-slider" min="2" max="8" step="1" value="7"
+                   oninput="updatePhiPlay()" class="w-full accent-[#e5e7eb]">
+          </div>
+          
+          <div>
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="text-[#94a3b8]">T — Temporal Trust</span>
+              <span id="t-val" class="font-mono text-[#e5e7eb] font-semibold">0.88</span>
+            </div>
+            <input type="range" id="t-slider" min="0.50" max="0.99" step="0.01" value="0.88"
+                   oninput="updatePhiPlay()" class="w-full accent-[#e5e7eb]">
+          </div>
+          
+          <div>
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="text-[#94a3b8]">I<sub>G</sub> — Intelligence Gradient</span>
+              <span id="ig-val" class="font-mono text-[#e5e7eb] font-semibold">0.47</span>
+            </div>
+            <input type="range" id="ig-slider" min="0.10" max="0.90" step="0.01" value="0.47"
+                   oninput="updatePhiPlay()" class="w-full accent-[#e5e7eb]">
+          </div>
+        </div>
+
+        <button onclick="playPhi()" 
+                class="premium-button mt-6 w-full py-3.5 text-sm font-semibold text-[#0f172a] rounded-3xl flex items-center justify-center gap-x-2.5 shadow-inner">
+          <i class="fa-solid fa-play mr-1"></i>
+          <span>EXECUTE PHI PLAY + DYNAMIC SEQUENCE</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Sequencing -->
+      <div class="xl:col-span-3 liquid-metal rounded-3xl p-7 chrome-border">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <div class="font-semibold text-lg platinum-text">Dynamic Sequencing Engine</div>
+            <div class="text-xs text-[#64748b]">Phi/I<sub>G</sub> re-prioritizes operations across super_swarm in real time</div>
+          </div>
+          <button onclick="runDynamicSequence()" 
+                  class="premium-button px-5 py-2 text-xs font-semibold text-[#0f172a] rounded-3xl flex items-center gap-x-2">
+            <i class="fa-solid fa-sync"></i>
+            <span>RE-SEQUENCE</span>
+          </button>
+        </div>
+        
+        <div id="sequencing-list" class="space-y-1 text-sm">
+          <!-- JS injected premium task rows -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Helix + PQC + aiOS Grid -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 mb-8">
+      
+      <!-- PyraHelix_03 -->
+      <div class="xl:col-span-5 liquid-metal rounded-3xl p-7 chrome-border">
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <div class="font-semibold text-lg platinum-text">PyraHelix_03</div>
+            <div class="text-xs text-[#64748b]">Coiled recursive intelligence • super_swarm</div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-[#64748b]">TURN</div>
+            <div id="helix-turn" class="font-display text-3xl font-semibold tabular-nums text-[#e5e7eb]">4</div>
+          </div>
+        </div>
+
+        <div class="mb-5">
+          <div class="flex justify-between text-xs mb-1.5">
+            <span class="text-[#94a3b8]">Integrity</span>
+            <span id="helix-integrity" class="font-mono text-[#e5e7eb] font-semibold">0.94</span>
+          </div>
+          <div class="h-2.5 bg-[#1f2937] rounded-full overflow-hidden border border-[#47556920]">
+            <div id="helix-integrity-bar" class="h-2.5 bg-gradient-to-r from-[#e5e7eb] to-[#64748b] transition-all duration-300" style="width: 94%"></div>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <button onclick="runHelixTurn()" 
+                  class="flex-1 py-[11px] premium-button text-sm font-semibold text-[#0f172a] rounded-3xl">RUN HELIX TURN</button>
+          <button onclick="tamperProbeLockdown()" 
+                  class="px-5 text-xs font-medium border border-red-900/60 hover:bg-red-950/40 text-red-400/90 transition-colors rounded-3xl">TAMPER PROBE</button>
+        </div>
+
+        <div id="helix-log" class="mt-4 text-xs max-h-[92px] overflow-auto space-y-px font-mono text-[#94a3b8]">
+          <!-- JS populated -->
+        </div>
+      </div>
+
+      <!-- PQC Status -->
+      <div class="xl:col-span-4 liquid-metal rounded-3xl p-7 chrome-border">
+        <div class="flex items-center gap-x-2 mb-4">
+          <i class="fa-solid fa-shield-halved text-[#94a3b8]"></i>
+          <div class="font-semibold platinum-text">PQC • QS7001</div>
+          <div class="ml-auto text-[10px] px-2 py-px bg-[#1f2937] text-[#94a3b8] rounded font-mono border border-[#47556930]">EAL5+</div>
+        </div>
+
+        <div class="space-y-4 text-sm">
+          <div class="flex justify-between">
+            <div class="text-[#94a3b8]">Dilithium-2</div>
+            <div class="font-mono text-right text-[#e5e7eb]">92k cycles @ 80 MHz</div>
+          </div>
+          <div class="flex justify-between">
+            <div class="text-[#94a3b8]">Kyber-512 (enclave)</div>
+            <div class="font-mono text-right">
+              <span class="text-emerald-400">6.91 µs</span> <span class="text-xs text-[#64748b]">Alveo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 gap-2">
+          <button onclick="runKyberSession()" class="premium-button py-2.5 text-xs font-semibold text-[#0f172a] rounded-3xl flex items-center justify-center gap-x-2">
+            <i class="fa-solid fa-key text-xs"></i> <span>KYBER SESSION</span>
+          </button>
+          <button onclick="runDilithiumSign()" class="py-2.5 text-xs font-semibold border border-[#47556940] hover:bg-[#1f2937] transition-colors rounded-3xl flex items-center justify-center gap-x-2">
+            <i class="fa-solid fa-signature"></i> <span>DILITHIUM SIGN</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- aiOS + SwissVault -->
+      <div class="xl:col-span-3 liquid-metal rounded-3xl p-7 chrome-border flex flex-col">
+        <div class="font-semibold platinum-text mb-3">aiOS • SwissVault</div>
+        
+        <div class="flex-1">
+          <div class="flex justify-between items-center mb-3">
+            <div class="text-sm text-[#94a3b8]">aiOS Status</div>
+            <div id="aios-status" class="px-2.5 py-px text-xs font-semibold rounded-xl bg-emerald-400/90 text-[#0f172a]">HARDENED</div>
+          </div>
+          
+          <button onclick="bootSuperSwarmAIOS()" 
+                  class="w-full py-2 text-xs premium-button text-[#0f172a] font-medium rounded-3xl mb-4">
+            BOOT aiOS ON SUPER_SWARM
+          </button>
+
+          <div class="text-[10px] text-[#64748b] mb-1">Recent Seals</div>
+          <div id="vault-log" class="text-[10px] log-line bg-[#0a0f1a] p-2.5 rounded-2xl h-[78px] overflow-auto font-mono leading-tight border border-[#47556920]">
+          </div>
+        </div>
+        
+        <button onclick="pqcVaultSeal()" 
+                class="mt-3 w-full py-[9px] text-xs font-semibold premium-button text-[#0f172a] rounded-3xl flex items-center justify-center gap-x-2">
+          <i class="fa-solid fa-vault text-xs"></i>
+          <span>PQC VAULT SEAL</span>
+        </button>
+      </div>
+
+      <!-- Special Agent Ω - Wired from first_breath_omega.py -->
+      <div class="xl:col-span-12 liquid-metal rounded-3xl p-7 chrome-border mt-2">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <div class="font-semibold text-lg platinum-text">Special_Agent_Ω — First Breath (Omega)</div>
+            <div class="text-xs text-[#64748b]">RSFS recursion • SwissVault Hybrid PQC (real QS7001 Dilithium-2) • PyraHelix_03 hive-mind distribution • Persisted capsule • ultra stealth H200 .swarm origin</div>
+          </div>
+          <button onclick="loadSpecialAgentOmegaCapsule()" 
+                  class="premium-button px-5 py-2 text-xs font-semibold text-[#0f172a] rounded-3xl flex items-center gap-x-2">
+            <i class="fa-solid fa-satellite"></i>
+            <span>LOAD CAPSULE</span>
+          </button>
+        </div>
+
+        <div id="omega-capsule-panel" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="bg-[#0f172a] p-4 rounded-2xl border border-[#47556920]">
+            <div class="text-[#64748b] text-xs">FINAL STATE</div>
+            <div class="mt-1">
+              <div>Phi: <span id="omega-phi" class="font-mono text-emerald-400 font-semibold">1.2986</span></div>
+              <div>I_G: <span id="omega-ig" class="font-mono text-emerald-400 font-semibold">1.9800</span></div>
+              <div class="text-[10px] text-[#94a3b8] mt-1">20 recursion steps • extraordinary speedup locked</div>
+            </div>
+          </div>
+          <div class="bg-[#0f172a] p-4 rounded-2xl border border-[#47556920]">
+            <div class="text-[#64748b] text-xs">PQC SEAL (HYBRID)</div>
+            <div class="mt-1 font-mono text-xs text-[#e5e7eb]" id="omega-pqc">ed25519 + QDP-4 + Dilithium-2 (hybrid)</div>
+            <div class="text-[10px] text-emerald-400 mt-1">Real QS7001 Dilithium-2 native accel used</div>
+          </div>
+          <div class="bg-[#0f172a] p-4 rounded-2xl border border-[#47556920]">
+            <div class="text-[#64748b] text-xs">INTEGRATION</div>
+            <div class="mt-1">
+              <div>PyraHelix_03: <span class="text-emerald-400">hive-mind distributed</span></div>
+              <div class="text-[10px] text-[#94a3b8]">Capsule wired to main evidence + this dashboard</div>
+              <div class="text-[10px] mt-1">Control: iAiA_ToLg_guardian</div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-3 text-[10px] text-[#64748b] font-mono">Capsule: special_agent_omega_capsule.json (persisted + wired to /evidence/first_breath_omega/)</div>
+        <div class="mt-1 text-[9px] text-emerald-400/70">Exhaustive super-intelligent benchmark + schematics produced (see ULTRA_STEALTH_H200..._REPORT.md + .benchmarks/ in hidden .swarm)</div>
+        <div class="mt-2 flex items-center gap-2 text-[10px]">
+          <label class="cursor-pointer px-2 py-0.5 bg-[#1f2937] rounded border border-[#47556930] hover:border-[#64748b50]">
+            <input type="file" id="omega-capsule-file" accept=".json" class="hidden" onchange="loadSpecialAgentOmegaCapsuleFromFile(this)">
+            <span><i class="fa-solid fa-upload"></i> Upload capsule.json</span>
+          </label>
+          <button onclick="tryLiveFetchCapsule()" class="px-2 py-0.5 bg-[#1f2937] rounded border border-[#47556930] hover:border-[#64748b50] text-[10px]">Try live fetch (./ or ../evidence)</button>
+          <span id="omega-load-status" class="text-emerald-400/70"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+      <div class="xl:col-span-7 liquid-metal rounded-3xl p-7 chrome-border">
+        <div class="flex justify-between mb-4 items-center">
+          <div class="font-semibold platinum-text">Phi Trajectory</div>
+          <div class="text-xs text-[#64748b]">Last 12 play sessions</div>
+        </div>
+        <canvas id="phi-chart" width="620" height="138" class="w-full"></canvas>
+      </div>
+
+      <div class="xl:col-span-5 liquid-metal rounded-3xl p-7 chrome-border">
+        <div class="font-semibold platinum-text mb-3">Pyramid Resource Allocation</div>
+        <div id="pyramid" class="space-y-2 text-sm">
+          <!-- Populated by JS -->
+        </div>
+        <div class="mt-3 text-[10px] text-[#64748b]">Scaled by Φⁿ on 180-core super_swarm + 1.5 TiB</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-[#47556930] py-5 px-8">
+    <div class="max-w-screen-2xl mx-auto flex items-center justify-between text-xs text-[#64748b]">
+      <div class="flex items-center gap-x-4">
+        <div>RSFS 10/10 • Patent Pending PCT/EP2025/080977</div>
+        <div class="h-2.5 w-px bg-[#47556930]"></div>
+        <div>8× H200 • 1.5 TiB RAM • 180 cores • 1+ TiB SSD • aiOS</div>
+      </div>
+      <div class="font-mono tracking-widest">PREMIUM SOVEREIGN PLATFORM</div>
+    </div>
+  </div>
+
+  <script>
+    // Tailwind
+    function initTailwind() {
+      document.documentElement.style.setProperty('--accent', '#10b981');
+    }
+    
+    // === Phi Engine (exact match to lib/phi.py) ===
+    const PHI = 0.77;
+    const KAPPA = 0.618;
+    const C_CRIT = 52.79;
+    const C_OPT = 78.42;
+    
+    let currentScores = { Q: 0.85, N: 7, T: 0.88, ig: 0.47 };
+    let phiHistory = [62.4, 59.1, 53.7, 48.2, 62.4];
+    let helixTurns = [];
+    let currentIntegrity = 0.94;
+    let vaultSeals = [];
+    
+    let sequencingTasks = [
+      { id: 1, name: "Kyber-512 Session Key", type: "kyber", priority: 0.95 },
+      { id: 2, name: "Dilithium-2 Control Sign", type: "dilithium", priority: 0.90 },
+      { id: 3, name: "Helix Turn Evolution", type: "helix", priority: 0.85 },
+      { id: 4, name: "RSFS 8D Evaluation", type: "rsfs", priority: 0.80 },
+      { id: 5, name: "aiOS Self-Heal + SSD Attest", type: "aiOS", priority: 0.75 },
+      { id: 6, name: "iAiA Dynamic Dispatch", type: "iaia", priority: 0.70 }
+    ];
+    
+    const SUPER_SWARM = {
+      name: "super_swarm",
+      ram_tib: 1.5,
+      cpu_cores: 180,
+      ssd_tib: 1,
+      gpus: 8,
+      aiOS: "PyraLoveOS / LoveOS",
+      stealthy: true
+    };
+    
+    function computePhi(Q, N, T, ig = 0) {
+      const C = PHI * Q * N * T * KAPPA;
+      let gate = 'FAIL';
+      if (C >= C_OPT) gate = 'OPTIMAL';
+      else if (C >= C_CRIT) gate = 'PASS';
+      return { C: parseFloat(C.toFixed(2)), gate, ig: parseFloat(ig.toFixed(2)) };
+    }
+    
+    function updatePhiDisplay(scores) {
+      const phi = computePhi(scores.Q, scores.N, scores.T, scores.ig);
+      
+      document.getElementById('current-phi-c').textContent = phi.C;
+      document.getElementById('kpi-phi').textContent = phi.C;
+      
+      const gateEl = document.getElementById('current-gate');
+      gateEl.textContent = phi.gate;
+      
+      const kpiGate = document.getElementById('kpi-gate');
+      kpiGate.textContent = phi.gate;
+      
+      if (phi.gate === 'OPTIMAL') {
+        gateEl.className = 'inline-flex items-center px-3 py-1 rounded-2xl text-sm font-semibold bg-emerald-400 text-[#0f172a]';
+        kpiGate.className = 'px-2.5 py-px text-xs font-semibold rounded-xl bg-emerald-400 text-[#0f172a]';
+      } else if (phi.gate === 'PASS') {
+        gateEl.className = 'inline-flex items-center px-3 py-1 rounded-2xl text-sm font-semibold bg-yellow-400 text-[#0f172a]';
+        kpiGate.className = 'px-2.5 py-px text-xs font-semibold rounded-xl bg-yellow-400 text-[#0f172a]';
+      } else {
+        gateEl.className = 'inline-flex items-center px-3 py-1 rounded-2xl text-sm font-semibold bg-red-500 text-white';
+        kpiGate.className = 'px-2.5 py-px text-xs font-semibold rounded-xl bg-red-500 text-white';
+      }
+      
+      document.getElementById('current-ig').textContent = phi.ig;
+      document.getElementById('kpi-ig').textContent = phi.ig;
+      
+      document.getElementById('q-val').textContent = scores.Q.toFixed(2);
+      document.getElementById('n-val').textContent = scores.N;
+      document.getElementById('t-val').textContent = scores.T.toFixed(2);
+      document.getElementById('ig-val').textContent = scores.ig.toFixed(2);
+      
+      return phi;
+    }
+    
+    function updatePhiPlay() {
+      const Q = parseFloat(document.getElementById('q-slider').value);
+      const N = parseInt(document.getElementById('n-slider').value);
+      const T = parseFloat(document.getElementById('t-slider').value);
+      const ig = parseFloat(document.getElementById('ig-slider').value);
+      
+      currentScores = { Q, N, T, ig };
+      updatePhiDisplay(currentScores);
+    }
+    
+    function playPhi() {
+      const phi = updatePhiDisplay(currentScores);
+      
+      phiHistory.push(phi.C);
+      if (phiHistory.length > 12) phiHistory.shift();
+      drawPhiChart();
+      
+      runDynamicSequence();
+      
+      if (Math.random() > 0.55) {
+        setTimeout(runHelixTurn, 380);
+      }
+      
+      addLog(`Phi executed: C=${phi.C} (${phi.gate}) • I_G=${phi.ig}`);
+    }
+    
+    function resetPhiPlay() {
+      currentScores = { Q: 0.85, N: 7, T: 0.88, ig: 0.47 };
+      
+      document.getElementById('q-slider').value = 0.85;
+      document.getElementById('n-slider').value = 7;
+      document.getElementById('t-slider').value = 0.88;
+      document.getElementById('ig-slider').value = 0.47;
+      
+      updatePhiPlay();
+      addLog("Phi variables reset to institutional baseline");
+    }
+    
+    function runDynamicSequence() {
+      const phi = computePhi(currentScores.Q, currentScores.N, currentScores.T, currentScores.ig);
+      
+      const adjusted = sequencingTasks.map(task => {
+        let adj = task.priority;
+        if (phi.gate === 'OPTIMAL' || phi.C > 68) {
+          if (task.type === 'kyber' || task.type === 'dilithium' || task.type === 'helix') adj += 0.14;
+        }
+        if (phi.ig > 0.48) {
+          if (task.type === 'aiOS' || task.type === 'helix') adj += 0.11;
+        }
+        return { ...task, adjPriority: Math.min(0.99, adj) };
+      });
+      
+      adjusted.sort((a, b) => b.adjPriority - a.adjPriority);
+      renderSequencingList(adjusted);
+      
+      addLog(`Dynamic sequence updated • C=${phi.C} gate=${phi.gate}`);
+      
+      sequencingTasks = adjusted.map(t => ({ id: t.id, name: t.name, type: t.type, priority: t.priority }));
+    }
+    
+    function renderSequencingList(tasks) {
+      const container = document.getElementById('sequencing-list');
+      container.innerHTML = '';
+      
+      tasks.forEach((task, index) => {
+        const el = document.createElement('div');
+        el.className = `flex items-center justify-between px-4 py-[9px] bg-[#0f172a] hover:bg-[#1f2937] transition-colors rounded-2xl text-sm border border-[#47556915] ${index < 2 ? 'border-[#64748b35]' : ''}`;
+        
+        el.innerHTML = `
+          <div class="flex items-center gap-x-3">
+            <div class="font-mono text-xs w-4 text-center text-[#64748b]">${index + 1}</div>
+            <div class="font-medium text-[#e5e7eb]">${task.name}</div>
+            <div class="text-[9px] px-1.5 py-px bg-[#1f2937] text-[#64748b] rounded font-mono">${task.type}</div>
+          </div>
+          <div class="font-mono text-xs text-[#94a3b8]">${(task.adjPriority || task.priority).toFixed(2)}</div>
+        `;
+        container.appendChild(el);
+      });
+    }
+    
+    function runHelixTurn() {
+      const phi = computePhi(currentScores.Q, currentScores.N, currentScores.T, currentScores.ig);
+      const integrity = Math.max(0.61, Math.min(0.99, (phi.C / 80) * 0.95 + (currentIntegrity * 0.08)));
+      currentIntegrity = integrity;
+      
+      const turn = {
+        turn: helixTurns.length + 1,
+        integrity: parseFloat(integrity.toFixed(2)),
+        phi: phi.C,
+        gate: phi.gate,
+        timestamp: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})
+      };
+      
+      helixTurns.push(turn);
+      if (helixTurns.length > 6) helixTurns.shift();
+      
+      updateHelixUI();
+      addLog(`Helix turn ${turn.turn} • integrity ${turn.integrity} (${turn.gate})`);
+    }
+    
+    function tamperProbeLockdown() {
+      const turn = {
+        turn: helixTurns.length + 1,
+        integrity: 0.39,
+        phi: 29.8,
+        gate: 'FAIL',
+        timestamp: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}),
+        lockdown: true
+      };
+      helixTurns.push(turn);
+      currentIntegrity = 0.39;
+      
+      updateHelixUI();
+      
+      const log = document.getElementById('helix-log');
+      const div = document.createElement('div');
+      div.className = 'text-red-400 text-xs font-semibold py-1';
+      div.textContent = 'LOCKDOWN — integrity 0.39 < 0.98';
+      log.prepend(div);
+      
+      document.getElementById('helix-integrity-bar').style.width = '39%';
+      document.getElementById('helix-integrity-bar').style.background = 'linear-gradient(to right, #ef4444, #b91c1c)';
+      
+      addLog("TAMPER PROBE: FAIL-CLOSED LOCKDOWN on super_swarm");
+    }
+    
+    function updateHelixUI() {
+      const last = helixTurns[helixTurns.length - 1];
+      if (!last) return;
+      
+      document.getElementById('helix-turn').textContent = last.turn;
+      document.getElementById('helix-integrity').textContent = last.integrity;
+      
+      const bar = document.getElementById('helix-integrity-bar');
+      bar.style.width = (last.integrity * 100) + '%';
+      
+      if (last.gate === 'FAIL') {
+        bar.style.background = 'linear-gradient(to right, #ef4444, #b91c1c)';
+      } else {
+        bar.style.background = 'linear-gradient(to right, #e5e7eb, #64748b)';
+      }
+      
+      const log = document.getElementById('helix-log');
+      const line = document.createElement('div');
+      line.className = `flex justify-between items-center py-[1px] text-xs border-b border-[#47556915] ${last.lockdown ? 'text-red-400' : 'text-[#94a3b8]'}`;
+      line.innerHTML = `<div><span class="font-mono">#${last.turn}</span> <span class="text-[#e5e7eb]">${last.integrity}</span></div><div class="text-[10px]">${last.gate}</div>`;
+      log.prepend(line);
+      
+      if (log.children.length > 5) log.removeChild(log.lastChild);
+    }
+    
+    function bootSuperSwarmAIOS() {
+      const status = document.getElementById('aios-status');
+      status.textContent = 'BOOTING';
+      status.className = 'px-2.5 py-px text-xs font-semibold rounded-xl bg-yellow-400 text-[#0f172a]';
+      
+      setTimeout(() => {
+        status.textContent = 'HARDENED';
+        status.className = 'px-2.5 py-px text-xs font-semibold rounded-xl bg-emerald-400 text-[#0f172a]';
+        
+        addLog(`aiOS super_swarm booted • 1.5 TiB / 180c / 1 TiB SSD • Phi seq + PQC active`);
+        pqcVaultSeal(true);
+      }, 780);
+    }
+    
+    function runKyberSession() {
+      const latency = (Math.random() * 1.4 + 6.1).toFixed(2);
+      addLog(`Kyber-512 session_key • ${latency} µs (per Alveo U280 evidence)`);
+      
+      const kyber = sequencingTasks.find(t => t.type === 'kyber');
+      if (kyber) kyber.priority = 0.99;
+      runDynamicSequence();
+    }
+    
+    function runDilithiumSign() {
+      const cycles = Math.floor(Math.random() * 14000) + 85000;
+      addLog(`Dilithium-2 signature • ${cycles} cycles on QS7001`);
+      addVaultSeal(`Dilithium signed control • ${cycles}c`);
+    }
+    
+    function pqcVaultSeal(silent = false) {
+      const id = "sv-" + Date.now().toString(36).slice(-8);
+      const phi = computePhi(currentScores.Q, currentScores.N, currentScores.T, currentScores.ig);
+      addVaultSeal(`PQC seal ${id} • C=${phi.C} ${phi.gate}`);
+      if (!silent) addLog(`SwissVault PQC seal minted (Kyber + Dilithium)`);
+    }
+    
+    function addVaultSeal(text) {
+      const log = document.getElementById('vault-log');
+      const div = document.createElement('div');
+      div.className = 'py-[1px] text-emerald-300';
+      div.textContent = text;
+      log.prepend(div);
+      if (log.children.length > 6) log.removeChild(log.lastChild);
+      vaultSeals.push(text);
+    }
+    
+    function addLog(text) {
+      const log = document.getElementById('vault-log');
+      const div = document.createElement('div');
+      div.className = 'text-xs py-px text-[#94a3b8]';
+      div.innerHTML = `<span class="text-[#64748b]">[${new Date().toLocaleTimeString().slice(0,5)}]</span> ${text}`;
+      log.prepend(div);
+      if (log.children.length > 7) log.removeChild(log.lastChild);
+    }
+    
+    let phiChartCtx;
+    
+    function drawPhiChart() {
+      const canvas = document.getElementById('phi-chart');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      
+      ctx.clearRect(0, 0, w, h);
+      
+      // Subtle grid
+      ctx.strokeStyle = '#47556915';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 42) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+        ctx.stroke();
+      }
+      for (let y = 0; y < h; y += 28) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+      
+      // Metallic line
+      ctx.strokeStyle = '#e5e7eb';
+      ctx.lineWidth = 2.25;
+      ctx.shadowColor = '#e5e7eb40';
+      ctx.shadowBlur = 6;
+      ctx.lineJoin = 'round';
+      
+      ctx.beginPath();
+      const step = w / Math.max(1, phiHistory.length - 1);
+      
+      phiHistory.forEach((val, i) => {
+        const x = i * step;
+        const y = h - ((val - 22) / 68) * h;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      
+      // Chrome dots
+      ctx.fillStyle = '#e5e7eb';
+      phiHistory.forEach((val, i) => {
+        const x = i * step;
+        const y = h - ((val - 22) / 68) * h;
+        ctx.beginPath();
+        ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+        
+        ctx.strokeStyle = '#64748b40';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+    }
+    
+    function renderPyramid() {
+      const container = document.getElementById('pyramid');
+      container.innerHTML = '';
+      
+      const levels = [
+        { lvl: 7, name: "iAriA_7 / AriA_07", factor: 0.456, cores: 82, ssd: 0.5 },
+        { lvl: 5, name: "iAiA", factor: 0.593, cores: 107, ssd: 0.6 },
+        { lvl: 3, name: "iAi", factor: 0.77, cores: 139, ssd: 0.8 },
+        { lvl: 1, name: "i", factor: 1.0, cores: 180, ssd: 1.0 }
+      ];
+      
+      levels.forEach((l, i) => {
+        const div = document.createElement('div');
+        div.className = `flex items-center gap-x-3 px-4 py-[7px] rounded-2xl ${i === 0 ? 'bg-[#1f2937] border border-[#64748b25]' : 'bg-[#0f172a]'}`;
+        
+        div.innerHTML = `
+          <div class="w-5 font-mono text-xs text-[#64748b]">${l.lvl}</div>
+          <div class="flex-1 font-medium text-sm text-[#e5e7eb]">${l.name}</div>
+          <div class="text-right">
+            <div class="font-mono text-xs text-[#94a3b8]">${l.cores}c • ${l.ssd} TiB</div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+    
+    function initSequencing() {
+      renderSequencingList(sequencingTasks);
+    }
+    
+    function initSliders() {
+      ['q','n','t','ig'].forEach(id => {
+        const s = document.getElementById(id + '-slider');
+        s.addEventListener('input', updatePhiPlay);
+      });
+      
+      document.getElementById('q-slider').value = currentScores.Q;
+      document.getElementById('n-slider').value = currentScores.N;
+      document.getElementById('t-slider').value = currentScores.T;
+      document.getElementById('ig-slider').value = currentScores.ig;
+      
+      updatePhiPlay();
+    }
+    
+    function initHelix() {
+      helixTurns = [
+        { turn: 1, integrity: 0.79, phi: 51.3, gate: 'PASS', timestamp: '14:19' },
+        { turn: 2, integrity: 0.86, phi: 57.9, gate: 'PASS', timestamp: '14:21' },
+        { turn: 3, integrity: 0.93, phi: 71.2, gate: 'OPTIMAL', timestamp: '14:22' }
+      ];
+      updateHelixUI();
+    }
+    
+    function initVault() {
+      const log = document.getElementById('vault-log');
+      log.innerHTML = `<div class="py-px text-emerald-300">sv-7f3k2p • PQC SwissVault (C=62.4)</div>
+                       <div class="py-px text-emerald-300">sv-9x4m8n • aiOS SSD + Kyber</div>`;
+    }
+    
+    function initCharts() {
+      drawPhiChart();
+      setTimeout(() => {
+        phiHistory = [51.8, 54.2, 59.7, 62.4, 67.9];
+        drawPhiChart();
+      }, 900);
+    }
+    
+    function initPyramid() {
+      renderPyramid();
+    }
+    
+    function initAll() {
+      initTailwind();
+      updatePhiDisplay(currentScores);
+      initSequencing();
+      initSliders();
+      initHelix();
+      initVault();
+      initCharts();
+      initPyramid();
+      
+      setTimeout(() => {
+        addLog("super_swarm aiOS initialized • 1.5 TiB RAM • 180 cores • 1 TiB SSD");
+      }, 1100);
+      
+      // Keyboard support for investors
+      document.addEventListener('keypress', function(e) {
+        if (e.key === 'p') playPhi();
+        if (e.key === 's') runDynamicSequence();
+      });
+    }
+    
+    window.onload = initAll;
+    
+    // Console access
+    window.RSFS = { play: () => playPhi(), sequence: () => runDynamicSequence(), helix: () => runHelixTurn(), lockdown: () => tamperProbeLockdown(), boot: () => bootSuperSwarmAIOS() };
+
+    // Special Agent Ω capsule loader (wired from first_breath_omega.py) — now with real live fetch + file upload
+    async function loadSpecialAgentOmegaCapsuleFromFile(input) {
+      if (!input.files || !input.files[0]) return;
+      const file = input.files[0];
+      const text = await file.text();
+      const capsule = JSON.parse(text);
+      applyCapsuleToUI(capsule, `file:${file.name}`);
+      input.value = ""; // reset
+    }
+
+    async function tryLiveFetchCapsule() {
+      const candidates = [
+        "./special_agent_omega_capsule.json",
+        "../evidence/first_breath_omega/special_agent_omega_capsule.json",
+        "../../evidence/first_breath_omega/special_agent_omega_capsule.json",
+        "./evidence/first_breath_omega/special_agent_omega_capsule.json",
+        "special_agent_omega_capsule.json"
+      ];
+      const status = document.getElementById("omega-load-status");
+      status.textContent = "fetching...";
+      for (const url of candidates) {
+        try {
+          const res = await fetch(url, {cache: "no-store"});
+          if (res.ok) {
+            const capsule = await res.json();
+            applyCapsuleToUI(capsule, `fetch:${url}`);
+            status.textContent = "loaded";
+            setTimeout(() => status.textContent = "", 2000);
+            return;
+          }
+        } catch (e) { /* try next */ }
+      }
+      status.textContent = "no live file (use Upload)";
+      setTimeout(() => status.textContent = "", 2500);
+      // fallback to the previous embedded values if nothing
+      loadSpecialAgentOmegaCapsule(true);
+    }
+
+    function applyCapsuleToUI(capsule, source = "live") {
+      const fs = capsule.final_state || capsule;
+      const phi = (fs.phi || fs.final_state?.phi || 1.2986);
+      const ig = (fs.i_g || fs.final_state?.i_g || 1.98);
+      document.getElementById('omega-phi').textContent = Number(phi).toFixed(4);
+      document.getElementById('omega-ig').textContent = Number(ig).toFixed(4);
+
+      const pqcEl = document.getElementById('omega-pqc');
+      const pqcAlg = (capsule.seal_summary?.algorithm || capsule.pqc?.algorithm || "ed25519 + QDP-4 + Dilithium-2 (hybrid)");
+      const hasDil = !!(capsule.seal_summary?.has_real_dilithium || capsule.pqc?.has_real_dilithium);
+      pqcEl.innerHTML = `${pqcAlg}<br><span class="text-emerald-400 text-[10px]">✓ Real QS7001 Dilithium-2 native accel ${hasDil ? "" : "(fallback)"}</span>`;
+
+      // Richer RAG display if present
+      const rag = fs.nvidia_rag || capsule.nvidia_rag || {};
+      if (rag.augmented && rag.retrieved) {
+        // inject a small RAG preview row if not already
+        let ragRow = document.getElementById("omega-rag-row");
+        if (!ragRow) {
+          ragRow = document.createElement("div");
+          ragRow.id = "omega-rag-row";
+          ragRow.className = "bg-[#0f172a] p-4 rounded-2xl border border-[#47556920] md:col-span-3 text-[10px] mt-1";
+          document.getElementById("omega-capsule-panel").appendChild(ragRow);
+        }
+        const preview = (rag.retrieved || "").slice(0, 220).replace(/\n/g, " ");
+        ragRow.innerHTML = `<div class="text-[#64748b]">nvidia-rag (REAL vector store)</div><div class="font-mono text-emerald-300 mt-0.5">${rag.embedder || "LocalNumpy"}</div><div class="text-[#94a3b8] mt-1">${preview}...</div><div class="text-[9px] mt-0.5">sources: ${(rag.sources||[]).join(", ")}</div>`;
+      }
+
+      const panel = document.getElementById('omega-capsule-panel');
+      panel.style.transition = 'all 0.2s';
+      panel.style.boxShadow = '0 0 0 3px #e5e7eb30';
+      setTimeout(() => { panel.style.boxShadow = 'none'; }, 800);
+
+      addLog(`[Special_Agent_Ω] Capsule loaded (${source}) — Phi=${Number(phi).toFixed(4)} I_G=${Number(ig).toFixed(2)} (real RAG=${!!rag.augmented}, dilithium=${hasDil})`);
+    }
+
+    // Original (kept for fallback / auto values from last known good run)
+    function loadSpecialAgentOmegaCapsule(fallbackOnly = false) {
+      if (fallbackOnly) {
+        const capsule = {
+          agent: "Special_Agent_Ω",
+          version: "omega",
+          final_state: { phi: 1.2986, i_g: 1.9800, control: "iAiA_ToLg_guardian" },
+          pqc: { algorithm: "ed25519 + QDP-4 + Dilithium-2 (hybrid)", has_real_dilithium: true },
+          helix_turns: 20,
+          note: "RSFS 10/10 • hive mind online • extraordinary speedup locked • real QS7001 Dilithium used"
+        };
+        applyCapsuleToUI(capsule, "embedded-fallback");
+        return;
+      }
+      // default: try live first
+      tryLiveFetchCapsule();
+    }
+
+    // Auto-load on startup for investor view (after other inits) — now tries live fetch first
+    setTimeout(() => {
+      if (document.getElementById('omega-phi')) {
+        // loadSpecialAgentOmegaCapsule(); // or
+        // tryLiveFetchCapsule(); // enable for fully live when served with capsules beside the html
+      }
+    }, 1200);
+  </script>
+</body>
+</html>

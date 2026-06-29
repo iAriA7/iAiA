@@ -1,0 +1,492 @@
+{
+  "diamond_army": {
+    "version": "2.0.0",
+    "forged_at": "2026-04-09T10:02:02Z",
+    "agent_count": 8,
+    "patent": "PCT/EP2025/080977",
+    "patent_us": "US 19/541,276",
+    "orcid": "0009-0001-9561-5483",
+    "qdp_super_hash": "9146ce69652472be6ab914e84d2ff76fa64b6ae71c19a0365858c73ee68cda88"
+  },
+  "fleet": {
+    "H100": {
+      "instance": "enterprise--pyraclaw-rag-f88f75",
+      "id": "h8f02ie72",
+      "role": "primary",
+      "agents": [
+        "EvidenceClaw",
+        "LightningClaw",
+        "ScoutClaw"
+      ]
+    },
+    "A6000": {
+      "instance": "cyberclaw-gpu",
+      "id": "srt1t9ngj",
+      "role": "security",
+      "agents": [
+        "CodeClaw",
+        "GuardianClaw"
+      ]
+    },
+    "A4000": {
+      "instance": "pyraclaw-power",
+      "id": "84m1nha3",
+      "role": "routing",
+      "agents": [
+        "AnalystClaw",
+        "CharismaClaw",
+        "CortexClaw"
+      ]
+    }
+  },
+  "agents": [
+    {
+      "agent": {
+        "name": "AnalystClaw",
+        "id": "59abca59",
+        "role": "analyst",
+        "version": "2.0.0",
+        "model": "claude-sonnet-4-20250514",
+        "description": "RSFS scoring \u2014 8-dimension quality evaluation",
+        "forged_at": "2026-04-09T10:02:02Z"
+      },
+      "deployment": {
+        "gpu": "A4000",
+        "gpu_index": 2,
+        "fleet_instance": "pyraclaw-power",
+        "fleet_id": "84m1nha3",
+        "port": 8107
+      },
+      "governance": {
+        "patent": "PCT/EP2025/080977",
+        "patent_us": "US 19/541,276",
+        "orcid": "0009-0001-9561-5483",
+        "qdp_enabled": true,
+        "rsfs_c_opt": 78.42,
+        "rsfs_c_crit": 52.79,
+        "rsfs_phi": 0.77,
+        "rsfs_kappa": 0.618
+      },
+      "endpoints": {
+        "health": "/health",
+        "identity": "/identity",
+        "task": "/task",
+        "evidence": "/evidence",
+        "rsfs": "/rsfs",
+        "reason": "/reason",
+        "role_specific": "/evaluate,/score"
+      }
+    },
+    {
+      "agent": {
+        "name": "CharismaClaw",
+        "id": "75114841",
+        "role": "bridge",
+        "version": "2.0.0",
+        "model": "claude-sonnet-4-20250514",
+        "description": "Communication \u2014 investor narrative and presentation",
+        "forged_at": "2026-04-09T10:02:02Z"
+      },
+      "deployment": {
+        "gpu": "A4000",
+        "gpu_index": 2,
+        "fleet_instance": "pyraclaw-power",
+        "fleet_id": "84m1nha3",
+        "port": 8103
+      },
+      "governance": {
+        "patent": "PCT/EP2025/080977",
+        "patent_us": "US 19/541,276",
+        "orcid": "0009-0001-9561-5483",
+        "qdp_enabled": true,
+        "rsfs_c_opt": 78.42,
+        "rsfs_c_crit": 52.79,
+        "rsfs_phi": 0.77,
+        "rsfs_kappa": 0.618
+      },
+      "endpoints": {
+        "health": "/health",
+        "identity": "/identity",
+        "task": "/task",
+        "evidence": "/evidence",
+        "rsfs": "/rsfs",
+        "reason": "/reason",
+        "role_specific": "/narrate,/present"
+      }
+    },
+    {
+      "agent": {
+        "name": "CodeClaw",
+        "id": "f6d9a4f1",
+        "role": "worker",
+        "version": "2.0.0",
+        "model": "claude-sonnet-4-20250514",
+        "description": "Full-stack code generation and execution",
+        "forged_at": "2026-04-09T10:02:02Z"
+      },
+      "deployment": {
+        "gpu": "A6000",
+        "gpu_index": 1,
+        "fleet_instance": "cyberclaw-gpu",
+        "fleet_id": "srt1t9ngj",
+        "port": 8102
+      },
+      "governance": {
+        "patent": "PCT/EP2025/080977",
+        "patent_us": "US 19/541,276",
+        "orcid": "0009-0001-9561-5483",
+        "qdp_enabled": true,
+        "rsfs_c_opt": 78.42,
+        "rsfs_c_crit": 52.79,
+        "rsfs_phi": 0.77,
+        "rsfs_kappa": 0.618
+      },
+      "endpoints": {
+        "health": "/health",
+        "identity": "/identity",
+        "task": "/task",
+        "evidence": "/evidence",
+        "rsfs": "/rsfs",
+        "reason": "/reason",
+        "role_specific": "/execute,/review"
+      }
+    },
+    {
+      "agent": {
+        "name": "CortexClaw",
+        "id": "d5328306",
+        "role": "cortex",
+        "version": "2.0.0",
+        "model": "claude-sonnet-4-20250514",
+        "description": "Neural mesh \u2014 44-channel routing, frequency coherence",
+        "forged_at": "2026-04-09T10:02:02Z"
+      },
+      "deployment": {
+        "gpu": "A4000",
+        "gpu_index": 2,
+        "fleet_instance": "pyraclaw-power",
+        "fleet_id": "84m1nha3",
+        "port": 8108
+      },
+      "governance": {
+        "patent": "PCT/EP2025/080977",
+        "patent_us": "US 19/541,276",
+        "orcid": "0009-0001-9561-5483",
+        "qdp_enabled": true,
+        "rsfs_c_opt": 78.42,
+        "rsfs_c_crit": 52.79,
+        "rsfs_phi": 0.77,
+        "rsfs_kappa": 0.618
+      },
+      "endpoints": {
+        "health": "/health",
+        "identity": "/identity",
+        "task": "/task",
+        "evidence": "/evidence",
+        "rsfs": "/rsfs",
+        "reason": "/reason",
+        "role_specific": "/route,/mesh"
+      }
+    },
+    {
+      "agent": {
+        "name": "EvidenceClaw",
+        "id": "8f67acdd",
+        "role": "validator",
+        "version": "2.0.0",
+        "model": "claude-sonnet-4-20250514",
+        "description": "Evidence sealing \u2014 QDP capsule generation and Zenodo minting",
+        "forged_at": "2026-04-09T10:02:02Z"
+      },
+      "deployment": {
+        "gpu": "H100",
+        "gpu_index": 0,
+        "fleet_instance": "enterprise--pyraclaw-rag-f88f75",
+        "fleet_id": "h8f02ie72",
+        "port": 8105
+      },
+      "governance": {
+        "patent": "PCT/EP2025/080977",
+        "patent_us": "US 19/541,276",
+        "orcid": "0009-0001-9561-5483",
+        "qdp_enabled": true,
+        "rsfs_c_opt": 78.42,
+        "rsfs_c_crit": 52.79,
+        "rsfs_phi": 0.77,
+        "rsfs_kappa": 0.618
+      },
+      "endpoints": {
+        "health": "/health",
+        "identity": "/identity",
+        "task": "/task",
+        "evidence": "/evidence",
+        "rsfs": "/rsfs",
+        "reason": "/reason",
+        "role_specific": "/seal,/mint"
+      }
+    },
+    {
+      "agent": {
+        "name": "GuardianClaw",
+        "id": "9bd68e74",
+        "role": "guardian",
+        "version": "2.0.0",
+        "model": "claude-sonnet-4-20250514",
+        "description": "Security posture \u2014 threat detection and QDP enforcement",
+        "forged_at": "2026-04-09T10:02:02Z"
+      },
+      "deployment": {
+        "gpu": "A6000",
+        "gpu_index": 1,
+        "fleet_instance": "cyberclaw-gpu",
+        "fleet_id": "srt1t9ngj",
+        "port": 8104
+      },
+      "governance": {
+        "patent": "PCT/EP2025/080977",
+        "patent_us": "US 19/541,276",
+        "orcid": "0009-0001-9561-5483",
+        "qdp_enabled": true,
+        "rsfs_c_opt": 78.42,
+        "rsfs_c_crit": 52.79,
+        "rsfs_phi": 0.77,
+        "rsfs_kappa": 0.618
+      },
+      "endpoints": {
+        "health": "/health",
+        "identity": "/identity",
+        "task": "/task",
+        "evidence": "/evidence",
+        "rsfs": "/rsfs",
+        "reason": "/reason",
+        "role_specific": "/scan,/enforce"
+      }
+    },
+    {
+      "agent": {
+        "name": "LightningClaw",
+        "id": "6230821d",
+        "role": "orchestrator",
+        "version": "2.0.0",
+        "model": "claude-sonnet-4-20250514",
+        "description": "Sovereign orchestrator \u2014 task decomposition and swarm coordination",
+        "forged_at": "2026-04-09T10:02:02Z"
+      },
+      "deployment": {
+        "gpu": "H100",
+        "gpu_index": 0,
+        "fleet_instance": "enterprise--pyraclaw-rag-f88f75",
+        "fleet_id": "h8f02ie72",
+        "port": 8101
+      },
+      "governance": {
+        "patent": "PCT/EP2025/080977",
+        "patent_us": "US 19/541,276",
+        "orcid": "0009-0001-9561-5483",
+        "qdp_enabled": true,
+        "rsfs_c_opt": 78.42,
+        "rsfs_c_crit": 52.79,
+        "rsfs_phi": 0.77,
+        "rsfs_kappa": 0.618
+      },
+      "endpoints": {
+        "health": "/health",
+        "identity": "/identity",
+        "task": "/task",
+        "evidence": "/evidence",
+        "rsfs": "/rsfs",
+        "reason": "/reason",
+        "role_specific": "/coordinate,/decompose"
+      }
+    },
+    {
+      "agent": {
+        "name": "ScoutClaw",
+        "id": "e4b2b5a6",
+        "role": "scout",
+        "version": "2.0.0",
+        "model": "claude-sonnet-4-20250514",
+        "description": "Reconnaissance \u2014 web search, data gathering, knowledge ingestion",
+        "forged_at": "2026-04-09T10:02:02Z"
+      },
+      "deployment": {
+        "gpu": "H100",
+        "gpu_index": 0,
+        "fleet_instance": "enterprise--pyraclaw-rag-f88f75",
+        "fleet_id": "h8f02ie72",
+        "port": 8106
+      },
+      "governance": {
+        "patent": "PCT/EP2025/080977",
+        "patent_us": "US 19/541,276",
+        "orcid": "0009-0001-9561-5483",
+        "qdp_enabled": true,
+        "rsfs_c_opt": 78.42,
+        "rsfs_c_crit": 52.79,
+        "rsfs_phi": 0.77,
+        "rsfs_kappa": 0.618
+      },
+      "endpoints": {
+        "health": "/health",
+        "identity": "/identity",
+        "task": "/task",
+        "evidence": "/evidence",
+        "rsfs": "/rsfs",
+        "reason": "/reason",
+        "role_specific": "/search,/ingest"
+      }
+    }
+  ],
+  "qdp_capsules": [
+    {
+      "type": "agent_forge",
+      "agent": "AnalystClaw",
+      "agent_id": "59abca59",
+      "role": "analyst",
+      "gpu": "A4000",
+      "port": 8107,
+      "forged_at": "2026-04-09T10:02:02Z",
+      "qdp_layers": {
+        "sha256": "ba2a5cb9dd05c4f4705906a124c24cafef102891636ea7c473e57e7c9fde334b",
+        "sha512": "0825a1a8b9259f6a7ad124faad2f1b417b944c1d45be11cc6790e75b2ec2229a283fc9394bf835c885c52f652fdf348dd97d1f4301e600c57b48d2331da4f18c",
+        "sha3_256": "a81bfe13e87057f1cf6b0d80a21e78492fca87b9658d930142c901f86e85b0f5",
+        "hmac_sha256": "711bcf97a01ff26e5f739a6c162bc2a23f4ca62cc16c7de66a4dc6728bfd6911"
+      },
+      "patent": "PCT/EP2025/080977",
+      "orcid": "0009-0001-9561-5483",
+      "qdp_super_hash": "9146ce69652472be6ab914e84d2ff76fa64b6ae71c19a0365858c73ee68cda88"
+    },
+    {
+      "type": "agent_forge",
+      "agent": "CharismaClaw",
+      "agent_id": "75114841",
+      "role": "bridge",
+      "gpu": "A4000",
+      "port": 8103,
+      "forged_at": "2026-04-09T10:02:02Z",
+      "qdp_layers": {
+        "sha256": "e7b597eba9567940696f099d6ffd26b3d70e0297db996ab472e0d0da472286e3",
+        "sha512": "838cbf7615c5dfc40203bfba03e549fc54fb73e305dd7f76a5dcb92a28b70d6351e5878136d14fd5dda149f49275dcafb86e8a509be514728fdfb76d7dec3269",
+        "sha3_256": "f20e1a5747baae7255b15712cf0ff2e265fc76cb048cf8a073abec5eb8572f59",
+        "hmac_sha256": "5f08e9d77e8db5d1490fe7148d389eaf6ac79d8be566095a5afb0cf2b28bb60c"
+      },
+      "patent": "PCT/EP2025/080977",
+      "orcid": "0009-0001-9561-5483",
+      "qdp_super_hash": "9146ce69652472be6ab914e84d2ff76fa64b6ae71c19a0365858c73ee68cda88"
+    },
+    {
+      "type": "agent_forge",
+      "agent": "CodeClaw",
+      "agent_id": "f6d9a4f1",
+      "role": "worker",
+      "gpu": "A6000",
+      "port": 8102,
+      "forged_at": "2026-04-09T10:02:02Z",
+      "qdp_layers": {
+        "sha256": "0cbc8fea5b0bf23edc5e232e665fc8fa042261e74f6a706e7a64e5bf56991413",
+        "sha512": "1bc316beb2edc62ee81d58ac61e581eb3a5a9d65ba2f77c081bb96e42eb7804ede5b272294d7b557f63f62a8e0d3573d9881e68dd0a80f49fb22e62d4b3077b8",
+        "sha3_256": "ec9990541553fde83ab65870cadfd3743d7e5a0145c59a4ffb7503aa5a10104d",
+        "hmac_sha256": "7f672c79fc9e534d11226cbdbcf6b5c1b0e6b3ac371ea7e916ce8521b728d835"
+      },
+      "patent": "PCT/EP2025/080977",
+      "orcid": "0009-0001-9561-5483",
+      "qdp_super_hash": "9146ce69652472be6ab914e84d2ff76fa64b6ae71c19a0365858c73ee68cda88"
+    },
+    {
+      "type": "agent_forge",
+      "agent": "CortexClaw",
+      "agent_id": "d5328306",
+      "role": "cortex",
+      "gpu": "A4000",
+      "port": 8108,
+      "forged_at": "2026-04-09T10:02:02Z",
+      "qdp_layers": {
+        "sha256": "6b4f8afb8b8b1f820ced54a58ba7d7c0d0887cf04eb18aa4f7584b2f37259850",
+        "sha512": "1d2514a44eee317ee0b27a8ca1ec5424269650f95d89ca0e73b444056d52d9c4623b51e53a5b8f84a275d764473775b48a1b52c532e2e2b25bb03fbcb0c65927",
+        "sha3_256": "2441e82659142f99c7d5dc245f53db9b071983e0a1e54633ce614fa3010ae852",
+        "hmac_sha256": "6e43337b566205dcc5c97a20de5b404287f182aa119cf4ad84d717db60cb0303"
+      },
+      "patent": "PCT/EP2025/080977",
+      "orcid": "0009-0001-9561-5483",
+      "qdp_super_hash": "9146ce69652472be6ab914e84d2ff76fa64b6ae71c19a0365858c73ee68cda88"
+    },
+    {
+      "type": "agent_forge",
+      "agent": "EvidenceClaw",
+      "agent_id": "8f67acdd",
+      "role": "validator",
+      "gpu": "H100",
+      "port": 8105,
+      "forged_at": "2026-04-09T10:02:02Z",
+      "qdp_layers": {
+        "sha256": "798dc5b55f2bc93c5f571395883d58066c7799e0f6ed29f148f671832d4de96e",
+        "sha512": "f8771c2f24e6634b4d10fa6928426545db2eb12bb510d40ad4405a88f554d4ddf4d8811e7b9b0762c1882e30334079896b4e45a04ff88971b4bbdefab65f14df",
+        "sha3_256": "dbdc350a6372859641ec8f2aa4c347ccd3de13a263f762491c73283e34731809",
+        "hmac_sha256": "178070734a1e9fa2db95d21b176520753407114d402149c49e8037d448399d9d"
+      },
+      "patent": "PCT/EP2025/080977",
+      "orcid": "0009-0001-9561-5483",
+      "qdp_super_hash": "9146ce69652472be6ab914e84d2ff76fa64b6ae71c19a0365858c73ee68cda88"
+    },
+    {
+      "type": "agent_forge",
+      "agent": "GuardianClaw",
+      "agent_id": "9bd68e74",
+      "role": "guardian",
+      "gpu": "A6000",
+      "port": 8104,
+      "forged_at": "2026-04-09T10:02:02Z",
+      "qdp_layers": {
+        "sha256": "72fad6b6506bff9a4590c001f97b2b138b0a1ef6792ea96e7558151903fc8b36",
+        "sha512": "be4fd17cb2d1d517ca712cfd1099252b9503575cc6da3b62110367edbaf69bd358eba68d1c813d538da432905ed039591232cdc23aca42dbe023ee95ce26e620",
+        "sha3_256": "33b3cd3b1a85848e70dc7590f899e30812b8281914b52e17f0afbe6fa67aadbb",
+        "hmac_sha256": "db93a08128910bf525ad0267e9837ff34442b42b1eca908fa60bcc618b85596b"
+      },
+      "patent": "PCT/EP2025/080977",
+      "orcid": "0009-0001-9561-5483",
+      "qdp_super_hash": "9146ce69652472be6ab914e84d2ff76fa64b6ae71c19a0365858c73ee68cda88"
+    },
+    {
+      "type": "agent_forge",
+      "agent": "LightningClaw",
+      "agent_id": "6230821d",
+      "role": "orchestrator",
+      "gpu": "H100",
+      "port": 8101,
+      "forged_at": "2026-04-09T10:02:02Z",
+      "qdp_layers": {
+        "sha256": "8a6ca5e727c5cdddf4ed2e960c5d8a46a8bbf62027194f23a196139c016c1cbb",
+        "sha512": "d53c0a8a20c1b15dc7169aedf632b38100626b763c34bf2dfc24faf5e1a8646606fa11fe4064766f10fe4a52c6aaa462240f9ce6eecc6b7e245a6fc80a0d4cbb",
+        "sha3_256": "5bc3f14b48f230816ffdc9ef1d07aaed1f8bb157c590c98bafa42b5dcbf9209f",
+        "hmac_sha256": "031260bb233617d3f2aa88a269f0f32e27c1cb441004398dd8ce9ba9787b3b18"
+      },
+      "patent": "PCT/EP2025/080977",
+      "orcid": "0009-0001-9561-5483",
+      "qdp_super_hash": "9146ce69652472be6ab914e84d2ff76fa64b6ae71c19a0365858c73ee68cda88"
+    },
+    {
+      "type": "agent_forge",
+      "agent": "ScoutClaw",
+      "agent_id": "e4b2b5a6",
+      "role": "scout",
+      "gpu": "H100",
+      "port": 8106,
+      "forged_at": "2026-04-09T10:02:02Z",
+      "qdp_layers": {
+        "sha256": "6d764172faf21f93b3718f1771cfbfa002e20b9c9c5161c44c26faa92435180c",
+        "sha512": "e7d99cc2115eda5d37864ceada54febea897ff7fbcaca11e43217c674a4943ce13a0664507535cebe57fca36487126e073a6886d28c67056a01e9e921e2f137c",
+        "sha3_256": "ed989888918f66b88b1761c92cb118055eb816b628c4445a6013f1c19d42c8bf",
+        "hmac_sha256": "5dcb4d9ce3a4efb8411c8ddf0d935a0800bdcee04b3d4736f9b20d258d29306b"
+      },
+      "patent": "PCT/EP2025/080977",
+      "orcid": "0009-0001-9561-5483",
+      "qdp_super_hash": "9146ce69652472be6ab914e84d2ff76fa64b6ae71c19a0365858c73ee68cda88"
+    }
+  ],
+  "rsfs": {
+    "c_opt": 78.42,
+    "c_crit": 52.79,
+    "phi": 0.77,
+    "kappa": 0.618
+  }
+}

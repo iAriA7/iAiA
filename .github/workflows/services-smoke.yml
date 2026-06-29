@@ -1,0 +1,194 @@
+name: Services Smoke
+
+on:
+  push:
+    paths:
+      - "services/**"
+      - "docker-compose.pyraclaw-gpu.yml"
+      - ".github/workflows/services-smoke.yml"
+  pull_request:
+    paths:
+      - "services/**"
+      - "docker-compose.pyraclaw-gpu.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: services-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    name: Smoke (verifier + kimi-agent + control-panel)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install service deps
+        run: pip install fastapi "uvicorn[standard]" httpx pydantic pyyaml
+
+      - name: Syntax check entrypoints
+        run: |
+          set -e
+          for f in services/_shared/__init__.py \
+                   services/_shared/middleware.py \
+                   services/kimi-agent/src/main.py \
+                   services/erc7007-verifier/src/main.py \
+                   services/control-panel/src/main.py; do
+            python -c "import ast,sys; ast.parse(open(sys.argv[1]).read()); print(sys.argv[1],'OK')" "$f"
+          done
+
+      - name: Validate docker-compose YAML
+        run: |
+          python - <<'PY'
+          import yaml
+          d = yaml.safe_load(open('docker-compose.pyraclaw-gpu.yml'))
+          s = d.get('services', {})
+          for n in ('kimi-agent','erc7007-verifier','control-panel'):
+              assert n in s, f'missing service: {n}'
+          print('compose OK | services:', len(s))
+          PY
+
+      - name: Smoke erc7007-verifier
+        run: |
+          set +e
+          PORT=8010 python services/erc7007-verifier/src/main.py > /tmp/v.log 2>&1 &
+          PID=$!
+          ok=0
+          for i in $(seq 1 20); do
+            curl -sf http://localhost:8010/health >/dev/null && { ok=1; break; }
+            sleep 1
+          done
+          [ $ok -eq 1 ] || { echo "erc7007-verifier never came up"; cat /tmp/v.log; exit 1; }
+          python - <<'PY'
+          import hashlib, json, urllib.request, urllib.error
+          B="http://localhost:8010"
+          def call(m,p,b=None):
+              d=json.dumps(b).encode() if b else None
+              r=urllib.request.Request(f"{B}{p}",data=d,method=m,
+                  headers={"Content-Type":"application/json"} if d else {})
+              try:
+                  with urllib.request.urlopen(r,timeout=5) as x: return x.status,json.loads(x.read())
+              except urllib.error.HTTPError as e: return e.code,json.loads(e.read())
+          c,h=call("GET","/health"); assert c==200, h
+          a=b"ci-test"; pr=hashlib.sha256(a).hexdigest()
+          c,r=call("POST","/verify-aigc",{"aigc_data_hex":a.hex(),"proof_hex":pr})
+          assert c==200 and r["ok"] is True, r
+          c,r=call("POST","/verify-aigc",{"aigc_data_hex":(a+b"X").hex(),"proof_hex":pr})
+          assert c==200 and r["ok"] is False, r
+          pl=b'{"x":1}'
+          q={"sha256":hashlib.sha256(pl).hexdigest(),
+             "sha512":hashlib.sha512(pl).hexdigest(),
+             "sha3_256":hashlib.sha3_256(pl).hexdigest(),
+             "sha3_512":hashlib.sha3_512(pl).hexdigest()}
+          c,r=call("POST","/verify-capsule",{"payload_canonical_json_hex":pl.hex(),
+              "qdp_seal":{"payload_digest":q},"expected_proof_hex":q["sha256"]})
+          assert c==200 and r["ok"] is True and all(r["qdp_match"].values()), r
+          c,r=call("GET","/token/1"); assert c==503, (c,r)
+          print("erc7007-verifier smoke OK")
+          PY
+          rc=$?
+          kill $PID 2>/dev/null; wait $PID 2>/dev/null
+          [ $rc -eq 0 ] || { echo "verifier smoke failed"; cat /tmp/v.log; exit 1; }
+
+      - name: Smoke kimi-agent (NO upstream calls)
+        run: |
+          set +e
+          # Part 1: unconfigured on 8012
+          PORT=8012 python services/kimi-agent/src/main.py > /tmp/k.log 2>&1 &
+          PID1=$!
+          ok=0
+          for i in $(seq 1 20); do
+            curl -sf http://localhost:8012/health >/dev/null && { ok=1; break; }
+            sleep 1
+          done
+          [ $ok -eq 1 ] || { echo "kimi-agent(8012) never came up"; cat /tmp/k.log; exit 1; }
+          python - <<'PY'
+          import json, urllib.request, urllib.error
+          B="http://localhost:8012"
+          def call(m,p,b=None):
+              d=json.dumps(b).encode() if b else None
+              r=urllib.request.Request(f"{B}{p}",data=d,method=m,
+                  headers={"Content-Type":"application/json"} if d else {})
+              try:
+                  with urllib.request.urlopen(r,timeout=5) as x: return x.status,json.loads(x.read())
+              except urllib.error.HTTPError as e: return e.code,json.loads(e.read())
+          c,h=call("GET","/health"); assert c==200 and h["configured"] is False, h
+          c,r=call("POST","/chat",{"messages":[{"role":"user","content":"hi"}]})
+          assert c==503, (c,r)
+          print("kimi-agent unconfigured smoke OK")
+          PY
+          rc1=$?
+          kill $PID1 2>/dev/null; wait $PID1 2>/dev/null
+          [ $rc1 -eq 0 ] || { echo "kimi part1 failed"; cat /tmp/k.log; exit 1; }
+          # Part 2: dummy key on a DIFFERENT port (8112) - no reuse race
+          PORT=8112 KIMI_API_KEY=ci-dummy python services/kimi-agent/src/main.py > /tmp/k2.log 2>&1 &
+          PID2=$!
+          ok=0
+          for i in $(seq 1 20); do
+            curl -sf http://localhost:8112/health >/dev/null && { ok=1; break; }
+            sleep 1
+          done
+          [ $ok -eq 1 ] || { echo "kimi-agent(8112) never came up"; cat /tmp/k2.log; exit 1; }
+          python - <<'PY'
+          import json, urllib.request, urllib.error
+          B="http://localhost:8112"
+          def call(m,p,b=None):
+              d=json.dumps(b).encode() if b else None
+              r=urllib.request.Request(f"{B}{p}",data=d,method=m,
+                  headers={"Content-Type":"application/json"} if d else {})
+              try:
+                  with urllib.request.urlopen(r,timeout=5) as x: return x.status,json.loads(x.read())
+              except urllib.error.HTTPError as e: return e.code,json.loads(e.read())
+          c,h=call("GET","/health"); assert c==200 and h["configured"] is True, h
+          c,r=call("POST","/chat",{"model":"gpt-4","messages":[{"role":"user","content":"hi"}]})
+          assert c==400, (c,r)
+          print("kimi-agent allowlist guard smoke OK (no upstream call)")
+          PY
+          rc2=$?
+          kill $PID2 2>/dev/null; wait $PID2 2>/dev/null
+          [ $rc2 -eq 0 ] || { echo "kimi part2 failed"; cat /tmp/k2.log; exit 1; }
+          echo "kimi-agent smoke OK"
+
+      - name: Smoke control-panel
+        run: |
+          set +e
+          PORT=8011 PYRACLAW_MONITOR_TARGETS="self=http://localhost:8011" \
+            python services/control-panel/src/main.py > /tmp/c.log 2>&1 &
+          PID=$!
+          ok=0
+          for i in $(seq 1 20); do
+            curl -sf http://localhost:8011/health >/dev/null && { ok=1; break; }
+            sleep 1
+          done
+          [ $ok -eq 1 ] || { echo "control-panel never came up"; cat /tmp/c.log; exit 1; }
+          python - <<'PY'
+          import json, urllib.request
+          B="http://localhost:8011"
+          def get(p):
+              with urllib.request.urlopen(f"{B}{p}",timeout=5) as x: return x.status,json.loads(x.read())
+          c,h=get("/health"); assert c==200, h
+          c,a=get("/api/aggregate"); assert c==200 and a["summary"]["reachable"]>=1, a
+          import urllib.request as U
+          with U.urlopen(f"{B}/",timeout=5) as r: html=r.read().decode()
+          assert "PyraClaw - Control Panel" in html
+          print("control-panel smoke OK")
+          PY
+          rc=$?
+          kill $PID 2>/dev/null; wait $PID 2>/dev/null
+          [ $rc -eq 0 ] || { echo "control-panel smoke failed"; cat /tmp/c.log; exit 1; }
+
+      - name: Secret-leak guard
+        run: |
+          if grep -rEn "sk-[A-Za-z0-9]{20,}" services/ --include="*.py" 2>/dev/null; then
+            echo "::error::possible API key committed in services/"
+            exit 1
+          fi
+          echo "no API keys in services/ source"

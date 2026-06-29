@@ -1,0 +1,46 @@
+{
+  "vault_type": "swiss_triple_dipped_sovereign_vault",
+  "version": "1.0.0",
+  "timestamp": "2026-04-08T22:23:55Z",
+  "location": "H100 PCIe 80GB | brev-h8f02ie72 | /ephemeral secured",
+  "contents": {
+    "pradepth_core": {
+      "codec": "pyra_codec.py \u2014 1190.7x lossless compression",
+      "splicing": "pfdd_splicer.py \u2014 SubNano fits 1.44MB floppy",
+      "jellyfish": "jellyfish_cns.py \u2014 77-node radial nerve net",
+      "wolfpack": "wolf_pack.py \u2014 Alpha-Prime hierarchy",
+      "hope": "hope_kernel.py \u2014 v4.0.0 optimistic boot",
+      "love": "love_os.py \u2014 hardened self-healing runtime",
+      "compliance": "compliance.py \u2014 24/24 (SOC2+GDPR+EU_AI+PYRA)"
+    },
+    "pyrastru369": {
+      "orchestrator": "Tesla 3-6-9 cascade (18 nodes)",
+      "tiers": "Apex(3) + Bridge(6) + Base(9)"
+    },
+    "wash_bridge": {
+      "wash": "five_dip_seal \u2014 cCode/aaCode/acCode/caCode/ioCode",
+      "bridge": "NemoClawBridge \u2192 pyraclaw-agent.dd7agents.workers.dev"
+    }
+  },
+  "triple_dip_protection": {
+    "dip_1": "SHA-256 outer vault seal",
+    "dip_2": "SHA3-256 inner vault seal",
+    "dip_3": "BLAKE2b core seal",
+    "property": "All 3 must verify to open. Any single breach leaves 2 intact."
+  },
+  "patent": "PCT/EP2025/080977",
+  "patent_us": "US 19/541,276",
+  "doi": "10.5281/zenodo.18910246",
+  "orcid": "0009-0001-9561-5483",
+  "attorneys": "Meissner Bolte (Munich) | Florian",
+  "inventions": {
+    "RSFS": "PCT/WIPO/Hague",
+    "QEDO": "Tennessee, USA"
+  },
+  "vault_seal": {
+    "dip_1_sha256": "88553eee694b446ef086669f7f57496fdf231cb0e6ef910df5ec217a206d0769",
+    "dip_2_sha3_256": "cda8ae80972e57da0cbcc85376838faa917afcb6e9b06210fef3a3a04fe3066d",
+    "dip_3_blake2b": "e8c79f64fe50fba38fd4a0750cb2558d6aa2f316396ba197575fd852f7a145cd",
+    "tamper_checksum": "661cb60c5670ca6a3ad2d407fbe9adf1759df33bbee440ff16634ff823d1e044"
+  }
+}

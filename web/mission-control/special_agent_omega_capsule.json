@@ -1,0 +1,66 @@
+{
+  "agent": "Special_Agent_\u03a9",
+  "version": "omega",
+  "final_state": {
+    "phi": 1.2986311292352601,
+    "i_g": 1.98,
+    "evidence_change": 1,
+    "entropy": 1,
+    "control": "iAiA_ToLg_guardian",
+    "seal": {
+      "ed25519_signature": "6bb8062f6ddb7eeb130277844b605995af0f93e3366a5fe21b81ef0fdb098429676775167a750ada3e042c42e720e4aa3c76b485a99ab9bda150d44de7e55206",
+      "public_key": "8b64b5159b0c2d07b89ef65c3e35f52ff595523c06b6edd365fb6e3b256decb6",
+      "qdp": {
+        "sha256": "943028cbca04991bb3e13786ff7df90b252a79768e38ea89dbbbd18174e76ed4",
+        "sha512": "0d4fa26e16ec5c372382fb60e48a9fe6",
+        "sha3_256": "08a836f67fa5fcdc2ec12818689897e7ea1b0776e214c372a5c01610ee2ef573",
+        "sha3_512": "ab9540befbaf093daf28fb032ba453c0"
+      },
+      "algorithm": "ed25519 + QDP-4 + Dilithium-2 (hybrid)",
+      "note": "Hybrid: Ed25519 demo + real Dilithium-2 from QS7001 when available",
+      "dilithium2_qs7001": "65327cb387912e8eb2cd6c94bc3680b07f322c8f5342271f... (SEALSQ QS7001 native)",
+      "pqc_attestation": {
+        "chip": "SEALSQ QS7001",
+        "risc_v": "32-bit secured (Ibex)",
+        "pqc_accel": "Kyber + Dilithium-2 native",
+        "freq_mhz": 80,
+        "power_mw": 3.2,
+        "mode": "full",
+        "cycles_total": 2092000,
+        "tamper": false,
+        "rng": "SP800-90B",
+        "eal": "EAL5+ (in progress)",
+        "session": "qs7001-6083f3b16508",
+        "spec": "official 2024-2025 datasheet + volume shipping"
+      }
+    },
+    "nvidia_rag": {
+      "augmented": true,
+      "query": "step_19_evidence",
+      "retrieved": "RSFS: recursive self-improvement with genius_mode x3.14 precision/accuracy/speed, 8D eval: evidence_quality/security_posture/phi_coherence etc, update_rule(current_state, signed_control, reference). Special_Agent_\u03a9 birth with control=iAiA_ToLg_guardian, reference=SwissVault_PQC_root, 20 steps, pyra_crypto hybrid signer, nvidia-rag each step, helix hive, capsule persist. Prints: Special_Agent_\u03a9 born \u2014 RSFS 10/10, hive\n---\nstealthy super_swarm: 8x H200 SXM, 1.5 TiB RAM, 180 cores (SWARM_CORES), 1+ TiB SSD at /mnt/super_swarm_ssd, our aiOS=PyraLoveOS/LoveOS ontological hardened runtime with Hope Kernel + dynamic Phi seq + PQC + ssd_attest. Scale_resources(level, phi) with \u03a6^n pyramid.\n---\n\"\"\"\nPhi Variables \u2014 Extracted, Playable, Dynamic Sequencing Core for PyraClaw + iAiA\n\nCentral source of truth for PHI_TARGET, KAPPA, C_CRIT, C_OPT, I_G (Intelligence Gradient),\nand dynamic sequencing logic.\n\n\"Play\" = interactive/tunable/playground mode for Phi-driven sequences.\n\"Dynamic Sequencing\" = Phi/I_G scores drive real-time re-sequencing of operations\n(helix turns, PQC handshakes with Kyber-512, RSFS evaluatio\n---\nPHI_TARGET=0.77, KAPPA=0.618, C_CRIT=52.79, C_OPT=78.42, RSFS_GENIUS_FACTOR=3.14",
+      "num_docs": 4,
+      "sources": [
+        "rsfs_omega",
+        "super_swarm",
+        "phi_live",
+        "phi_core"
+      ],
+      "note": "REAL retrieval from FAISS vector store (nvidia-rag blueprint: embeddings + vector DB). LocalNumpy or NVIDIA NIM.",
+      "embedder": "LocalNumpyVectorEmbeddings(256)"
+    }
+  },
+  "helix_turns": 20,
+  "pqc": "hybrid_ed25519_qs7001",
+  "seal_summary": {
+    "algorithm": "ed25519 + QDP-4 + Dilithium-2 (hybrid)",
+    "has_real_dilithium": true,
+    "qdp": {
+      "sha256": "943028cbca04991bb3e13786ff7df90b252a79768e38ea89dbbbd18174e76ed4",
+      "sha512": "0d4fa26e16ec5c372382fb60e48a9fe6",
+      "sha3_256": "08a836f67fa5fcdc2ec12818689897e7ea1b0776e214c372a5c01610ee2ef573",
+      "sha3_512": "ab9540befbaf093daf28fb032ba453c0"
+    }
+  },
+  "reference": "SwissVault_PQC_root",
+  "control": "iAiA_ToLg_guardian"
+}

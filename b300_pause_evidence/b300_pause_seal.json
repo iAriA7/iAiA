@@ -1,0 +1,14 @@
+{
+  "capsule_id": "b300-pause-seal-1781019294",
+  "tai_ns": 1781019294527494775,
+  "phi_self": 0.964,
+  "status": "PAUSED_SAVED",
+  "node": "great-ivory-magpie-1",
+  "action": "operator_stopped_and_saved",
+  "previous_tf16": 1721,
+  "evidence_rail_intact": true,
+  "files_validated": 8,
+  "total_lines": 6694,
+  "timestamp": "2026-06-09T15:34:54.531406",
+  "note": "B300 flagship instance saved. Ready for resumption under 5-Ring Shield with Lord B GO."
+}
