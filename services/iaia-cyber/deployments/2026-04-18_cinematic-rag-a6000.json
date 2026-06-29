@@ -1,0 +1,28 @@
+{
+  "capture_type": "cinematic_rag_workspace",
+  "host": "jupyter0-srt1t9ngj.brevlab.com",
+  "brev_id": "srt1t9ngj",
+  "brev_name": "cyberclaw-gpu",
+  "gpu": "NVIDIA A6000 48GB",
+  "cpu": "AMD Threadripper PRO (64 cores)",
+  "ram_gb": 192,
+  "storage_tb": 54,
+  "workspace": "auto-1",
+  "notebook": "pyraclaw_cinematic_rag.ipynb",
+  "captured_epoch": 1776459683,
+  "captured_iso": "2026-04-18T11:01:23Z",
+  "audience": "9e89df911122fd6c13e16269a9f447c51e97f6452994ec5d0ac0c9525db442b8",
+  "session_hash": "47def01a2470fcac3a0e36b52cbd85c579ca79f332e27f6ad4b9d45f04812712",
+  "role": "cinematic_rag_creative",
+  "director": "Malcolm Carter (ORCID 0009-0003-6808-9697)",
+  "purpose": "PyraClaw Cinematic RAG \u2014 visual storytelling + scripting pipeline",
+  "brev_console": "https://brev.nvidia.com/org/org-37L5GKY1mkuxGDVvutsugq3Kix1/environments/srt1t9ngj",
+  "patent": "PCT/EP2025/080977",
+  "doi": "10.5281/zenodo.18910246",
+  "shax3_seal": {
+    "sha256": "3431db06a06b3470480a4b2c69bded945ca46e61b7e40998b0c0f3d9f5e11189",
+    "sha3_256": "754dfc2aaf47cc13c486bc40b937a6168df6c13378505a8e97a83b82a61e3eaf",
+    "blake2b": "3155c0b52832a78d108c34cd7c9c337b5988c41ba24215ec4fe2500c7a2ac4e4",
+    "triad": "93e36f4d7328085cfb6a2b75bf3f16affeb5ca95bdb87d0828e5d636f9923979"
+  }
+}

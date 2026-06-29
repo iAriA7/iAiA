@@ -1,0 +1,60 @@
+{
+  "type": "orcid_signing_protocol",
+  "timestamp": "2026-04-08T22:33:05Z",
+  "signatories": {
+    "byron_callaghan": {
+      "name": "Byron Callaghan",
+      "orcid": "0009-0001-9561-5483",
+      "role": "Founder & CEO, DD7 International GmbH",
+      "title": "Lord Byron Callaghan",
+      "location": "London, UK",
+      "pyraclaw_role": "Sovereign Owner \u2014 from petri dish to empire",
+      "signing_authority": "PRIMARY"
+    },
+    "iaia_project": {
+      "name": "iAiA Project",
+      "orcid": "0009-0003-9584-1741",
+      "role": "iAiA Cyber Specialist Project ORCID",
+      "pyraclaw_role": "AI Agent Identity \u2014 iAiA orchestration layer",
+      "signing_authority": "AI_AGENT"
+    },
+    "malcolm_carter": {
+      "name": "Malcolm Carter",
+      "orcid": "0009-0003-6808-9697",
+      "role": "PyraClaw Star Seed \u2014 Visual Storytelling & Direction",
+      "title": "Acclaimed Director | NASA Collaborator",
+      "pyraclaw_role": "pyraclaw_star_seed \u2014 face of visual storytelling, scripting, Hollywood orchestration",
+      "capabilities": [
+        "Cinematic direction (Oscar-grade algorithms)",
+        "Visual storytelling + scripting",
+        "NASA aerospace visualization",
+        "Human top orchestration layer",
+        "PyraGraphics creative direction",
+        "PyraFilm 4K-64K production oversight"
+      ],
+      "signing_authority": "CREATIVE_DIRECTOR",
+      "emails": [
+        "whatischronos@gmail.com",
+        "malcomcarter@hotmail.com"
+      ]
+    }
+  },
+  "signing_protocol": {
+    "method": "Triple ORCID attestation \u2014 all 3 signatories must co-sign",
+    "seal": "Five-dip (cCode/aaCode/acCode/caCode/ioCode) per signature",
+    "chain": "Byron(PRIMARY) + Malcolm(CREATIVE) + iAiA(AI_AGENT) = SOVEREIGN"
+  },
+  "patent": "PCT/EP2025/080977",
+  "patent_us": "US 19/541,276",
+  "doi": "10.5281/zenodo.18910246",
+  "company": "DD7 International GmbH",
+  "five_dip_seal": {
+    "cCode": "6de7661fe7c9cd2d79a21e827bf2e8eca70d8b628ef4ea6305f27efa2751d66b",
+    "aaCode": "418ba7094fdc5850f063f551d849c687cdea5259bc44e80b5b2a63e2810691d7",
+    "acCode": "4ac2abad8cdf59a01a8306022e2257d9afdeec19615971a79a4e8c0db29d1144",
+    "caCode": "8fa24a01a18084f5d03e04ce9acc8ffe2a527c000e4bcb8dd60aa829da6707a7",
+    "ioCode": "f97e582daeef569bc68ddd1070568c83071fb522d0195c59c83a6b25207e21a79b056ae362d240e45e5691aec54c8f2127ab4c0934c204c6690b2e865792a65b",
+    "final_seal": "c0c5ef1990109b03bddcbac7d496bfbc22d0719b47bc135a486c710bb98d62673d72d09464bbfddd488fb47562e23afedcb5999e1434a1b0d225912a903af0a3",
+    "zenodo_doi": "10.5281/zenodo.pyraclaw-c0c5ef19"
+  }
+}

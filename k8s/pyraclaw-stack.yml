@@ -1,0 +1,168 @@
+# PyraClaw Sovereign Stack — K3s/K8s Deployment
+# Compatible with both K3s (lightweight) and K8s (production)
+# GPU nodes require NVIDIA device plugin
+# Patent: PCT/EP2025/080977 | DOI: 10.5281/zenodo.18910246
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rag-h100
+  namespace: pyraclaw
+  labels: {app: rag-h100, tier: compute}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: rag-h100}
+  template:
+    metadata:
+      labels: {app: rag-h100, tier: compute, gpu: required}
+    spec:
+      containers:
+      - name: rag-h100
+        image: pyraclaw/rag-h100:latest
+        ports: [{containerPort: 8013}]
+        env:
+        - {name: ANTHROPIC_API_KEY, valueFrom: {secretKeyRef: {name: pyraclaw-secrets, key: anthropic-api-key}}}
+        - {name: NIM_URL, value: "http://nvidia-api:8010"}
+        - {name: PYRACLAW_REPO_ROOT, value: "/repo"}
+        resources:
+          limits: {nvidia.com/gpu: "1", memory: "32Gi"}
+          requests: {memory: "8Gi", cpu: "4"}
+        livenessProbe:
+          httpGet: {path: /health, port: 8013}
+          initialDelaySeconds: 30
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: iaia-cyber
+  namespace: pyraclaw
+  labels: {app: iaia-cyber, tier: security}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: iaia-cyber}
+  template:
+    metadata:
+      labels: {app: iaia-cyber, tier: security}
+    spec:
+      containers:
+      - name: iaia-cyber
+        image: pyraclaw/iaia-cyber:latest
+        ports: [{containerPort: 8012}]
+        env:
+        - {name: ANTHROPIC_API_KEY, valueFrom: {secretKeyRef: {name: pyraclaw-secrets, key: anthropic-api-key}}}
+        - {name: IAIA_HAT_MODE, value: "white"}
+        resources:
+          limits: {memory: "4Gi"}
+          requests: {memory: "1Gi", cpu: "1"}
+        livenessProbe:
+          httpGet: {path: /health, port: 8012}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openclaw-wash
+  namespace: pyraclaw
+  labels: {app: openclaw-wash, tier: evidence}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: openclaw-wash}
+  template:
+    metadata:
+      labels: {app: openclaw-wash, tier: evidence}
+    spec:
+      containers:
+      - name: openclaw-wash
+        image: pyraclaw/openclaw-wash:latest
+        ports: [{containerPort: 8014}]
+        resources:
+          limits: {memory: "2Gi"}
+          requests: {memory: "512Mi", cpu: "500m"}
+        livenessProbe:
+          httpGet: {path: /health, port: 8014}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tolpi
+  namespace: pyraclaw
+  labels: {app: tolpi, tier: apex}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: tolpi}
+  template:
+    metadata:
+      labels: {app: tolpi, tier: apex}
+    spec:
+      containers:
+      - name: tolpi
+        image: pyraclaw/tolpi:latest
+        ports: [{containerPort: 8021}]
+        env:
+        - {name: ANTHROPIC_API_KEY, valueFrom: {secretKeyRef: {name: pyraclaw-secrets, key: anthropic-api-key}}}
+        resources:
+          limits: {memory: "4Gi"}
+          requests: {memory: "1Gi", cpu: "1"}
+        livenessProbe:
+          httpGet: {path: /health, port: 8021}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: obmi
+  namespace: pyraclaw
+  labels: {app: obmi, tier: routing}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: obmi}
+  template:
+    metadata:
+      labels: {app: obmi, tier: routing}
+    spec:
+      containers:
+      - name: obmi
+        image: pyraclaw/obmi:latest
+        ports: [{containerPort: 8020}]
+        resources:
+          limits: {memory: "2Gi"}
+          requests: {memory: "512Mi", cpu: "500m"}
+---
+# Services
+apiVersion: v1
+kind: Service
+metadata: {name: rag-h100, namespace: pyraclaw}
+spec:
+  selector: {app: rag-h100}
+  ports: [{port: 8013, targetPort: 8013}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: iaia-cyber, namespace: pyraclaw}
+spec:
+  selector: {app: iaia-cyber}
+  ports: [{port: 8012, targetPort: 8012}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: openclaw-wash, namespace: pyraclaw}
+spec:
+  selector: {app: openclaw-wash}
+  ports: [{port: 8014, targetPort: 8014}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: tolpi, namespace: pyraclaw}
+spec:
+  selector: {app: tolpi}
+  ports: [{port: 8021, targetPort: 8021}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: obmi, namespace: pyraclaw}
+spec:
+  selector: {app: obmi}
+  ports: [{port: 8020, targetPort: 8020}]

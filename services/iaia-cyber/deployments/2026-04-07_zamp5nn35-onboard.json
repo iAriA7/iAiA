@@ -1,0 +1,49 @@
+{
+  "capture_type": "brev_environment_onboard",
+  "captured_by": "iAiA 2 Cyber Specialist v2.0.0",
+  "timestamp": "2026-04-07T08:10:52Z",
+  "epoch": 1775549452,
+
+  "environment": {
+    "id": "zamp5nn35",
+    "org_id": "org-37L5GKY1mkuxGDVvutsugq3Kix1",
+    "platform": "brev.nvidia.com",
+    "url": "https://brev.nvidia.com/org/org-37L5GKY1mkuxGDVvutsugq3Kix1/environments/zamp5nn35#Access",
+    "status": "onboarded"
+  },
+
+  "onboard_actions": {
+    "1_capture": "JWT + environment metadata sealed at 08:10:52Z",
+    "2_topology": "Added to PyraHAL fabric topology as wash_onboard role",
+    "3_wash": "Added to openclaw-wash pipeline as 5th wash source",
+    "4_rag_clone": "Target for RAG ingest via partition-splice or direct clone",
+    "5_doi": "DOI: 10.5281/zenodo.18910246 — sealed into evidence chain"
+  },
+
+  "brev_org_environments": {
+    "jvcae818c": {"captured": "2026-04-07T06:38:56Z", "role": "openclaw_wash_source"},
+    "zamp5nn35": {"captured": "2026-04-07T08:10:52Z", "role": "openclaw_onboard_new"}
+  },
+
+  "fabric_after_onboard": {
+    "total_instances": 7,
+    "openclaw_sources": 5,
+    "nemoclaw_orchestrators": 1,
+    "gpu_workers": 1,
+    "total_vram_gb": 119.6,
+    "pipeline": "openclaw (5 sources) → nemoclaw (rinse) → pyraclaw (H100 seal)"
+  },
+
+  "qdp_seal": {
+    "sha256": "063f91c8b8549883e25624790abf079e53476938e1310d8bee380f0ea81eb4aa",
+    "sha3_256": "a47b5b1cf5f679e4b1637499e0ec533100da048b0e1eb67ba58cc5d7fbd8dabc",
+    "sha512": "d259999bc15dffe785d871f3f8ffb500",
+    "sha3_512": "53c33ffedd6047e6a83ea95df601aa5c",
+    "qdp_version": "1.0.0",
+    "sealed_by": "iaia-cyber"
+  },
+
+  "patent": "PCT/EP2025/080977",
+  "doi": "10.5281/zenodo.18910246",
+  "orcid": "0009-0001-9561-5483"
+}
