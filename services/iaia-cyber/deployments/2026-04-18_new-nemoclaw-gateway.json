@@ -1,0 +1,35 @@
+{
+  "capture_type": "nemoclaw_gateway_replacement",
+  "captured_iso": "2026-04-18T11:15:00Z",
+  "previous_gateway": {
+    "host": "nemoclaw0-x4wlvp5ev.brevlab.com",
+    "status": "superseded"
+  },
+  "new_gateway": {
+    "host": "nemoclaw0-azi7vtigb.brevlab.com",
+    "chat_url": "https://nemoclaw0-azi7vtigb.brevlab.com/chat?session=agent:main:main",
+    "nodes_url": "https://nemoclaw0-azi7vtigb.brevlab.com/nodes",
+    "logs_url": "https://nemoclaw0-azi7vtigb.brevlab.com/logs",
+    "ws_url": "wss://nemoclaw0-azi7vtigb.brevlab.com",
+    "session": "agent:main:main",
+    "version": "OpenClaw 2026.3.11",
+    "agent_model": "nvidia/nemotron-3-super-120b-a12b"
+  },
+  "integrated_services": {
+    "cinematic-rag": {
+      "port": 8025,
+      "bridge_endpoint": "/api/bridge",
+      "claude_model": "claude-opus-4-7",
+      "script_endpoint": "/api/script (streaming + adaptive thinking)"
+    }
+  },
+  "nodes_to_register": [
+    {"id": "h8f02ie72", "gpu": "H100 80GB", "role": "RAG + inference"},
+    {"id": "srt1t9ngj", "gpu": "A6000 48GB", "role": "Creative + cinematic"},
+    {"id": "84m1nha3", "gpu": "A4000 16GB", "role": "Machine awareness"},
+    {"id": "w4bk0yrmp", "gpu": "A100 80GB", "role": "Agent training"},
+    {"id": "7km48ok7h", "gpu": "T4 16GB", "role": "Customer service"}
+  ],
+  "patent": "PCT/EP2025/080977",
+  "doi": "10.5281/zenodo.18910246"
+}

@@ -1,0 +1,75 @@
+{
+  "capture_type": "workshop_environment_launch",
+  "captured_by": "iAiA 2 Cyber Specialist v2.0.0",
+  "timestamp": "2026-04-07T08:41:17Z",
+  "epoch": 1775551277,
+  "environment": {
+    "id": "w4bk0yrmp",
+    "org": "org-37L5GKY1mkuxGDVvutsugq3Kix1",
+    "platform": "brev.nvidia.com",
+    "url": "https://brev.nvidia.com/org/org-37L5GKY1mkuxGDVvutsugq3Kix1/environments/w4bk0yrmp#Access",
+    "role": "agent_workshop",
+    "purpose": "Agent sharpening, training, and GPU inference workshop",
+    "capabilities": [
+      "agent_training",
+      "agent_inference",
+      "model_fine_tuning",
+      "multi_cpu_parallel",
+      "gpu_accelerated",
+      "swarm_orchestration"
+    ],
+    "compute": {
+      "gpu": "NVIDIA A100 (80 GiB) x 1",
+      "cpus": "12x vCPU",
+      "ram": "120 GiB",
+      "disk": "384 GiB",
+      "ip": "204.52.24.184",
+      "zone": "us-east1-a",
+      "provider": "Crusoe Energy",
+      "gpu_vram_gb": 80
+    }
+  },
+  "workshop_agents": {
+    "total_agent_types": 9,
+    "roles": [
+      "scout (reconnaissance + discovery)",
+      "worker (task execution)",
+      "validator (evidence verification)",
+      "router (traffic + compute routing)",
+      "guardian (security enforcement)",
+      "analyst (data analysis + RAG)",
+      "bridge (cross-instance relay)",
+      "cortex (neural mesh coordination)",
+      "orchestrator (swarm management)"
+    ],
+    "training_pipeline": "sharpen \u2192 train \u2192 infer \u2192 validate \u2192 seal",
+    "compute_allocation": {
+      "sharpening": "CPU (20 cores parallel \u2014 one per agent type x2)",
+      "training": "GPU (model fine-tuning, LoRA, QLoRA)",
+      "inference": "GPU (real-time agent responses)",
+      "validation": "CPU (evidence chain verification)",
+      "sealing": "CPU (SHAx3 triple-hash)"
+    }
+  },
+  "fabric_status": {
+    "total_brev_environments": 5,
+    "environments": [
+      "jvcae818c",
+      "zamp5nn35",
+      "ikjroxhh8",
+      "h8mokoown",
+      "w4bk0yrmp"
+    ],
+    "total_instances": 10,
+    "all_in_org": "org-37L5GKY1mkuxGDVvutsugq3Kix1"
+  },
+  "patent": "PCT/EP2025/080977",
+  "doi": "10.5281/zenodo.18910246",
+  "orcid": "0009-0001-9561-5483",
+  "shax3_seal": {
+    "sha256": "cb191759d3ab546a6b1be5f9795d14a617f99aeba7fd5ec8497473fc5f2e374a",
+    "sha3_256": "a933d662f5dd23d0aea326fdfddef2805b0010a357c1c9960b3931ed81731cdb",
+    "blake2b": "709d9ec3056577c7f1ec89b72c03ed6519554e85bfc2dda309716d9c49e9d06d",
+    "triad": "179264de2a6fe82c018e361ed12cab97204192db5f73121b84eee7e33488ec6b"
+  }
+}

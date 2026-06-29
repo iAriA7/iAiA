@@ -1,0 +1,24 @@
+{
+  "type": "compression_doi_proof",
+  "codec": "pradepth-1000x",
+  "original_bytes": 102400,
+  "compressed_bytes": 86,
+  "ratio": 1190.7,
+  "lossless_verified": true,
+  "stages": [
+    "delta",
+    "phi_quantize",
+    "zlib",
+    "seal"
+  ],
+  "seal": "601ac60bd5a791f06e25efee3aabe53a",
+  "timestamp": "2026-04-08T21:35:41Z",
+  "patent": "PCT/EP2025/080977",
+  "doi": "10.5281/zenodo.18910246",
+  "shax3": {
+    "sha256": "543680d7ce647da90fc1443047f0548b5bf266bed46efc20092d0876c87dadf3",
+    "sha3_256": "ccdf7267fac61cb18fec139631fa91733a476921b0acd4d3185ee16c5940b5d6",
+    "blake2b": "4c86354028ff79bfbe2432aa5886620c2307b9775c5efff9097a4824f18187fc",
+    "triad": "824c3c429110e9624be385e2d7853dac0ffce6fd148f511c9399a4977cc1d8c8"
+  }
+}

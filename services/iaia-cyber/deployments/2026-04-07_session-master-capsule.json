@@ -1,0 +1,165 @@
+{
+  "capsule_type": "session_master",
+  "session": "2026-04-07",
+  "duration": "06:21:34Z \u2192 08:55:00Z (~2h 33m)",
+  "doi": "10.5281/zenodo.18910246",
+  "patent": "PCT/EP2025/080977",
+  "orcid": "0009-0001-9561-5483",
+  "moments": [
+    {
+      "time": "06:21:34Z",
+      "event": "First capture: openclaw-9euiia2c0",
+      "domain": "being"
+    },
+    {
+      "time": "06:38:56Z",
+      "event": "Fresh deploy: openclaw-jvcae818c (jvcae818c env)",
+      "domain": "doing"
+    },
+    {
+      "time": "06:44:12Z",
+      "event": "Constellation: 4 instances probed in 2s window",
+      "domain": "knowing"
+    },
+    {
+      "time": "06:44:13Z",
+      "event": "H100 Jupyter captured (119.6 GB VRAM confirmed)",
+      "domain": "knowing"
+    },
+    {
+      "time": "~07:00Z",
+      "event": "iAiA 2 Cyber Specialist built (Claude Opus 4.6 + 8 tools)",
+      "domain": "doing"
+    },
+    {
+      "time": "~07:10Z",
+      "event": "RAG H100 pipeline built (fabric-aware GPU routing)",
+      "domain": "doing"
+    },
+    {
+      "time": "~07:20Z",
+      "event": "OpenClaw Wash pipeline built (3-stage wash\u2192rinse\u2192seal)",
+      "domain": "doing"
+    },
+    {
+      "time": "~07:30Z",
+      "event": "RAG ingest: 61 files, 2275 chunks, 816 concepts, 0.22s",
+      "domain": "knowing"
+    },
+    {
+      "time": "~07:45Z",
+      "event": "Jenkins CI/CD pipeline (10 stages) + fabric-activate.sh",
+      "domain": "doing"
+    },
+    {
+      "time": "08:07:03Z",
+      "event": "bf83x7lsp captured + partition-splice.sh (/opt/pyraclaw)",
+      "domain": "doing"
+    },
+    {
+      "time": "08:09:10Z",
+      "event": "9euiia2c0 wash #2 (1h47m delta, new session hash)",
+      "domain": "becoming"
+    },
+    {
+      "time": "08:10:52Z",
+      "event": "Brev env zamp5nn35 onboarded",
+      "domain": "doing"
+    },
+    {
+      "time": "~08:15Z",
+      "event": "Forensic audit: 33 findings (7 CRITICAL, 9 HIGH)",
+      "domain": "knowing"
+    },
+    {
+      "time": "08:22:33Z",
+      "event": "9euiia2c0 wash #3 + Brev env ikjroxhh8 onboarded",
+      "domain": "becoming"
+    },
+    {
+      "time": "08:31:23Z",
+      "event": "DOI raised: CUDA-Q h8mokoown + 4-repo mirror",
+      "domain": "being"
+    },
+    {
+      "time": "08:37:52Z",
+      "event": "PyraBox 3i1 SHAx3 sandbox triad built",
+      "domain": "doing"
+    },
+    {
+      "time": "08:45:00Z",
+      "event": "Agent Workshop: A100 80GB Crusoe, 44 agents, w4bk0yrmp",
+      "domain": "doing"
+    },
+    {
+      "time": "08:50:28Z",
+      "event": "Agent formation: 44 agents mapped to 12 instances",
+      "domain": "knowing"
+    },
+    {
+      "time": "08:51:32Z",
+      "event": "Jupyter untitled.py + workspaces auto-j, auto-w",
+      "domain": "doing"
+    },
+    {
+      "time": "~09:00Z",
+      "event": "Machine Awareness: T4 7km48ok7h, self-evolving AI",
+      "domain": "becoming"
+    },
+    {
+      "time": "~09:05Z",
+      "event": "PyraLove OS: ontological code layer (Being\u2192Knowing\u2192Doing\u2192Becoming)",
+      "domain": "being"
+    }
+  ],
+  "artifacts_created": {
+    "services": [
+      "iaia-cyber",
+      "rag-h100",
+      "openclaw-wash",
+      "cuda-q",
+      "pyrabox",
+      "agent-workshop",
+      "machine-awareness",
+      "pyralove-os"
+    ],
+    "scripts": [
+      "fabric-activate.sh",
+      "jenkins-setup.sh",
+      "partition-splice.sh",
+      "repo-mirror.sh"
+    ],
+    "configs": [
+      "Jenkinsfile",
+      "docker-compose.cudaq.yml"
+    ],
+    "reports": [
+      "forensic-audit.md (33 findings, 514 lines)"
+    ],
+    "deployments": 8,
+    "notebooks": [
+      "pyrahal-multicompute-hub.ipynb"
+    ]
+  },
+  "fabric_final": {
+    "instances": 12,
+    "brev_environments": 7,
+    "gpus": {
+      "H100": "80GB",
+      "A100_sxm4": "40GB",
+      "A100_crusoe": "80GB",
+      "T4": "16GB"
+    },
+    "total_vram_gb": 216,
+    "agents": 44,
+    "services": 20,
+    "rag_chunks": 2275,
+    "evidence_capsules": "21 moments recorded"
+  },
+  "shax3_seal": {
+    "sha256": "97bca0986844218a33121a6bdc2bf56ebdb44dbc8e2d1baccc3550c653735bce",
+    "sha3_256": "42c57fbc20a783410542af022504ee55afcaf6c5b34fa94d94c7dcf4f6b3b397",
+    "blake2b": "6519e16d59fc6b88c8828f9248454cbc39999b86019a1856801b394084a7b92f",
+    "triad": "f9b725220e6d07ce4c4699402b4b87368081d89e9968f9ce4f2f803a1cf150ae"
+  }
+}
