@@ -1,0 +1,65 @@
+{
+  "capture_type": "instance_chain_witness",
+  "captured_by": "iAiA 2 Cyber Specialist v2.0.0",
+  "patent": "PCT/EP2025/080977",
+  "orcid": "0009-0001-9561-5483",
+
+  "instance_chain": [
+    {
+      "id": "openclaw-9euiia2c0",
+      "hostname": "code-server0-9euiia2c0.brevlab.com",
+      "workspace": "/home/ubuntu/openclaw-launchable.code-workspace",
+      "audience": "2d0d6af4ea76eb1851f0e0548c260b9d2b25a1821069201fd1172e62f29430ac",
+      "session_hash": "7473b97a79d92811bda0411cde4aed05e5b688e1d91fb9dd9c1a76e17e05a456",
+      "captured_epoch": 1775542894,
+      "captured_iso": "2026-04-07T06:21:34Z",
+      "role": "openclaw_wash_source"
+    },
+    {
+      "id": "openclaw-jvcae818c",
+      "hostname": "code-server0-jvcae818c.brevlab.com",
+      "workspace": "/home/ubuntu/openclaw-launchable.code-workspace",
+      "audience": "6c27a21d8dab26f64415b1085f8b4e294458bc9cfd98c4d68ccbb0462fddf053",
+      "session_hash": "d5e61e432090029bba17f2c3f9d940540310cbdd38f874a0ed1050af2cc5f7d5",
+      "captured_epoch": 1775543936,
+      "captured_iso": "2026-04-07T06:38:56Z",
+      "brev_env": "jvcae818c",
+      "brev_org": "org-37L5GKY1mkuxGDVvutsugq3Kix1",
+      "role": "openclaw_fresh_deploy"
+    },
+    {
+      "id": "nemoclaw-c9wxiilip",
+      "hostname": "code-server0-c9wxiilip.brevlab.com",
+      "workspace": "/home/ubuntu/.local/nemoclaw-plugin.code-workspace",
+      "role": "nemoclaw_rinse_target"
+    },
+    {
+      "id": "nemoclaw-wmdrrc1do",
+      "hostname": "code-server0-wmdrrc1do.brevlab.com",
+      "role": "nemoclaw_new_orchestrator"
+    },
+    {
+      "id": "h100-rag",
+      "hostname": "brev-h8f02ie72",
+      "jupyter": "https://jupyter0-h8f02ie72.brevlab.com",
+      "gpu": ["NVIDIA H100 PCIe (81559 MiB)", "NVIDIA A100-SXM4-40GB (40960 MiB)"],
+      "total_vram_gb": 119.6,
+      "role": "pyraclaw_gpu_worker"
+    }
+  ],
+
+  "wash_pipeline": {
+    "stage_1_openclaw_wash": "Raw data ingested, chunked, embedded — value: structuring + embedding",
+    "stage_2_nemoclaw_rinse": "Evidence validated, compliance checked, QDP sealed — value: trust + compliance",
+    "stage_3_pyraclaw_seal": "Sovereign sealing, RSFS scoring, DOI minting — value: permanence + auditability",
+    "direction": "openclaw → nemoclaw → pyraclaw",
+    "value_per_iteration": "Each pass through the pipeline adds cryptographic proof, compliance attestation, and sovereign governance"
+  },
+
+  "timestamps": {
+    "first_capture": "2026-04-07T06:21:34Z",
+    "fresh_deploy": "2026-04-07T06:38:56Z",
+    "delta_seconds": 1042,
+    "delta_human": "17 minutes 22 seconds between deploys"
+  }
+}
