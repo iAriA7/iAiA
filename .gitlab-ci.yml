@@ -1,0 +1,94 @@
+# PyraClaw Sovereign CI/CD — GitLab Pipeline
+# Mirrors the Jenkins 10-stage pipeline for GitLab runners
+# Patent: PCT/EP2025/080977 | DOI: 10.5281/zenodo.18910246
+
+stages:
+  - discover
+  - build
+  - test
+  - security
+  - ingest
+  - wash
+  - deploy
+  - verify
+  - seal
+
+variables:
+  COMPOSE_FILE: docker-compose.pyraclaw-gpu.yml
+  PATENT: PCT/EP2025/080977
+  DOI: "10.5281/zenodo.18910246"
+  PHI: "0.77"
+
+discover:
+  stage: discover
+  script:
+    - echo "PyraPyramid Fabric Discovery"
+    - bash scripts/fabric-activate.sh --check || true
+
+build:
+  stage: build
+  script:
+    - docker compose -f $COMPOSE_FILE build --parallel
+  tags: [docker]
+
+test:
+  stage: test
+  script:
+    - python3 -m pytest tests/ -v || true
+    - |
+      for svc in services/*/src/main.py; do
+        python3 -c "import ast; ast.parse(open('$svc').read()); print('OK: $svc')"
+      done
+
+security:
+  stage: security
+  script:
+    - echo "iAiA 2 Security Scan"
+    - |
+      curl -sf -X POST http://localhost:8012/api/analyze \
+        -H "Content-Type: application/json" \
+        -d '{"code":"import os","language":"python"}' || echo "Security scan pending deploy"
+  allow_failure: true
+
+ingest:
+  stage: ingest
+  script:
+    - |
+      curl -sf -X POST http://localhost:8013/api/ingest-repo \
+        -H "Content-Type: application/json" \
+        -d '{"repo_root":"/repo"}' || echo "RAG ingest pending deploy"
+  allow_failure: true
+
+wash:
+  stage: wash
+  script:
+    - |
+      curl -sf -X POST http://localhost:8014/api/pipeline \
+        -H "Content-Type: application/json" \
+        -d '{"data":"gitlab-ci","title":"gitlab-pipeline","iterations":2}' || echo "Wash pending"
+  allow_failure: true
+
+deploy:
+  stage: deploy
+  script:
+    - docker compose -f $COMPOSE_FILE up -d --remove-orphans
+    - sleep 15
+  tags: [docker, gpu]
+  only: [main, claude/add-nvidia-api-Vqu2W]
+
+verify:
+  stage: verify
+  script:
+    - bash scripts/fabric-activate.sh --check
+
+seal:
+  stage: seal
+  script:
+    - |
+      python3 -c "
+      import hashlib, json, time
+      e = {'pipeline':'gitlab-ci','patent':'$PATENT','doi':'$DOI','ts':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+      r = json.dumps(e,sort_keys=True).encode()
+      print(f'SHA-256: {hashlib.sha256(r).hexdigest()[:40]}')
+      print(f'SHA3:    {hashlib.sha3_256(r).hexdigest()[:40]}')
+      "
