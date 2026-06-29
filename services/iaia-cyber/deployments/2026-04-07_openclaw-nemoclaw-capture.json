@@ -1,0 +1,57 @@
+{
+  "capture_type": "deployment_witness",
+  "captured_by": "iAiA 2 Cyber Specialist v2.0.0",
+  "patent": "PCT/EP2025/080977",
+  "orcid": "0009-0001-9561-5483",
+
+  "environments": {
+    "openclaw_launchable": {
+      "hostname": "code-server0-9euiia2c0.brevlab.com",
+      "workspace": "/home/ubuntu/openclaw-launchable.code-workspace",
+      "cloudflare_audience": "2d0d6af4ea76eb1851f0e0548c260b9d2b25a1821069201fd1172e62f29430ac",
+      "session_hash": "7473b97a79d92811bda0411cde4aed05e5b688e1d91fb9dd9c1a76e17e05a456",
+      "captured_at_epoch": 1775542894,
+      "captured_at_iso": "2026-04-07T06:21:34Z",
+      "auth_gate": "Cloudflare Access → NVIDIA OIDC",
+      "mtls": false,
+      "status": "live_behind_auth"
+    },
+    "nemoclaw_plugin": {
+      "hostname": "code-server0-c9wxiilip.brevlab.com",
+      "workspace": "/home/ubuntu/.local/nemoclaw-plugin.code-workspace",
+      "note": "Previous deployment — target for openclaw wash relay",
+      "status": "live_behind_auth"
+    },
+    "brev_nvidia_h100": {
+      "org_id": "org-37L5GKY1mkuxGDVvutsugq3Kix1",
+      "environment_id": "jvcae818c",
+      "platform": "brev.nvidia.com",
+      "gpu": "H100",
+      "tracking": "intentsify-nvidia",
+      "status": "active"
+    }
+  },
+
+  "deployment_chain": {
+    "source": "openclaw-launchable (code-server0-9euiia2c0)",
+    "target": "nemoclaw-plugin (code-server0-c9wxiilip)",
+    "operation": "DOI wash relay",
+    "direction": "openclaw → nemoclaw",
+    "freshly_deployed": true
+  },
+
+  "qdp_seal": {
+    "sha256": "0ec1910bf335013e0047c0c5f6af156f8a5ff3bf048fbff1d7a2aa9b0349daab",
+    "sha512": "0a3ff8f0ecd5c8b53fbbeb301b3ee8fd",
+    "sha3_256": "5697fc2759492cf5d1e31a7ced1f62f1a650aa1c3c8a6e25879ef729d1a7ef79",
+    "sha3_512": "d786088a61f864308f42699d9bfedacb",
+    "qdp_version": "1.0.0",
+    "sealed_by": "iaia-cyber"
+  },
+
+  "doi_references": {
+    "note": "DOI wash — sovereign deployment evidence chain from openclaw to nemoclaw",
+    "patent": "PCT/EP2025/080977 | US 19/541,276",
+    "orcid": "0009-0001-9561-5483"
+  }
+}
