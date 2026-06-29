@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PyraClaw Portal — pp-pyra_porta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f1a;--surface:#0f1525;--border:#1a2038;--cyan:#06b6d4;--purple:#7c3aed;--green:#10b981;--gold:#f59e0b;--text:#e2e8f0;--muted:#64748b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
+.hero{text-align:center;padding:5rem 2rem 3rem;background:linear-gradient(135deg,#0d0722,#0a1628,#050c1a)}
+.hero h1{font-size:2.6rem;font-weight:700;background:linear-gradient(90deg,#f59e0b,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.75rem}
+.hero p{font-size:1.05rem;color:var(--muted);max-width:640px;margin:0 auto 1.25rem}
+.badge{display:inline-block;padding:.45rem 1.4rem;border-radius:999px;font-size:.78rem;font-weight:600;border:1px solid rgba(124,58,237,.3);background:rgba(124,58,237,.1);color:#a78bfa;margin-bottom:.75rem;font-family:'JetBrains Mono',monospace}
+.section{max-width:1100px;margin:0 auto;padding:3rem 2rem}
+.section h2{font-size:1.55rem;font-weight:700;margin-bottom:.4rem;color:var(--purple)}
+.section p.lede{line-height:1.7;color:var(--muted);margin-bottom:1.25rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1.25rem 0}
+.svc-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.95rem 1.1rem;display:flex;align-items:center;gap:.85rem;transition:border-color .2s}
+.svc-card:hover{border-color:rgba(124,58,237,.4)}
+.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;background:var(--muted);box-shadow:0 0 8px rgba(100,116,139,.3)}
+.dot.up{background:var(--green);box-shadow:0 0 10px rgba(16,185,129,.55)}
+.svc-meta{display:flex;flex-direction:column;gap:.15rem;flex:1;min-width:0}
+.svc-name{font-size:.92rem;font-weight:600;color:var(--text);font-family:'JetBrains Mono',monospace}
+.svc-port{font-size:.72rem;color:var(--gold);font-family:'JetBrains Mono',monospace}
+.svc-role{font-size:.78rem;color:var(--muted);line-height:1.4}
+.super-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1.25rem 0}
+.super-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:flex;flex-direction:column;gap:.5rem}
+.super-card h3{font-size:.78rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
+.super-card .label{font-size:.95rem;color:var(--text);font-weight:600}
+.super-card .endpoint{font-size:.72rem;color:var(--muted);font-family:'JetBrains Mono',monospace;word-break:break-all}
+.links{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem}
+.links a{display:inline-block;padding:.55rem 1.1rem;background:var(--surface);border:1px solid var(--border);color:var(--text);text-decoration:none;border-radius:8px;font-size:.85rem;font-family:'JetBrains Mono',monospace;transition:border-color .2s,color .2s}
+.links a:hover{border-color:var(--cyan);color:var(--cyan)}
+.compliance{background:linear-gradient(90deg,rgba(16,185,129,.06),rgba(124,58,237,.04));border:1px solid rgba(16,185,129,.18);border-radius:10px;padding:.85rem 1.1rem;margin-top:1.25rem;font-size:.82rem;color:var(--text);font-family:'JetBrains Mono',monospace}
+.compliance strong{color:var(--green)}
+.footer{text-align:center;padding:2rem;color:var(--muted);font-size:.72rem;border-top:1px solid var(--border);margin-top:2rem}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">PP-PYRA_PORTA</div>
+  <h1>PyraClaw Portal</h1>
+  <p>Single entry point to the 22-service sovereign AI runtime. Live status, three superpowers, audit links — no overclaiming.</p>
+</div>
+
+<div class="section">
+  <h2>22 Services</h2>
+  <p class="lede">Status dots probe each service's <code>/health</code> endpoint with a 2-second timeout. Grey means unreachable from this browser, not unhealthy.</p>
+  <div id="services" class="grid"></div>
+</div>
+
+<div class="section">
+  <h2>Three Superpowers (pyra3in1)</h2>
+  <p class="lede">Loaded from <code>:8002/api/orchestrator/superpowers</code>. Falls back to the static description when the orchestrator is offline.</p>
+  <div id="superpowers" class="super-grid"></div>
+</div>
+
+<div class="section">
+  <h2>Quick Links</h2>
+  <div class="links">
+    <a href="http://localhost:3000/">Mission Control</a>
+    <a href="http://localhost:3001/">Grafana</a>
+    <a href="http://localhost:8009/api/evidence">Evidence Ledger</a>
+    <a href="http://localhost:8002/api/orchestrator/state">Orchestrator State</a>
+    <a href="http://localhost:9049/api/obms/owl-brain">OBMS Owl Brain</a>
+    <a href="https://github.com/byronic-azure/pyraclaw">Source</a>
+  </div>
+  <div class="compliance">
+    <strong>EU AI Act aligned</strong> &middot; QDP sealing on every evidence record &middot; Audit trail on
+  </div>
+</div>
+
+<div class="footer">
+  PyraClaw Portal v1.0 &middot; DD7 International GmbH &middot; Patent PCT/EP2025/080977 &middot;
+  ORCID 0009-0001-9561-5483 &middot; MINTED_GREEN | SURGICAL &middot; No overclaiming. Results-driven.
+</div>
+
+<script>
+const SERVICES = [
+  {name:"freedom-engine",   port:8001, role:"7-axiom EU AI Act aligned processing"},
+  {name:"orchestrator",     port:8002, role:"iAiA pyra3in1 — sense / decide / act"},
+  {name:"engine-adapter",   port:8003, role:"Sealed runtime boundary"},
+  {name:"rag-gateway",      port:8004, role:"Hybrid search with reranking"},
+  {name:"swarm-manager",    port:8005, role:"44-agent CognitivePyraClaw pyramid"},
+  {name:"rsfs-core",        port:8006, role:"8-dimension recursive self-feedback scoring"},
+  {name:"deploy-gate",      port:8007, role:"Release promotion, canary, rollback"},
+  {name:"evidence-ledger",  port:8009, role:"QDP-sealed evidence records"},
+  {name:"neural-mesh",      port:9044, role:"44-channel nodal routing hub"},
+  {name:"frequency-engine", port:9045, role:"iTrifactor (432/528/639/963 Hz)"},
+  {name:"cortex-mapper",    port:9046, role:"Neo-cortex + owl brain topology"},
+  {name:"lorawan-bridge",   port:9047, role:"IoT mesh gateway (EU868/US915)"},
+  {name:"fractal-forge",    port:9048, role:"PFSE UIFC codec (.claw capsules)"},
+  {name:"obms",             port:9049, role:"Owl Brain Mapping System"},
+  {name:"nemoclaw-0",       port:19000,role:"GPU inference node 0"},
+  {name:"nemoclaw-1",       port:19001,role:"GPU inference node 1"},
+  {name:"nemoclaw-2",       port:19002,role:"GPU inference node 2"},
+  {name:"nemoclaw-router",  port:19080,role:"GPU load balancer"},
+  {name:"mission-control",  port:3000, role:"Unified dashboard"},
+  {name:"grafana",          port:3001, role:"Metrics dashboards"},
+  {name:"prometheus",       port:9090, role:"Metrics collection"},
+  {name:"qdrant",           port:6333, role:"Vector database"},
+];
+
+const FALLBACK_SUPERPOWERS = {
+  sense:  {label:"OBMS owl-brain mapping over cortex-mapper", endpoint:"http://obms:9049/api/obms/analyze-topology"},
+  decide: {label:"RSFS 8-dimension quality gate",            endpoint:"http://rsfs-core:8006/api/rsfs/evaluate"},
+  act:    {label:"Swarm dispatch to 44-agent pyramid",       endpoint:"http://swarm-manager:8005/api/swarm/assign"},
+};
+
+function renderServices(){
+  const root = document.getElementById("services");
+  for(const s of SERVICES){
+    const card = document.createElement("div");
+    card.className = "svc-card";
+    card.innerHTML = `
+      <span class="dot" data-port="${s.port}"></span>
+      <div class="svc-meta">
+        <span class="svc-name">${s.name}</span>
+        <span class="svc-port">:${s.port}</span>
+        <span class="svc-role">${s.role}</span>
+      </div>`;
+    root.appendChild(card);
+  }
+  for(const s of SERVICES){
+    const dot = root.querySelector(`.dot[data-port="${s.port}"]`);
+    probeHealth(s.port).then(ok => { if(ok) dot.classList.add("up"); });
+  }
+}
+
+function probeHealth(port){
+  const ctrl = new AbortController();
+  const timer = setTimeout(()=>ctrl.abort(), 2000);
+  return fetch(`http://localhost:${port}/health`, {signal: ctrl.signal})
+    .then(r => { clearTimeout(timer); return r.ok; })
+    .catch(()=>{ clearTimeout(timer); return false; });
+}
+
+function renderSuperpowers(data){
+  const root = document.getElementById("superpowers");
+  root.innerHTML = "";
+  const order = ["sense", "decide", "act"];
+  for(const key of order){
+    const sp = data[key];
+    if(!sp) continue;
+    const card = document.createElement("div");
+    card.className = "super-card";
+    card.innerHTML = `
+      <h3>${key}</h3>
+      <span class="label">${sp.label}</span>
+      <span class="endpoint">${sp.endpoint}</span>`;
+    root.appendChild(card);
+  }
+}
+
+function loadSuperpowers(){
+  const ctrl = new AbortController();
+  const timer = setTimeout(()=>ctrl.abort(), 2000);
+  fetch("http://localhost:8002/api/orchestrator/superpowers", {signal: ctrl.signal})
+    .then(r => { clearTimeout(timer); return r.ok ? r.json() : null; })
+    .then(body => renderSuperpowers(body && body.superpowers ? body.superpowers : FALLBACK_SUPERPOWERS))
+    .catch(()=>{ clearTimeout(timer); renderSuperpowers(FALLBACK_SUPERPOWERS); });
+}
+
+renderServices();
+loadSuperpowers();
+</script>
+
+</body>
+</html>

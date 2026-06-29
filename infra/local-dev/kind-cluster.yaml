@@ -1,0 +1,43 @@
+# kind cluster config for local pyraclaw work.
+#
+# Wires the Docker Desktop pull-through registry mirror so kind nodes don't
+# re-pull every base image. Docker Desktop runs the mirror automatically as
+# `kind-registry-mirror` (image: docker/desktop-containerd-registry-mirror).
+# As of v0.0.2 the running container ID seen on this workstation was
+# e8408dd84717 — the ID changes per restart, the image tag stays.
+#
+# To verify the mirror is up before applying this config:
+#   docker ps --filter ancestor=docker/desktop-containerd-registry-mirror:v0.0.2
+# Should print one container; if empty, restart Docker Desktop.
+#
+# Apply with:
+#   kind create cluster --name pyraclaw --config infra/local-dev/kind-cluster.yaml
+
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: pyraclaw
+
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      # Expose Mission Control + Grafana ports through the kind node.
+      - containerPort: 30000
+        hostPort: 3000
+        protocol: TCP
+      - containerPort: 30001
+        hostPort: 3001
+        protocol: TCP
+  - role: worker
+  - role: worker
+
+# Pull-through registry mirror. The mirror runs at the Docker Desktop
+# managed endpoint; inside kind nodes it's reachable on the host's docker
+# bridge as kind-registry-mirror:5000 (Docker Desktop joins it to the kind
+# network automatically).
+containerdConfigPatches:
+  - |-
+    [plugins."io.containerd.grpc.v1.cri".registry.mirrors."docker.io"]
+      endpoint = ["http://kind-registry-mirror:5000"]
+  - |-
+    [plugins."io.containerd.grpc.v1.cri".registry.mirrors."ghcr.io"]
+      endpoint = ["http://kind-registry-mirror:5000"]

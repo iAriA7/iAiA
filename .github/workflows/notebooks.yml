@@ -1,0 +1,117 @@
+# ─────────────────────────────────────────────────────────────
+# PyraClaw Sovereign AI Runtime — Notebook Validation
+# DD7 International GmbH · Patent PCT/EP2025/080977
+#
+# Validates Jupyter notebooks for research pipeline integrity.
+# Connects to Brev Jupyter environments for reproducibility.
+# ─────────────────────────────────────────────────────────────
+name: Notebooks
+
+on:
+  push:
+    paths:
+      - "notebooks/**"
+      - "*.ipynb"
+  pull_request:
+    paths:
+      - "notebooks/**"
+      - "*.ipynb"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  validate-notebooks:
+    name: Validate & Execute Notebooks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install notebook toolchain
+        run: |
+          pip install jupyter nbconvert nbformat nbstripout pytest
+          pip install -r requirements.txt 2>/dev/null || true
+
+      - name: Discover notebooks
+        id: discover
+        run: |
+          NB_COUNT=$(find . -name "*.ipynb" -not -path "./.venv/*" -not -path "./node_modules/*" | wc -l)
+          echo "count=${NB_COUNT}" >> "$GITHUB_OUTPUT"
+          echo "Found ${NB_COUNT} notebook(s)"
+          find . -name "*.ipynb" -not -path "./.venv/*" -not -path "./node_modules/*" | head -20
+
+      - name: Lint notebooks (no outputs committed)
+        if: steps.discover.outputs.count != '0'
+        run: |
+          ISSUES=0
+          for nb in $(find . -name "*.ipynb" -not -path "./.venv/*" -not -path "./node_modules/*"); do
+            # Check for committed outputs (should be stripped)
+            HAS_OUTPUT=$(python3 -c "
+          import json
+          nb = json.load(open('${nb}'))
+          cells_with_output = [c for c in nb.get('cells', []) if c.get('outputs')]
+          print(len(cells_with_output))
+          " 2>/dev/null || echo "0")
+            if [ "$HAS_OUTPUT" != "0" ]; then
+              echo "::warning::${nb} has ${HAS_OUTPUT} cells with committed outputs"
+              ISSUES=$((ISSUES + 1))
+            fi
+          done
+          echo "Notebooks with committed outputs: ${ISSUES}"
+
+      - name: Validate notebook structure
+        if: steps.discover.outputs.count != '0'
+        run: |
+          python3 << 'VALIDATE'
+          import json, pathlib, sys
+
+          notebooks = list(pathlib.Path(".").rglob("*.ipynb"))
+          notebooks = [n for n in notebooks if ".venv" not in str(n) and "node_modules" not in str(n)]
+
+          errors = []
+          for nb_path in notebooks:
+              try:
+                  nb = json.loads(nb_path.read_text())
+                  if "cells" not in nb:
+                      errors.append(f"{nb_path}: missing 'cells' key")
+                  if nb.get("nbformat", 0) < 4:
+                      errors.append(f"{nb_path}: outdated format (nbformat {nb.get('nbformat')})")
+              except json.JSONDecodeError as e:
+                  errors.append(f"{nb_path}: invalid JSON — {e}")
+
+          if errors:
+              for e in errors:
+                  print(f"::error::{e}")
+              sys.exit(1)
+          else:
+              print(f"All {len(notebooks)} notebook(s) structurally valid.")
+          VALIDATE
+
+      - name: Execute notebooks (dry run)
+        if: steps.discover.outputs.count != '0'
+        run: |
+          for nb in $(find . -name "*.ipynb" -not -path "./.venv/*" -not -path "./node_modules/*" | head -5); do
+            echo "Executing: ${nb}"
+            jupyter nbconvert --to notebook --execute "${nb}" \
+              --ExecutePreprocessor.timeout=120 \
+              --ExecutePreprocessor.kernel_name=python3 \
+              --output /dev/null 2>&1 || \
+            echo "::warning::${nb} execution failed (may need GPU/credentials)"
+          done
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "### Notebook Validation" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Notebooks found: ${{ steps.discover.outputs.count }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Jupyter workspace: Brev.dev lab environment" >> "$GITHUB_STEP_SUMMARY"

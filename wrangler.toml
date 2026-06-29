@@ -1,0 +1,69 @@
+# PyraClaw Sovereign Gateway — Cloudflare Workers configuration
+# Patent: PCT/EP2025/080977 | US 19/541,276 | ORCID: 0009-0001-9561-5483
+#
+# Deploys a Worker that:
+#   • Serves static/index.html at the root and /dashboard
+#   • Forwards /api/* requests to the PyraClaw gateway backend
+#   • Injects EU AI Act compliance headers on every response
+#   • Caches /api/services health data in KV for 5 s (edge health mirror)
+#
+# Deploy:
+#   wrangler deploy           — production
+#   wrangler dev              — local dev (edge simulation on localhost:8787)
+
+name        = "pyraclaw-sovereign"
+main        = "workers/gateway.js"
+compatibility_date = "2025-01-01"
+account_id  = "${CLOUDFLARE_ACCOUNT_ID}"
+
+# ── Workers KV — edge health cache ──────────────────────────────────────────
+[[kv_namespaces]]
+binding  = "HEALTH_CACHE"
+id       = "${KV_HEALTH_CACHE_ID}"
+preview_id = "${KV_HEALTH_CACHE_PREVIEW_ID}"
+
+# ── Environment variables ────────────────────────────────────────────────────
+[vars]
+PATENT              = "PCT/EP2025/080977"
+ORCID               = "0009-0001-9561-5483"
+EU_AI_ACT_VERSION   = "2024/1689"
+# Override in dashboard secrets or wrangler secret put:
+# GATEWAY_ORIGIN      = "https://api.pyraclaw.io"
+
+# ── Production environment ────────────────────────────────────────────────────
+[env.production]
+name    = "pyraclaw-sovereign-prod"
+account_id = "${CLOUDFLARE_ACCOUNT_ID}"
+
+[env.production.vars]
+GATEWAY_ORIGIN = "https://api.pyraclaw.io"
+
+[[env.production.kv_namespaces]]
+binding    = "HEALTH_CACHE"
+id         = "${KV_HEALTH_CACHE_PROD_ID}"
+preview_id = "${KV_HEALTH_CACHE_PROD_ID}"
+
+# ── Staging environment ───────────────────────────────────────────────────────
+[env.staging]
+name    = "pyraclaw-sovereign-staging"
+account_id = "${CLOUDFLARE_ACCOUNT_ID}"
+
+[env.staging.vars]
+GATEWAY_ORIGIN = "https://staging-api.pyraclaw.io"
+
+[[env.staging.kv_namespaces]]
+binding    = "HEALTH_CACHE"
+id         = "${KV_HEALTH_CACHE_STAGING_ID}"
+preview_id = "${KV_HEALTH_CACHE_STAGING_ID}"
+
+# ── Routes ────────────────────────────────────────────────────────────────────
+# Activate after zone is added to Cloudflare; remove or adjust as needed.
+# [[routes]]
+# pattern = "pyraclaw.io/*"
+# zone_name = "pyraclaw.io"
+
+# ── Build (optional — pre-bundle static assets) ───────────────────────────────
+# [build]
+# command = "npm run build"
+# [build.upload]
+# format = "service-worker"

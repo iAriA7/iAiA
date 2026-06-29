@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PyraClaw — Sovereign AI Runtime</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0f1a;--surface:#0f1525;--surface2:#131d30;--border:#1a2038;
+  --cyan:#06b6d4;--purple:#7c3aed;--green:#10b981;--amber:#f59e0b;--red:#ef4444;
+  --text:#e2e8f0;--muted:#64748b;--mono:'JetBrains Mono',monospace
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
+
+/* ── NAV ── */
+nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;border-bottom:1px solid var(--border);background:rgba(10,15,26,.95);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
+.nav-brand{display:flex;align-items:center;gap:.75rem}
+.nav-brand .logo{font-size:1.4rem;font-weight:700;background:linear-gradient(90deg,var(--green),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-brand .tag{font-size:.65rem;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:var(--green);padding:.2rem .5rem;border-radius:4px;font-family:var(--mono)}
+.nav-status{display:flex;align-items:center;gap:.5rem;font-size:.75rem;color:var(--muted)}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}50%{box-shadow:0 0 0 6px rgba(16,185,129,0)}}
+.pulse-dot.amber{background:var(--amber);animation:pulse-amber 2s infinite}
+@keyframes pulse-amber{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.6)}50%{box-shadow:0 0 0 6px rgba(245,158,11,0)}}
+.pulse-dot.red{background:var(--red);animation:pulse-red 2s infinite}
+@keyframes pulse-red{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}50%{box-shadow:0 0 0 6px rgba(239,68,68,0)}}
+
+/* ── HERO ── */
+.hero{text-align:center;padding:4rem 2rem 3rem;background:linear-gradient(135deg,#041a0f,#0a1628,#050c1a)}
+.hero h1{font-size:2.6rem;font-weight:700;background:linear-gradient(90deg,var(--green),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.75rem}
+.hero p{color:var(--muted);max-width:560px;margin:0 auto 1.5rem;line-height:1.7}
+.badge-row{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .9rem;border-radius:999px;font-size:.72rem;font-weight:600;font-family:var(--mono);border:1px solid}
+.badge-green{border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.08);color:var(--green)}
+.badge-cyan{border-color:rgba(6,182,212,.4);background:rgba(6,182,212,.08);color:var(--cyan)}
+.badge-purple{border-color:rgba(124,58,237,.4);background:rgba(124,58,237,.08);color:var(--purple)}
+
+/* ── LAYOUT ── */
+.container{max-width:1200px;margin:0 auto;padding:2rem}
+.section-title{font-size:1rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1.25rem;display:flex;align-items:center;gap:.5rem}
+.section-title::before{content:'';display:block;width:3px;height:1em;background:var(--green);border-radius:2px}
+
+/* ── SERVICE GRID ── */
+.service-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.75rem;margin-bottom:2.5rem}
+.svc-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem;position:relative;transition:border-color .2s}
+.svc-card.healthy{border-color:rgba(16,185,129,.25)}
+.svc-card.degraded{border-color:rgba(245,158,11,.35)}
+.svc-card.unreachable{border-color:rgba(239,68,68,.3)}
+.svc-card.loading{opacity:.5}
+.svc-dot{width:7px;height:7px;border-radius:50%;background:var(--muted);position:absolute;top:.8rem;right:.8rem}
+.svc-card.healthy .svc-dot{background:var(--green)}
+.svc-card.degraded .svc-dot{background:var(--amber)}
+.svc-card.unreachable .svc-dot{background:var(--red)}
+.svc-name{font-size:.8rem;font-weight:600;margin-bottom:.3rem;font-family:var(--mono)}
+.svc-port{font-size:.65rem;color:var(--muted)}
+.svc-latency{font-size:.65rem;color:var(--muted);margin-top:.25rem;font-family:var(--mono)}
+.svc-status-label{font-size:.65rem;font-weight:600;margin-top:.4rem;text-transform:uppercase;letter-spacing:.06em}
+.svc-card.healthy  .svc-status-label{color:var(--green)}
+.svc-card.degraded .svc-status-label{color:var(--amber)}
+.svc-card.unreachable .svc-status-label{color:var(--red)}
+
+/* ── PANELS ── */
+.panel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.25rem;margin-bottom:2.5rem}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.panel-title{font-size:.9rem;font-weight:600}
+.panel-icon{font-size:1.1rem}
+label{display:block;font-size:.75rem;color:var(--muted);margin-bottom:.35rem;margin-top:.75rem}
+label:first-of-type{margin-top:0}
+input,textarea,select{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:.5rem .75rem;font-size:.8rem;font-family:'Inter',sans-serif;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--green)}
+textarea{resize:vertical;min-height:72px;font-family:var(--mono);font-size:.72rem}
+button{cursor:pointer;border:none;border-radius:6px;padding:.55rem 1.1rem;font-size:.8rem;font-weight:600;transition:opacity .15s}
+button:hover{opacity:.88}
+.btn-green{background:linear-gradient(90deg,var(--green),#059669);color:#0a0f1a}
+.btn-cyan{background:linear-gradient(90deg,var(--cyan),#0891b2);color:#0a0f1a}
+.btn-purple{background:linear-gradient(90deg,var(--purple),#6d28d9);color:#fff}
+.btn-amber{background:linear-gradient(90deg,var(--amber),#d97706);color:#0a0f1a}
+.btn-row{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+
+/* ── RESULT BOX ── */
+.result-box{margin-top:1rem;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.9rem;font-family:var(--mono);font-size:.68rem;line-height:1.8;max-height:220px;overflow-y:auto;color:#94a3b8;display:none}
+.result-box.visible{display:block}
+.result-ok{color:var(--green)}
+.result-err{color:var(--red)}
+.result-warn{color:var(--amber)}
+.hash-row{display:flex;justify-content:space-between;gap:.5rem;padding:.2rem 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.hash-row:last-child{border:none}
+.hash-label{color:var(--muted);min-width:90px}
+.hash-val{color:var(--cyan);word-break:break-all;text-align:right;font-size:.62rem}
+
+/* ── AXIOM RESULTS ── */
+.axiom-list{margin-top:.5rem}
+.axiom-item{display:flex;align-items:center;gap:.5rem;padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.75rem}
+.axiom-item:last-child{border:none}
+.axiom-check{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.axiom-check.pass{background:var(--green)}
+.axiom-check.fail{background:var(--red)}
+.axiom-name{font-family:var(--mono);font-weight:600;min-width:120px}
+.axiom-reason{color:var(--muted);font-size:.7rem}
+.gate-badge{display:inline-block;padding:.25rem .7rem;border-radius:4px;font-family:var(--mono);font-size:.75rem;font-weight:700;margin-bottom:.5rem}
+.gate-allow{background:rgba(16,185,129,.15);color:var(--green);border:1px solid rgba(16,185,129,.3)}
+.gate-block{background:rgba(239,68,68,.12);color:var(--red);border:1px solid rgba(239,68,68,.3)}
+
+/* ── CORTEX VIZ ── */
+.cortex-bars{margin-top:.75rem}
+.cortex-row{display:flex;align-items:center;gap:.6rem;padding:.3rem 0;font-size:.72rem}
+.cortex-layer{font-family:var(--mono);min-width:160px;color:var(--muted)}
+.cortex-bar-wrap{flex:1;height:8px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}
+.cortex-bar{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .6s ease}
+.cortex-val{font-family:var(--mono);min-width:38px;text-align:right;font-size:.67rem;color:var(--muted)}
+
+/* ── MESH CHANNELS ── */
+.channel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.4rem;margin-top:.75rem}
+.ch-pill{background:rgba(6,182,212,.07);border:1px solid rgba(6,182,212,.15);border-radius:5px;padding:.3rem .5rem;font-size:.62rem;font-family:var(--mono);color:var(--cyan);text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.ch-pill.active{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3);color:var(--green)}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:2rem;color:var(--muted);font-size:.68rem;border-top:1px solid var(--border)}
+footer a{color:var(--muted);text-decoration:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <span class="logo">PyraClaw</span>
+    <span class="tag">SOVEREIGN RUNTIME</span>
+  </div>
+  <div class="nav-status">
+    <div id="nav-dot" class="pulse-dot"></div>
+    <span id="nav-label">Polling…</span>
+    <span style="margin-left:.75rem;font-family:var(--mono)" id="nav-counts"></span>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>Sovereign AI Runtime</h1>
+  <p>Live orchestration dashboard — QDP-sealed evidence, EU AI Act compliant, 44-channel neural mesh.</p>
+  <div class="badge-row">
+    <span class="badge badge-green">🔐 QDP 5-Layer Hash</span>
+    <span class="badge badge-cyan">⚖️ EU AI Act Aligned</span>
+    <span class="badge badge-purple">🧠 44-Channel Mesh</span>
+    <span class="badge badge-green">PCT/EP2025/080977</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SERVICE HEALTH GRID -->
+  <div class="section-title">Service Health</div>
+  <div class="service-grid" id="svc-grid">
+    <!-- populated by JS -->
+  </div>
+
+  <!-- ACTION PANELS -->
+  <div class="section-title">Operations</div>
+  <div class="panel-grid">
+
+    <!-- QDP SEAL -->
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">🔐 QDP Evidence Seal</span>
+      </div>
+      <label>Title</label>
+      <input id="seal-title" type="text" placeholder="e.g. Field reading — sensor A3">
+      <label>Payload (JSON or plain text)</label>
+      <textarea id="seal-payload" placeholder='{"sensor":"A3","value":42.7,"unit":"°C"}'></textarea>
+      <label>Tags (comma-separated)</label>
+      <input id="seal-tags" type="text" placeholder="iot, temperature, field">
+      <div class="btn-row">
+        <button class="btn-green" onclick="doSeal()">Mint &amp; Seal</button>
+        <button class="btn-cyan" onclick="clearResult('seal-result')">Clear</button>
+      </div>
+      <div class="result-box" id="seal-result"></div>
+    </div>
+
+    <!-- FREEDOM ENGINE / AXIOM CHECK -->
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">⚖️ Freedom Engine — Axiom Check</span>
+      </div>
+      <label>Action</label>
+      <input id="ax-action" type="text" placeholder="e.g. deploy-model-v2">
+      <label>Agent ID</label>
+      <input id="ax-agent" type="text" placeholder="agent-uuid-001">
+      <label>Consent Token</label>
+      <input id="ax-consent" type="text" placeholder="ct_...">
+      <label>Payload (JSON)</label>
+      <textarea id="ax-payload" placeholder='{"model":"gpt-4","region":"EU"}'></textarea>
+      <div class="btn-row">
+        <button class="btn-purple" onclick="doAxiomCheck()">Run Axiom Check</button>
+        <button class="btn-cyan" onclick="clearResult('ax-result')">Clear</button>
+      </div>
+      <div class="result-box" id="ax-result"></div>
+    </div>
+
+    <!-- CORTEX MAP -->
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">🧠 Cortex Mapper</span>
+      </div>
+      <label>Signal ID</label>
+      <input id="ctx-id" type="text" placeholder="sig-001">
+      <label>Signal Type</label>
+      <select id="ctx-type">
+        <option value="generic">generic</option>
+        <option value="visual">visual</option>
+        <option value="auditory">auditory</option>
+        <option value="motor">motor</option>
+        <option value="memory">memory</option>
+        <option value="spatial">spatial</option>
+      </select>
+      <label>Intensity (0.0 – 1.0)</label>
+      <input id="ctx-intensity" type="number" min="0" max="1" step="0.05" value="0.7">
+      <div class="btn-row">
+        <button class="btn-amber" onclick="doCortexMap()">Map Signal</button>
+        <button class="btn-cyan" onclick="clearResult('ctx-result')">Clear</button>
+      </div>
+      <div class="result-box" id="ctx-result"></div>
+    </div>
+
+    <!-- NEURAL MESH STATUS -->
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">📡 Neural Mesh — 44 Channels</span>
+      </div>
+      <div class="btn-row">
+        <button class="btn-cyan" onclick="loadMeshChannels()">Refresh Channels</button>
+      </div>
+      <div class="channel-grid" id="mesh-channels">
+        <span style="color:var(--muted);font-size:.72rem">Click Refresh to load.</span>
+      </div>
+    </div>
+
+    <!-- RSFS SCORECARD -->
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">📊 RSFS — Recursive Scorecard</span>
+      </div>
+      <label>Scores (0.0 – 1.0 per dimension)</label>
+      <textarea id="rsfs-scores" style="min-height:100px" placeholder='{
+  "correctness": 0.92,
+  "alignment": 0.88,
+  "stability": 0.95,
+  "ui_integrity": 0.85,
+  "security_posture": 0.90
+}'></textarea>
+      <div class="btn-row">
+        <button class="btn-green" onclick="doRSFS()">Evaluate</button>
+        <button class="btn-cyan" onclick="clearResult('rsfs-result')">Clear</button>
+      </div>
+      <div class="result-box" id="rsfs-result"></div>
+    </div>
+
+    <!-- SWARM MANAGER -->
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">🐝 Swarm Manager</span>
+      </div>
+      <label>Role</label>
+      <select id="swarm-role">
+        <option value="scout">scout</option>
+        <option value="worker">worker</option>
+        <option value="validator">validator</option>
+        <option value="router">router</option>
+        <option value="guardian">guardian</option>
+        <option value="analyst">analyst</option>
+        <option value="bridge">bridge</option>
+        <option value="cortex">cortex</option>
+        <option value="orchestrator">orchestrator</option>
+      </select>
+      <label>Count</label>
+      <input id="swarm-count" type="number" min="1" max="10" value="1">
+      <div class="btn-row">
+        <button class="btn-amber" onclick="doSwarmSpawn()">Spawn Agents</button>
+        <button class="btn-cyan" onclick="loadSwarmStatus()">Status</button>
+        <button class="btn-cyan" onclick="clearResult('swarm-result')">Clear</button>
+      </div>
+      <div class="result-box" id="swarm-result"></div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  PyraClaw Sovereign AI Runtime &mdash;
+  Patent: PCT/EP2025/080977 | US 19/541,276 &mdash;
+  ORCID: <a href="https://orcid.org/0009-0001-9561-5483" target="_blank">0009-0001-9561-5483</a> &mdash;
+  EU AI Act Aligned
+</footer>
+
+<script>
+const API = '';  // same-origin; set to 'http://localhost:8000' for local dev
+
+// ── Utilities ──────────────────────────────────────────────────────────────
+
+function showResult(id, html, type='') {
+  const el = document.getElementById(id);
+  el.innerHTML = html;
+  el.className = 'result-box visible' + (type ? ' ' + type : '');
+}
+
+function clearResult(id) {
+  const el = document.getElementById(id);
+  el.className = 'result-box';
+  el.innerHTML = '';
+}
+
+function jsonTry(s) {
+  try { return JSON.parse(s); } catch { return s; }
+}
+
+async function apiFetch(path, opts={}) {
+  const r = await fetch(API + path, {
+    headers: {'Content-Type': 'application/json'},
+    ...opts,
+  });
+  const body = await r.json().catch(() => ({ error: 'Non-JSON response', status: r.status }));
+  return { ok: r.ok, status: r.status, body };
+}
+
+// ── Service Health Grid ────────────────────────────────────────────────────
+
+const SVC_PORTS = {
+  'freedom-engine': 8001, 'orchestrator': 8002, 'engine-adapter': 8003,
+  'rag-gateway': 8004, 'swarm-manager': 8005, 'rsfs-core': 8006,
+  'deploy-gate': 8007, 'evidence-ledger': 8009, 'neural-mesh': 9044,
+  'frequency-engine': 9045, 'cortex-mapper': 9046, 'lorawan-bridge': 9047,
+  'fractal-forge': 9048,
+};
+
+function renderServiceGrid(services) {
+  const grid = document.getElementById('svc-grid');
+  if (!services || !services.length) {
+    grid.innerHTML = '<span style="color:var(--muted);font-size:.8rem">No service data.</span>';
+    return;
+  }
+  grid.innerHTML = services.map(s => `
+    <div class="svc-card ${s.status}">
+      <div class="svc-dot"></div>
+      <div class="svc-name">${s.name}</div>
+      <div class="svc-port">:${SVC_PORTS[s.name] || '—'}</div>
+      ${s.latency_ms != null ? `<div class="svc-latency">${s.latency_ms} ms</div>` : ''}
+      <div class="svc-status-label">${s.status}</div>
+    </div>
+  `).join('');
+}
+
+function updateNavStatus(data) {
+  const dot = document.getElementById('nav-dot');
+  const label = document.getElementById('nav-label');
+  const counts = document.getElementById('nav-counts');
+  const total = data.total || 0;
+  const healthy = data.healthy || 0;
+  const allOk = healthy === total;
+  const anyDown = (total - healthy) > 0;
+  dot.className = 'pulse-dot' + (allOk ? '' : (healthy === 0 ? ' red' : ' amber'));
+  label.textContent = allOk ? 'All systems nominal' : `${healthy}/${total} healthy`;
+  counts.textContent = `${healthy}/${total}`;
+}
+
+async function pollServices() {
+  try {
+    const { ok, body } = await apiFetch('/api/services');
+    if (ok) {
+      renderServiceGrid(body.services || []);
+      updateNavStatus(body);
+    }
+  } catch {
+    document.getElementById('nav-label').textContent = 'Gateway unreachable';
+  }
+}
+
+// initial + 5 s polling
+pollServices();
+setInterval(pollServices, 5000);
+
+// ── QDP Evidence Seal ──────────────────────────────────────────────────────
+
+async function doSeal() {
+  const title = document.getElementById('seal-title').value.trim();
+  const payloadRaw = document.getElementById('seal-payload').value.trim();
+  const tagsRaw = document.getElementById('seal-tags').value.trim();
+
+  if (!title) { showResult('seal-result', '<span class="result-err">Title is required.</span>'); return; }
+  const payload = jsonTry(payloadRaw || '{}');
+  const tags = tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : [];
+
+  showResult('seal-result', '<span style="color:var(--muted)">Sealing…</span>');
+  const { ok, body } = await apiFetch('/api/evidence/seal', {
+    method: 'POST',
+    body: JSON.stringify({ title, payload, tags, source: 'dashboard', forward_to_ledger: true }),
+  });
+
+  if (!ok) {
+    showResult('seal-result', `<span class="result-err">Error ${body.status || ''}: ${body.detail || JSON.stringify(body)}</span>`);
+    return;
+  }
+  const q = body.qdp || {};
+  const html = `
+    <div class="result-ok" style="margin-bottom:.4rem">✓ Sealed — ${body.seal_id}</div>
+    ${body.ledger_entry_id ? `<div style="color:var(--muted);margin-bottom:.5rem;font-size:.65rem">Ledger: ${body.ledger_entry_id}</div>` : ''}
+    <div class="hash-row"><span class="hash-label">SHA-256</span><span class="hash-val">${q.sha256 || '—'}</span></div>
+    <div class="hash-row"><span class="hash-label">SHA-512</span><span class="hash-val">${(q.sha512||'').slice(0,32)}…</span></div>
+    <div class="hash-row"><span class="hash-label">SHA3-256</span><span class="hash-val">${q.sha3_256 || '—'}</span></div>
+    <div class="hash-row"><span class="hash-label">SHA3-512</span><span class="hash-val">${(q.sha3_512||'').slice(0,32)}…</span></div>
+    <div class="hash-row"><span class="hash-label">HMAC-SHA256</span><span class="hash-val">${q.hmac_sha256 || '—'}</span></div>
+    <div style="color:var(--muted);font-size:.62rem;margin-top:.4rem">${body.patent} | ORCID ${body.orcid}</div>
+  `;
+  showResult('seal-result', html);
+}
+
+// ── Freedom Engine ─────────────────────────────────────────────────────────
+
+async function doAxiomCheck() {
+  const action = document.getElementById('ax-action').value.trim() || 'unspecified';
+  const agentId = document.getElementById('ax-agent').value.trim() || null;
+  const consentToken = document.getElementById('ax-consent').value.trim() || null;
+  const payloadRaw = document.getElementById('ax-payload').value.trim();
+  const payload = jsonTry(payloadRaw || '{}');
+
+  showResult('ax-result', '<span style="color:var(--muted)">Checking…</span>');
+  const { ok, body } = await apiFetch('/api/axiom/check', {
+    method: 'POST',
+    body: JSON.stringify({ action, agent_id: agentId, consent_token: consentToken, payload }),
+  });
+
+  if (!ok) {
+    showResult('ax-result', `<span class="result-err">Error: ${body.detail || JSON.stringify(body)}</span>`);
+    return;
+  }
+
+  const gate = body.gate === 'ALLOW'
+    ? `<span class="gate-badge gate-allow">✓ ALLOW</span>`
+    : `<span class="gate-badge gate-block">✗ BLOCK</span>`;
+
+  const checks = (body.axiom_checks || []).map(c => `
+    <div class="axiom-item">
+      <div class="axiom-check ${c.passed ? 'pass' : 'fail'}"></div>
+      <span class="axiom-name">${c.axiom}</span>
+      <span class="axiom-reason">${c.reason}</span>
+    </div>
+  `).join('');
+
+  showResult('ax-result', `${gate}<div class="axiom-list">${checks}</div>`);
+}
+
+// ── Cortex Mapper ──────────────────────────────────────────────────────────
+
+async function doCortexMap() {
+  const signal_id = document.getElementById('ctx-id').value.trim() || ('sig-' + Date.now());
+  const signal_type = document.getElementById('ctx-type').value;
+  const intensity = parseFloat(document.getElementById('ctx-intensity').value) || 0.5;
+
+  showResult('ctx-result', '<span style="color:var(--muted)">Mapping…</span>');
+  const { ok, body } = await apiFetch('/api/cortex/map', {
+    method: 'POST',
+    body: JSON.stringify({ signal_id, signal_type, intensity }),
+  });
+
+  if (!ok) {
+    showResult('ctx-result', `<span class="result-err">Error: ${body.detail || JSON.stringify(body)}</span>`);
+    return;
+  }
+
+  const bars = (body.activations || []).map(a => `
+    <div class="cortex-row">
+      <span class="cortex-layer">${a.layer}</span>
+      <div class="cortex-bar-wrap"><div class="cortex-bar" style="width:${Math.round(a.activation*100)}%"></div></div>
+      <span class="cortex-val">${(a.activation*100).toFixed(1)}%</span>
+    </div>
+  `).join('');
+
+  const html = `
+    <div style="color:var(--muted);font-size:.68rem;margin-bottom:.4rem">
+      Dominant: <span style="color:var(--green)">${body.dominant_layer || '—'}</span>
+      &nbsp;|&nbsp; OWL: ${(body.owl_pathway||[]).join(' → ')}
+    </div>
+    <div class="cortex-bars">${bars}</div>
+  `;
+  showResult('ctx-result', html);
+}
+
+// ── Neural Mesh ────────────────────────────────────────────────────────────
+
+async function loadMeshChannels() {
+  const grid = document.getElementById('mesh-channels');
+  grid.innerHTML = '<span style="color:var(--muted);font-size:.72rem">Loading…</span>';
+  const { ok, body } = await apiFetch('/api/mesh/channels');
+  if (!ok) {
+    grid.innerHTML = `<span style="color:var(--red);font-size:.72rem">Error: ${body.detail || 'unreachable'}</span>`;
+    return;
+  }
+  const channels = Array.isArray(body) ? body : [];
+  grid.innerHTML = channels.map(ch => `
+    <div class="ch-pill ${ch.message_count > 0 ? 'active' : ''}" title="${ch.category}: ${ch.message_count} msgs">
+      ${ch.name}
+    </div>
+  `).join('') || '<span style="color:var(--muted);font-size:.72rem">No channels.</span>';
+}
+
+// ── RSFS ──────────────────────────────────────────────────────────────────
+
+async function doRSFS() {
+  const raw = document.getElementById('rsfs-scores').value.trim();
+  let scores;
+  try { scores = JSON.parse(raw); } catch {
+    showResult('rsfs-result', '<span class="result-err">Invalid JSON in scores.</span>');
+    return;
+  }
+
+  showResult('rsfs-result', '<span style="color:var(--muted)">Evaluating…</span>');
+  const { ok, body } = await apiFetch('/api/rsfs/evaluate', {
+    method: 'POST',
+    body: JSON.stringify({ scores, context: 'dashboard' }),
+  });
+
+  if (!ok) {
+    showResult('rsfs-result', `<span class="result-err">Error: ${body.detail || JSON.stringify(body)}</span>`);
+    return;
+  }
+
+  const gateColor = body.gate === 'PASS' ? 'var(--green)' : body.gate === 'HOLD' ? 'var(--amber)' : 'var(--red)';
+  const html = `
+    <div style="display:flex;gap:.75rem;margin-bottom:.5rem;font-family:var(--mono);font-size:.75rem">
+      <span style="color:${gateColor};font-weight:700">${body.gate || '—'}</span>
+      <span style="color:var(--muted)">C = <span style="color:var(--cyan)">${(body.C||0).toFixed(2)}</span></span>
+      <span style="color:var(--muted)">Q = ${(body.Q||0).toFixed(3)}</span>
+    </div>
+    ${(body.dimensions||[]).map(d => `
+      <div class="hash-row">
+        <span class="hash-label">${d.dimension}</span>
+        <span class="hash-val" style="color:var(--green)">${(d.weighted_score||0).toFixed(3)}</span>
+      </div>
+    `).join('')}
+    ${body.feedback ? `<div style="color:var(--amber);margin-top:.4rem;font-size:.68rem">${body.feedback}</div>` : ''}
+  `;
+  showResult('rsfs-result', html);
+}
+
+// ── Swarm Manager ──────────────────────────────────────────────────────────
+
+async function doSwarmSpawn() {
+  const role = document.getElementById('swarm-role').value;
+  const count = parseInt(document.getElementById('swarm-count').value, 10) || 1;
+
+  showResult('swarm-result', '<span style="color:var(--muted)">Spawning…</span>');
+  const { ok, body } = await apiFetch('/api/swarm/spawn', {
+    method: 'POST',
+    body: JSON.stringify({ role, count }),
+  });
+
+  if (!ok) {
+    showResult('swarm-result', `<span class="result-err">Error: ${body.detail || JSON.stringify(body)}</span>`);
+    return;
+  }
+
+  const agents = body.spawned || [];
+  const html = `
+    <div class="result-ok" style="margin-bottom:.4rem">✓ ${agents.length} agent(s) spawned — total: ${body.total_agents}</div>
+    ${agents.map(a => `
+      <div class="hash-row">
+        <span class="hash-label">${a.role}</span>
+        <span class="hash-val" style="color:var(--cyan)">${a.agent_id}</span>
+      </div>
+    `).join('')}
+  `;
+  showResult('swarm-result', html);
+}
+
+async function loadSwarmStatus() {
+  showResult('swarm-result', '<span style="color:var(--muted)">Loading status…</span>');
+  const { ok, body } = await apiFetch('/api/swarm/status');
+  if (!ok) {
+    showResult('swarm-result', `<span class="result-err">Error: ${body.detail || 'unreachable'}</span>`);
+    return;
+  }
+  const html = `
+    <div class="result-ok" style="margin-bottom:.4rem">Swarm Status</div>
+    <div class="hash-row"><span class="hash-label">Total Agents</span><span class="hash-val" style="color:var(--cyan)">${body.total_agents ?? '—'}</span></div>
+    ${Object.entries(body.by_role || {}).map(([role, count]) => `
+      <div class="hash-row"><span class="hash-label">${role}</span><span class="hash-val">${count}</span></div>
+    `).join('')}
+  `;
+  showResult('swarm-result', html);
+}
+</script>
+</body>
+</html>
