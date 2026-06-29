@@ -1,0 +1,84 @@
+# Brev Configuration — PyraClaw Sovereign Runtime
+# Auto-configures GPU instances on brev.nvidia.com
+# Org: NCA-fea2-86336 (org-37L5GKY1mkuxGDVvutsugq3Kix1)
+
+name: pyraclaw-sovereign
+org: org-37L5GKY1mkuxGDVvutsugq3Kix1
+
+# Default instance spec
+instance:
+  gpu: nvidia-a6000
+  machine: hyperstack_A6000
+  disk: 54000  # 54 TB
+  cpu: amd-threadripper-pro-64  # 64 cores / 128 threads
+  ram: 192  # GB DDR5 ECC
+
+# Setup script — runs on instance creation
+setup:
+  - apt-get update -qq
+  - apt-get install -y -qq docker.io docker-compose-plugin curl git python3-pip
+  - pip3 install anthropic fastapi uvicorn httpx pydantic
+  - git clone -b claude/add-nvidia-api-Vqu2W https://github.com/byronic-azure/pyraclaw.git /opt/pyraclaw
+  - cd /opt/pyraclaw && bash scripts/pyraos-build.sh
+  - cd /opt/pyraclaw && bash scripts/partition-splice.sh
+
+# Ports to expose
+ports:
+  - 8001   # freedom-engine
+  - 8012   # iaia-cyber
+  - 8013   # rag-h100
+  - 8014   # openclaw-wash
+  - 8015   # cuda-q
+  - 8017   # agent-workshop
+  - 8018   # machine-awareness
+  - 8020   # obmi
+  - 8021   # tolpi
+  - 8022   # pyragraphics
+  - 8023   # iaria-7
+  - 3000   # frontend
+  - 8080   # jenkins
+  - 8888   # jupyter
+
+# Environment
+env:
+  PYRACLAW_REPO_ROOT: /opt/pyraclaw
+  IAIA_HAT_MODE: white
+  IAIA_PHASE: 1
+  PYRACLAW_BRIDGE_URL: https://pyraclaw-agent.dd7agents.workers.dev
+  NVIDIA_API_KEY: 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
+  NVIDIA_BASE_URL: https://integrate.api.nvidia.com/v1
+
+# GPU workstation profiles
+profiles:
+  h100-rag:
+    gpu: nvidia-h100
+    machine: hyperstack_H100
+    purpose: RAG inference + embedding
+    instance: h8f02ie72
+
+  a6000-creative:
+    gpu: nvidia-a6000
+    machine: hyperstack_A6000
+    cpu: amd-threadripper-pro-64
+    ram: 192
+    disk: 54000
+    purpose: PyraGraphics + PyraFilm + visual production
+    instance: srt1t9ngj
+
+  a100-workshop:
+    gpu: nvidia-a100-80gb
+    machine: a100-80gb.1x
+    purpose: Agent training + fine-tuning
+    instance: w4bk0yrmp
+
+  a4000-power:
+    gpu: nvidia-a4000
+    machine: hyperstack_A4000
+    purpose: Development + testing
+    instance: 84m1nha3
+
+  t4-awareness:
+    gpu: nvidia-t4
+    machine: g4dn.xlarge
+    purpose: Machine awareness + customer AI
+    instance: 7km48ok7h

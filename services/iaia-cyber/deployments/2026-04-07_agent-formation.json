@@ -1,0 +1,94 @@
+{
+  "type": "agent_formation_reality_check",
+  "timestamp": "2026-04-07T08:50:28Z",
+  "h100_jupyter_workspaces": {
+    "auto-O": "PyraHAL + RAG compute (established)",
+    "auto-j": "Jenkins CI/CD workspace (new)",
+    "auto-w": "Wash pipeline workspace (new)"
+  },
+  "agent_deployment": {
+    "h8f02ie72_h100": {
+      "gpu": "H100 PCIe (80GB) + A100-SXM4 (40GB)",
+      "vram": "119.6 GB",
+      "agents": [
+        "analyst(6)",
+        "cortex(3)",
+        "worker(4)"
+      ],
+      "services": [
+        "rag-h100:8013",
+        "nvidia-api:8010",
+        "cuda-q:8015"
+      ],
+      "workspaces": [
+        "auto-O",
+        "auto-j",
+        "auto-w"
+      ]
+    },
+    "w4bk0yrmp_a100": {
+      "gpu": "A100 (80GB)",
+      "provider": "Crusoe",
+      "agents": [
+        "worker(4)",
+        "guardian(5)",
+        "scout(3)"
+      ],
+      "services": [
+        "agent-workshop:8017"
+      ]
+    },
+    "7km48ok7h_t4": {
+      "gpu": "T4 (16GB)",
+      "agents": [
+        "bridge(4)",
+        "router(4)",
+        "validator(5)"
+      ],
+      "services": [
+        "machine-awareness:8018",
+        "customer-assistant:8011"
+      ]
+    },
+    "c9wxiilip_nemoclaw": {
+      "gpu": "CPU-only (orchestrator)",
+      "agents": [
+        "orchestrator(3)",
+        "scout(3)"
+      ],
+      "services": [
+        "openclaw-wash:8014",
+        "evidence-ledger:8009",
+        "freedom-engine:8001"
+      ]
+    },
+    "openclaw_sources": {
+      "instances": [
+        "9euiia2c0",
+        "jvcae818c",
+        "vs4828nq4",
+        "bf83x7lsp"
+      ],
+      "agents": [
+        "bridge(spread)",
+        "validator(spread)"
+      ],
+      "services": [
+        "wash_input_sources"
+      ]
+    }
+  },
+  "total_agents": 44,
+  "total_gpus": 4,
+  "total_vram_gb": 216,
+  "total_instances": 12,
+  "total_services": 20,
+  "doi": "10.5281/zenodo.18910246",
+  "patent": "PCT/EP2025/080977",
+  "shax3_seal": {
+    "sha256": "b6a1ebd79ecdecda80a63a225229500566227978da5790f2ed819e9075dacd19",
+    "sha3_256": "6ccfdcdc85801c255cf1782bbc68179b500175de896dd419ed024dcb6b247c73",
+    "blake2b": "dc892fddc130841dc3ca0828ac3a77c8ccf119bc6e6012d55ce458c87a499af3",
+    "triad": "4695967b41a4d253cc629c72ea31a4d83142d859ec1da21069da079057514342"
+  }
+}

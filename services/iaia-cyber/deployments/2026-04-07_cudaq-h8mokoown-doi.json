@@ -1,0 +1,57 @@
+{
+  "doi": "10.5281/zenodo.pyraclaw-cudaq-h8mokoown",
+  "parent_doi": "10.5281/zenodo.18910246",
+  "type": "cuda_q_environment_registration",
+  "timestamp": "2026-04-07T08:31:23Z",
+  "epoch": 1775550683,
+  "environment": {
+    "id": "h8mokoown",
+    "org": "org-37L5GKY1mkuxGDVvutsugq3Kix1",
+    "platform": "brev.nvidia.com",
+    "url": "https://brev.nvidia.com/org/org-37L5GKY1mkuxGDVvutsugq3Kix1/environments/h8mokoown#Access",
+    "role": "cuda_q_compute",
+    "capabilities": [
+      "CUDA-Q",
+      "quantum_simulation",
+      "hybrid_classical_quantum",
+      "cuQuantum"
+    ]
+  },
+  "simultaneous_captures": {
+    "vs4828nq4": {
+      "epoch": 1775550683,
+      "session": "e4b6d44a9ef0ebca70c1898e"
+    },
+    "9euiia2c0": {
+      "epoch": 1775550683,
+      "session": "aa006a11bcf0e39690b961ff"
+    },
+    "c9wxiilip": {
+      "status": "live_authenticated"
+    },
+    "h8mokoown": {
+      "status": "live_brev_console"
+    }
+  },
+  "fabric_total": 9,
+  "brev_envs": [
+    "jvcae818c",
+    "zamp5nn35",
+    "ikjroxhh8",
+    "h8mokoown"
+  ],
+  "repos": {
+    "github_primary": "github.com/byronic-azure/pyraclaw",
+    "github_mirror": "github.com/tritathadore/pyraclaw",
+    "gitlab_mirror": "gitlab.com/byronic-azure/pyraclaw",
+    "gitlab_dd7": "gitlab.com/dd7-international/pyraclaw"
+  },
+  "patent": "PCT/EP2025/080977",
+  "orcid": "0009-0001-9561-5483",
+  "qdp_seal": {
+    "sha256": "9d5c7da084fa3207880e27e7ee96daa651f8b4b3eeb2db0e775305575c44e96a",
+    "sha512": "cab7a82d3340029d864d587e3a43afeb",
+    "sha3_256": "4f3e6048d0185aa2fad48ab096cb1b2421a025beb537976b4c41e64effc49cf5",
+    "sha3_512": "e4ae7ac19afa54448caf604a0776efff"
+  }
+}
